@@ -8,33 +8,33 @@
     {
       "id": "review",
       "title": "Review before use",
-      "body": "Every generated draft needs human review. Check that the numbered steps follow the actual workflow and that the exception table gives staff the correct escalation path before putting the procedure into use.",
+      "body": "Treat every result from the [SOP generator](/) as a draft. A person familiar with the work must check each step and escalation path before anyone uses the instructions. The generator cannot approve your procedure or certify compliance.",
       "items": [
         {
           "title": "Check missing details",
-          "body": "Replace placeholders with verified information. You are responsible for deciding whether the completed SOP fits your organization's procedures and applicable requirements."
+          "body": "Replace bracketed prompts with verified information. You’re responsible for making sure the final document meets your organization’s needs and applicable requirements."
         }
       ]
     },
     {
       "id": "inputs",
-      "title": "Use notes you can share",
-      "body": "Submit only material you have the right to use and share lawfully. Do not paste confidential material you are not authorized to disclose; see the [Privacy Policy](/privacy/) for how requests are handled."
+      "title": "Use authorized material",
+      "body": "Use only notes you have the right to process and share lawfully. Never include unauthorized confidential information. The [Privacy Policy](/privacy/) explains how drafts differ from messages you send us."
     },
     {
       "id": "acceptable-use",
       "title": "Use the service fairly",
-      "body": "Do not bypass usage limits, scrape the service, disrupt it, or resell access to its API."
+      "body": "Don’t bypass the daily limit, scrape the site, disrupt access for others or resell access to the service or its API."
     },
     {
       "id": "legal-questions",
       "title": "Questions about these terms",
-      "body": "Use the [contact form](/contact/) for questions about these terms. No separate paid-service terms apply while paid plans are not offered."
+      "body": "Send questions about liability or applicable law through the [contact form](/contact/). No separate paid-service terms apply while paid plans are unavailable."
     },
     {
       "id": "trademarks",
       "title": "Third-party trademarks",
-      "body": "Scribe and IT Glue are trademarks of their respective owners. This site is not affiliated with, sponsored by, or endorsed by them."
+      "body": "Scribe and IT Glue are trademarks of their respective owners. AI SOP Generator is not affiliated with, sponsored by, or endorsed by them."
     }
   ],
   "schema": {

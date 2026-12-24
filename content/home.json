@@ -19,210 +19,168 @@
     {
       "id": "example",
       "title": "A packing handoff",
-      "body": "Sample input: Match the items to the packing slip before sealing the box. If something is missing, set the box aside and ask the shift lead what to do.",
+      "body": "Example notes: Match each item to the packing slip. If an item is missing, hold the box for the shift lead. Verify the item count before sealing. Here’s how a supervisor could finish the draft after checking the process on the floor.",
       "items": [
         {
           "title": "Purpose",
-          "body": "Catch missing items before a box is sealed."
+          "body": "Keep an incomplete order from leaving the packing bench."
         },
         {
           "title": "Scope",
-          "body": "Applies at the packing station before a packed order leaves the bench. The notes do not cover picking or shipping."
+          "body": "Start when the picked items arrive. End when the box is sealed or put on hold."
         },
         {
           "title": "Roles & Responsibilities",
-          "body": "[Role] compares the contents with the slip. The shift lead decides what to do with shortages."
+          "body": "The packer checks the order. The shift lead resolves discrepancies and releases held boxes."
         },
         {
           "title": "Prerequisites",
-          "body": "Have the box of picked items and its packing slip at the same workstation."
+          "body": "Have the open box, picked items and the packing slip for that order at the same station."
         },
         {
           "title": "Numbered Steps",
-          "body": "1. Match the items in the box to the packing slip. 2. Seal the box if everything on the slip is present."
+          "body": "1. Match each item to its line on the slip. 2. Count the units on each line. 3. Seal the box only after the counts match."
         },
         {
           "title": "Exception/Troubleshooting Table",
-          "body": "Missing item → Set the box aside → Ask the shift lead for a decision. Resume when [Release condition] is met."
+          "body": "Missing item: keep the box open and set it aside. Give the slip to the shift lead for investigation."
         },
         {
           "title": "QA Verification Checklist",
-          "body": "Confirm the items on the slip are present before sealing. If the order is on hold, confirm the shift lead has been told."
+          "body": "Does every line match? Has the shift lead cleared any hold before the box moves to shipping?"
         },
         {
           "title": "Revision Block",
-          "body": "Revision: [Version]. Effective date: [Date]. Approver: [Approver]."
+          "body": "Record the version and review date. Describe the change: added a hold before sealing incomplete orders."
         }
       ]
     },
     {
       "id": "limits",
-      "title": "Free draft allowance",
-      "body": "Free includes three new drafts per day, resetting at local midnight. If you reach the limit, keep working on the current draft or come back after the reset.",
+      "title": "What counts as a draft?",
+      "body": "You can generate three SOPs a day in this browser. A successful new draft uses one generation, even if you keep the same notes and change a setting. Editing a sentence, marking a check or exporting another copy doesn’t use one.",
       "items": [
         {
-          "title": "What counts",
-          "body": "Creating a new draft uses the allowance; editing or exporting does not. See [free use details](/free-sop-generator/) or [compare planned options](/pricing/) if you regularly document more processes."
+          "title": "Before you generate",
+          "body": "Paste 20 to 12,000 characters. Remove addresses, customer identifiers and anything you don’t have permission to use."
+        },
+        {
+          "title": "After the last generation",
+          "body": "Keep working in the editor. The allowance resets at local midnight. Export a copy before you replace the draft or clear browser storage."
         }
       ]
     },
     {
       "id": "fit",
-      "title": "What to document",
-      "body": "Choose a job a colleague needs to do the same way again. A useful procedure has a recognizable starting point and a result the colleague can inspect.",
+      "title": "Choose a repeatable task",
+      "body": "Pick one handoff that someone else needs to perform. An entire department’s handbook makes a poor first SOP because several people may be responsible for different outcomes.",
       "items": [
         {
           "title": "Operations",
-          "body": "Write down who takes over when a supplier delivery arrives damaged and where the receiving clerk leaves it while waiting for a decision."
+          "body": "For a receiving desk, begin with a delivery and end when the stock count is recorded. Leave dispute resolution in a separate procedure if another team owns it."
         },
         {
-          "title": "HR",
-          "body": "Document the first-day handoff from the hiring manager to the person setting up equipment. Keep employee-specific details in your approved records, not in the instructions."
+          "title": "Human resources",
+          "body": "For a new hire, list which access requests to submit, who approves them and how to confirm access. Use job titles instead of employee names."
         },
         {
-          "title": "Ecommerce",
-          "body": "Capture what happens when a return reaches the warehouse without the paperwork the receiving team normally uses to match it to an order."
-        },
-        {
-          "title": "Consulting",
-          "body": "Give the client a repeatable way to review a deliverable after the engagement ends. Name the client-side owner rather than assigning future tasks to the project team."
-        },
-        {
-          "title": "When a list is enough",
-          "body": "If the reader already knows how to do every task and only needs a reminder, use a checklist. A procedure earns its space when sequence or judgment matters."
+          "title": "Client work",
+          "body": "For an agency handoff, distinguish sending a proof from approving it. Say what evidence the next person should find before publishing."
         }
       ]
     },
     {
       "id": "notes",
-      "title": "Write usable notes",
-      "body": "Start with 20 to 12,000 characters of rough steps, meeting notes, or a plain-language description. The free tool organizes what you paste in your browser.",
+      "title": "Write notes the next shift can use",
+      "body": "Meeting notes work best when you separate decisions from ideas that are still up for discussion. Keep the sequence someone would actually follow.",
       "steps": [
         {
-          "title": "Pick one trigger",
-          "body": "Write what starts the work, such as a returned parcel reaching the receiving desk. If the same notes describe several unrelated triggers, split them into separate procedures."
+          "title": "Name the starting point",
+          "body": "Replace “do the usual checks” with a trigger and an object, such as “Open the return request when the package arrives.”"
         },
         {
-          "title": "Keep names consistent",
-          "body": "If the notes alternate between supervisor, lead, and manager for the same job, settle on the role your reader will recognize. Separate roles when they hold different authority."
+          "title": "Describe the normal route",
+          "body": "Write one action per line. Under More options, add a title and identify the department and intended reader so the scope travels with the instructions."
         },
         {
-          "title": "Name the record",
-          "body": "Replace references like ‘put it in the system’ with the actual record or field a coworker should update. Keep the description specific enough to find without embedding passwords or codes."
+          "title": "Separate the exception",
+          "body": "Start a new sentence with “If” and put a comma before the response. For example: “If the order number is missing, send the request to support.”"
         },
         {
-          "title": "Capture decisions as conditions",
-          "body": "Write ‘If the return has no order number, set it aside’ rather than ‘Deal with unusual returns.’ If nobody has agreed who can release it, leave that decision open."
-        },
-        {
-          "title": "Separate policy from discussion",
-          "body": "Meeting notes can contain proposals that nobody approved. Cut rejected ideas or label unresolved questions before pasting, so a suggestion is less likely to read as an instruction."
-        },
-        {
-          "title": "Remove unnecessary details",
-          "body": "Swap a real customer name or order reference for a generic example. See the [privacy policy](/privacy/) for how the site handles the information you provide."
+          "title": "State the final check",
+          "body": "Write “Verify the refund appears in the order history” rather than “finish the return.” The reviewer can test the first statement."
         }
       ]
     },
     {
       "id": "review",
       "title": "Test the handoff",
-      "body": "Treat the generated document as a draft. Have a colleague who did not write it walk through a normal case and an exception before anyone relies on it.",
+      "body": "The generator organizes sentences in your browser using rules for actions, conditions and checks. It can’t inspect your systems or determine whether a step is safe. Ask someone who performs the work to try the draft before it becomes policy.",
       "steps": [
         {
-          "title": "Compare against the source",
-          "body": "Trace consequential instructions to the notes, especially sign-offs and actions that send money or goods. Fill bracketed placeholders only after confirming the missing detail; a plausible answer is not enough."
+          "title": "Read for gaps",
+          "body": "Replace bracketed prompts with approved details. If the role is unclear, ask who can make the decision instead of assigning it to the nearest person."
         },
         {
-          "title": "Read the roles and responsibilities aloud",
-          "body": "Ask the person starting the work to say when they pass it on and to whom. Adapt the [Agency for Healthcare Research and Quality’s teach-back method](https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html) by asking them to explain the handoff in their own words."
+          "title": "Run two cases",
+          "body": "Walk through a routine order and then one with a missing item. Check that the instructions tell the packer when to stop and who can authorize the next action."
         },
         {
-          "title": "Check permissions in practice",
-          "body": "The person named in a step may know the procedure but lack permission to complete it. Check what a colleague using their normal access can do, rather than testing with a manager’s account."
-        },
-        {
-          "title": "Run the exception",
-          "body": "Give the reader a case where the usual information is missing. Ask them where the work stops and what has to happen before they can continue. Do not supply the answer during the test."
-        },
-        {
-          "title": "Make the verification checklist observable",
-          "body": "Replace ‘confirm everything looks right’ with the record, item, or status someone can inspect. Distinguish evidence that the work is finished from evidence that someone merely started it."
-        },
-        {
-          "title": "Repair the first point of confusion",
-          "body": "Ask the reader to underline the first phrase they could not act on. Fix that phrase, then repeat the walk-through from the beginning. See [what automatic drafting leaves to reviewers](/automatic-sop-generator/)."
+          "title": "Compare the outcome",
+          "body": "Ask the next shift to find the record of the hold. If they can’t, add the location and the person responsible for recording it."
         }
       ]
     },
     {
       "id": "exports",
-      "title": "Take the draft with you",
-      "body": "The browser exports the version you have edited. Choose the format based on who takes over the document next.",
+      "title": "Choose a working copy",
+      "body": "Exports use the current editor contents. Check the document ID, revision and outstanding items first so a reviewer can tell which procedure they received.",
       "items": [
         {
-          "title": "Markdown export",
-          "body": "Copy or download Markdown for a plain-text repository. Reviewers working there can compare changes line by line without needing a word processor."
+          "title": "Markdown",
+          "body": "Copy the text into an editor or download the .md file for a documentation repository."
         },
         {
           "title": "Notion-ready Markdown",
-          "body": "Copy headings, tables, and checklist syntax for a Notion page. Check the pasted table and checkboxes before the workspace page becomes the reference your team uses."
+          "body": "Copy the procedure with its table and task list. After pasting, check how the destination displays the columns and checkboxes."
         },
         {
-          "title": "Word document",
-          "body": "Use the formatted .docx for a reviewer who works in Word and wants to leave comments or suggest edits before approval."
+          "title": "Word",
+          "body": "Download a .docx file when a reviewer needs to comment on specific steps or share revisions offline."
         },
         {
-          "title": "Print or save as PDF",
-          "body": "Use the browser’s print dialog for a paper copy or select its PDF destination. Check the preview for any table split that makes an exception hard to read."
+          "title": "Print or PDF",
+          "body": "Open the print view for a paper copy. Choose Save as PDF in the print dialog if your device offers it."
         }
       ]
     },
     {
       "id": "ownership",
       "title": "Keep one current version",
-      "body": "After export, nominate one copy as the reference. Otherwise the printed copy at the workstation can quietly diverge from the one a manager is editing.",
-      "items": [
-        {
-          "title": "Pick a home for the reference",
-          "body": "Put the approved copy where the people doing the job already look for instructions. Link to it from related onboarding material instead of pasting a second copy into the onboarding guide."
-        },
-        {
-          "title": "Write the reason for changes",
-          "body": "Use the revision block to record what changed and why. A note like ‘damaged returns now go to the receiving lead’ tells a reader more than a date by itself."
-        },
-        {
-          "title": "Retire stale copies",
-          "body": "When a step changes, replace any paper copy at the point of use and mark the old digital copy as superseded if you need to keep it for reference."
-        },
-        {
-          "title": "Name a reason to revisit",
-          "body": "Schedule a review when responsibility changes or a recurring exception exposes a gap. A review triggered by actual work is easier to act on than a calendar reminder with no owner."
-        }
-      ]
+      "body": "Choose where the approved file will live and who can replace it. When a step changes, update the revision block and remove outdated printouts from the work area. A draft saved in your browser isn’t a shared team record."
     },
     {
       "id": "closing",
       "title": "Draft your SOP",
-      "body": "[Generate SOP](#tool)"
+      "body": "Start with the notes from one task you can walk through today."
     }
   ],
   "faq": [
     {
-      "question": "Can it turn a screen recording into an SOP?",
-      "answer": "No. Work from a written description of what happened, including any decisions the recording would not explain by itself."
+      "question": "Can I use a meeting transcript?",
+      "answer": "Yes. Remove side conversations, rejected suggestions and confidential details first. Paste only the agreed sequence so a suggestion doesn’t become an instruction."
     },
     {
-      "question": "Will this tool assign tasks to coworkers?",
-      "answer": "No. The SOP describes the work. Assign tasks or collect sign-offs in the system your team already uses for those jobs."
+      "question": "When should I choose Detailed?",
+      "answer": "Try Detailed if you combine actions with “then” in the same sentence. It can separate those actions into individual steps. It doesn’t supply missing company rules."
     },
     {
-      "question": "Can I use a draft for regulated work?",
-      "answer": "Only after the people responsible for that work check it against applicable requirements and approve it through your normal process. A draft does not certify the procedure. See the [terms of use](/terms/)."
+      "question": "Can I come back from another device?",
+      "answer": "There’s no account sync. Save a file if you need to continue reviewing elsewhere. Clearing site data removes the local draft."
     },
     {
-      "question": "Who runs this site?",
-      "answer": "This is an independent site run by its owner. If you spot a problem, use the [contact form](/contact/) and describe what you expected with a short, non-sensitive example."
+      "question": "Does the generator approve a procedure?",
+      "answer": "No. The process owner needs to verify the instructions against workplace requirements and obtain any necessary approvals."
     }
   ],
   "schema": {

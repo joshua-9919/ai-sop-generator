@@ -8,12 +8,12 @@
     {
       "id": "cookies",
       "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "body": "We use no nonessential cookies. Aggregate counts of page views and clicks use no cookies or visitor identifiers. We respect Do Not Track and Global Privacy Control. Before introducing analytics or advertising cookies, we’ll update this policy and request consent where required.\n\nThe [SOP generator](/) uses local storage for the daily draft count and any draft you choose to save. Clear this site’s data in your browser to remove both. The [Privacy Policy](/privacy/) explains what happens to contact messages."
     },
     {
       "id": "non-affiliation",
       "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "body": "This independent site is not affiliated with, sponsored by or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {

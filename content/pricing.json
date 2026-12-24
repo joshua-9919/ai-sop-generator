@@ -8,19 +8,19 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "This is an independent site run by its owner.",
+      "body": "Free is available now. The two proposed options are waitlists only.",
       "items": [
         {
           "title": "Free · $0",
-          "body": "3 generations per day without an account. Edit your draft and export it at no charge. [Generate a draft](/)."
+          "body": "Generate 3 drafts per day without signing in. Edit every section and use all export formats. [Generate a draft](/)."
         },
         {
           "title": "Pro · Proposed $15–$19 per month",
-          "body": "Section-by-section regeneration is planned."
+          "body": "Regenerate individual sections without replacing the entire draft. This feature is planned, not available yet."
         },
         {
           "title": "One-time pack · Proposed $9–$29",
-          "body": "Pack sizes have not been set."
+          "body": "For a project with a fixed end date. The number of generations per pack is undecided."
         }
       ]
     },
@@ -58,21 +58,21 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "[Join the paid-plan waitlist](/contact/) and name the option you’re interested in."
+      "body": "This independent site is run by its owner. To join a waitlist, send the prefilled request with your reply address."
     }
   ],
   "faq": [
     {
-      "question": "Does the waitlist charge me?",
-      "answer": "No. There is nothing to purchase, and joining does not start a subscription."
+      "question": "Does joining a waitlist cost anything?",
+      "answer": "No. You won’t enter payment details or start a subscription."
     },
     {
-      "question": "When will paid uses expire?",
-      "answer": "Expiration dates have not been set."
+      "question": "When would a pack expire?",
+      "answer": "Pack validity and expiration terms have not been set. There are no credits to buy today."
     },
     {
-      "question": "What are the cancellation and refund rules?",
-      "answer": "Cancellation and refund rules will be published in the [Terms of Use](/terms/) before sales open."
+      "question": "Can I cancel or get a refund?",
+      "answer": "There are no current charges to refund or subscriptions to cancel. Cancellation and refund terms would need to be published before sales start."
     }
   ],
   "schema": {

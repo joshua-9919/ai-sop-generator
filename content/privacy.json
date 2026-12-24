@@ -7,43 +7,43 @@
   "sections": [
     {
       "id": "generation",
-      "title": "Notes and generated drafts",
-      "body": "The site processes notes and output to answer your generation request and does not keep them on the server after the request. It does not use them for training.",
+      "title": "Your process notes",
+      "body": "The [SOP generator](/) organizes text in your browser. We don’t send the notes or draft to a model provider, keep a server copy or use them for training.",
       "items": [
         {
-          "title": "Hosting and model processing",
-          "body": "Cloudflare is the planned hosting provider. Model processing will not be enabled until the provider’s training and retention terms are confirmed and any provider retention period is disclosed here."
+          "title": "Hosting",
+          "body": "Cloudflare serves the site and processes connection information such as your IP address. Its operational records may persist after a request ends."
         },
         {
           "title": "Diagnostics",
-          "body": "Service logs omit notes and generated text. Error details are stripped of draft content before logging."
+          "body": "We collect usage events such as a completed draft or an error code, not the text you entered. Don’t include confidential material in a support request."
         }
       ]
     },
     {
       "id": "browser",
-      "title": "Drafts and exports",
-      "body": "A saved draft stays in your browser until you clear it. Files and clipboard copies, including Notion-ready Markdown, are created on your device."
+      "title": "Saved drafts",
+      "body": "Saving a draft keeps the notes, options and result in this browser until replaced or removed. Clear the saved draft before leaving a shared device."
     },
     {
       "id": "limits",
-      "title": "Usage limits",
-      "body": "A random device identifier and a hashed IP address are used to count requests and limit repeated traffic, not to store draft text."
+      "title": "Daily allowance",
+      "body": "A date and count in local storage track the three free drafts. The count starts over at local midnight. Clearing site data removes the count and saved draft."
     },
     {
       "id": "choices",
-      "title": "Messages and privacy requests",
-      "body": "The site keeps contact messages to respond to them. Use the [contact form](/contact/) to ask about access, correction, or deletion; include only what is needed to identify your request."
+      "title": "Contact and deletion",
+      "body": "We store your contact details and message in Cloudflare D1 to answer requests or manage waitlist interest. There’s no automatic deletion schedule. For access, correction or deletion, email [hello@aisopgenerators.com](mailto:hello@aisopgenerators.com)."
     },
     {
       "id": "optional",
-      "title": "Analytics and payment",
-      "body": "Analytics and payments are not enabled. See the [Cookies Policy](/cookies/) for how optional analytics would be handled."
+      "title": "Other services",
+      "body": "There’s no checkout, advertising cookie or third-party session recording. See the [Cookie Policy](/cookies/) for details."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job, such as whether it succeeded. Your downloads stay wherever you save them."
     }
   ],
   "schema": {
