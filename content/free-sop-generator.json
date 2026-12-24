@@ -1,0 +1,129 @@
+{
+  "title": "Free SOP Generator | AI Sop Generator",
+  "description": "Use the free SOP generator to draft a standard operating procedure without an account. Edit your draft and export it in the browser.",
+  "h1": "Free SOP Generator",
+  "heroText": "Use this free SOP generator to turn rough process notes into an editable standard operating procedure. No account is required.",
+  "ctas": [
+    {
+      "label": "Generate SOP",
+      "href": "/free-sop-generator/#tool",
+      "primary": true
+    },
+    {
+      "label": "Try an example",
+      "href": "/free-sop-generator/#draft-example",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "allowance",
+      "title": "Your daily allowance",
+      "body": "Free use includes 3 generations per day. The tool shows how many you have left and when the allowance resets.",
+      "items": [
+        {
+          "title": "Draft one procedure at a time",
+          "body": "If your notes cover both opening the store and reconciling the register at closing, split them by task. That gives each document a clear starting point and finish."
+        },
+        {
+          "title": "When you reach the limit",
+          "body": "Keep working on the draft you already have. If you need to generate another before your allowance resets, see [pricing and paid option updates](/pricing/) for current availability."
+        }
+      ]
+    },
+    {
+      "id": "draft-example",
+      "title": "Example: Return intake",
+      "body": "Sample notes: “Find the original order. Check the item against the return request. If the item doesn’t match, set it aside for review. Record the outcome on the order.”",
+      "items": [
+        {
+          "title": "Make the handoff visible",
+          "body": "The exception row can keep the mismatch separate from the normal path. In this example, it tells the reader when to stop rather than letting the return proceed as if everything matched."
+        },
+        {
+          "title": "Add the missing owner",
+          "body": "A bracketed label such as [Role] flags an answer your notes didn’t supply. Here, replace it with the real job title of the person who can review the mismatch."
+        },
+        {
+          "title": "Decide where it ends",
+          "body": "If the return team only logs intake and a different team issues refunds, leave refund processing out of this document. Link to that procedure wherever your team keeps its instructions."
+        }
+      ]
+    },
+    {
+      "id": "exports",
+      "title": "Take your draft with you",
+      "body": "Exports use the current edits and are created in your browser without a file upload. Choose the format based on what the next reader needs to do.",
+      "items": [
+        {
+          "title": "Markdown",
+          "body": "Copy or download Markdown when your team maintains plain-text documents. A text diff makes it easy to spot which instructions changed between saved versions."
+        },
+        {
+          "title": "Notion-ready Markdown",
+          "body": "Copy this version for headings, tables, and task-list syntax (`- [ ]`). Check the pasted result in the destination page before asking someone else to use it."
+        },
+        {
+          "title": "Print or PDF",
+          "body": "Use the print view for a paper handoff, or save a PDF through your browser’s print dialog. Preview the pages before printing an exception table with long entries."
+        },
+        {
+          "title": "Word export",
+          "body": "Download a formatted .docx for a reviewer who works in Word. If they send back changes, settle them in the document your team will actually maintain."
+        }
+      ]
+    },
+    {
+      "id": "ownership",
+      "title": "About this site",
+      "body": "This is an independent site run by its owner. Read the [privacy policy for process notes](/privacy/) before pasting workplace material."
+    },
+    {
+      "id": "closing",
+      "title": "Start with one routine",
+      "body": "Generate an SOP for the next task you need to hand off."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I use names or job titles in an SOP?",
+      "answer": "Use job titles where duties stay the same when people change. Keep a separate contact list if the operator needs a current name or number to reach the person on duty."
+    },
+    {
+      "question": "Can I write a procedure for someone new to the task?",
+      "answer": "Yes. Say who will follow it, and spell out local shorthand they may not recognize. If you have a draft already, use the [step-by-step SOP review guide](/automatic-sop-generator/) to check whether the instructions can stand on their own."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Sop Generator",
+        "applicationCategory": "BusinessApplication",
+        "url": "https://site.example/free-sop-generator"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I use names or job titles in an SOP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use job titles where duties stay the same when people change. Keep a separate contact list if the operator needs a current name or number to reach the person on duty."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I write a procedure for someone new to the task?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Say who will follow it, and spell out local shorthand they may not recognize. If you have a draft already, use the [step-by-step SOP review guide](/automatic-sop-generator/) to check whether the instructions can stand on their own."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

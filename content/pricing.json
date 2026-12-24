@@ -1,0 +1,96 @@
+{
+  "title": "AI Sop Generator Pricing | Free Drafts and Paid Options",
+  "description": "See what Free includes and compare the proposed options for recurring SOP work and one-time projects.",
+  "h1": "AI Sop Generator Pricing",
+  "heroText": "Draft an SOP for a single handoff or plan for a larger documentation project.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "This is an independent site run by its owner.",
+      "items": [
+        {
+          "title": "Free · $0",
+          "body": "3 generations per day without an account. Edit your draft and export it at no charge. [Generate a draft](/)."
+        },
+        {
+          "title": "Pro · Proposed $15–$19 per month",
+          "body": "Section-by-section regeneration is planned."
+        },
+        {
+          "title": "One-time pack · Proposed $9–$29",
+          "body": "Pack sizes have not been set."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Which option fits?",
+      "body": "",
+      "table": {
+        "columns": [
+          "Option",
+          "Best fit"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "An occasional handoff or a first SOP"
+            ]
+          },
+          {
+            "cells": [
+              "Pro",
+              "Operations teams revising procedures throughout the month"
+            ]
+          },
+          {
+            "cells": [
+              "One-time pack",
+              "Consultants documenting a batch of procedures for a client"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "[Join the paid-plan waitlist](/contact/) and name the option you’re interested in."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the waitlist charge me?",
+      "answer": "No. There is nothing to purchase, and joining does not start a subscription."
+    },
+    {
+      "question": "When will paid uses expire?",
+      "answer": "Expiration dates have not been set."
+    },
+    {
+      "question": "What are the cancellation and refund rules?",
+      "answer": "Cancellation and refund rules will be published in the [Terms of Use](/terms/) before sales open."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Pricing",
+        "item": "https://site.example/pricing"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "AI Sop Generator Terms of Use",
+  "description": "Read the conditions for submitting process notes, reviewing generated SOPs, and using the service.",
+  "h1": "Terms of Use",
+  "heroText": "These terms apply to the SOP drafting service. This is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "review",
+      "title": "Review before use",
+      "body": "Every generated draft needs human review. Check that the numbered steps follow the actual workflow and that the exception table gives staff the correct escalation path before putting the procedure into use.",
+      "items": [
+        {
+          "title": "Check missing details",
+          "body": "Replace placeholders with verified information. You are responsible for deciding whether the completed SOP fits your organization's procedures and applicable requirements."
+        }
+      ]
+    },
+    {
+      "id": "inputs",
+      "title": "Use notes you can share",
+      "body": "Submit only material you have the right to use and share lawfully. Do not paste confidential material you are not authorized to disclose; see the [Privacy Policy](/privacy/) for how requests are handled."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Use the service fairly",
+      "body": "Do not bypass usage limits, scrape the service, disrupt it, or resell access to its API."
+    },
+    {
+      "id": "legal-questions",
+      "title": "Questions about these terms",
+      "body": "Use the [contact form](/contact/) for questions about these terms. No separate paid-service terms apply while paid plans are not offered."
+    },
+    {
+      "id": "trademarks",
+      "title": "Third-party trademarks",
+      "body": "Scribe and IT Glue are trademarks of their respective owners. This site is not affiliated with, sponsored by, or endorsed by them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms of Use",
+        "item": "https://site.example/terms"
+      }
+    ]
+  }
+}

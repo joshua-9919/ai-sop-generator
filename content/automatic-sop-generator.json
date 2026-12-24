@@ -1,0 +1,111 @@
+{
+  "title": "Automatic SOP Generator | AI Sop Generator",
+  "description": "Use the automatic SOP generator to organize rough notes, then follow three steps to check the draft before anyone works from it.",
+  "h1": "Automatic SOP Generator",
+  "heroText": "This automatic SOP generator organizes your notes into a first draft. A person who knows the process should check the decisions and instructions before anyone follows them.",
+  "ctas": [
+    {
+      "label": "Generate SOP",
+      "href": "/automatic-sop-generator/#tool",
+      "primary": true
+    },
+    {
+      "label": "Try an example",
+      "href": "/automatic-sop-generator/#three-steps",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-steps",
+      "title": "From notes to trial run",
+      "body": "Use a routine handoff as a test case: a support rep sends a defect report to the product team. The same method works when notes come from a meeting instead of a written checklist.",
+      "steps": [
+        {
+          "title": "Paste what happens",
+          "body": "Start with notes like these: “Rep records the affected feature and how to reproduce the issue. If they can’t reproduce it, ask the customer for more detail. Send the report to the product team and record the handoff in the ticket.” For other routines, include what starts the work and where it ends."
+        },
+        {
+          "title": "Generate the first draft",
+          "body": "The tool arranges the text into eight sections. Look for the actions on the normal path in the numbered steps; in this example, the instruction to ask for more detail belongs with the exception for a defect that can’t be reproduced."
+        },
+        {
+          "title": "Walk through the steps",
+          "body": "Give a colleague a sample ticket and the draft, but don’t explain the routine out loud. If they stop to ask where to send the report, note exactly where they got stuck. Add the confirmed destination before running the test again."
+        }
+      ]
+    },
+    {
+      "id": "what-to-review",
+      "title": "What to review",
+      "body": "Check the details against the work itself. A clear sentence can still describe the wrong process.",
+      "items": [
+        {
+          "title": "Check prerequisites",
+          "body": "Confirm the operator can open the ticket and reach the destination for the report. If access needs approval, identify who can grant it before the operator starts."
+        },
+        {
+          "title": "Verify the finish",
+          "body": "Make the verification checklist point to something observable. For this handoff, look for a ticket entry that records where the report went, rather than a box that only says “Done.”"
+        },
+        {
+          "title": "Update the revision block",
+          "body": "Record who approved the tested procedure and when the change takes effect. For a revision to an existing procedure, name the change so a returning operator knows what to do differently."
+        }
+      ]
+    },
+    {
+      "id": "working-draft",
+      "title": "Keep a review copy",
+      "body": "Keep the review copy separate from the instructions people use on shift. Use [free draft and export options](/free-sop-generator/) when you’re ready to move the working copy into your own document system.",
+      "items": [
+        {
+          "title": "Resolve conflicting instructions",
+          "body": "If a rep says to route every issue to Product but the existing procedure routes access problems to IT, ask the process owner which rule applies before treating either account as authoritative."
+        },
+        {
+          "title": "Protect the live version",
+          "body": "Mark an unapproved document as a draft in its title. After approval, update the location operators already consult so they don’t have to choose between two active procedures."
+        },
+        {
+          "title": "Keep risky examples out",
+          "body": "Write practice tickets with fictional customer details. Check the [terms for using workplace inputs](/terms/) before supplying material from a project or client."
+        }
+      ]
+    },
+    {
+      "id": "ownership",
+      "title": "About this site",
+      "body": "This is an independent site run by its owner. For a fresh start, use the [SOP drafting homepage](/)."
+    },
+    {
+      "id": "closing",
+      "title": "Draft your next process",
+      "body": "Generate an SOP from a routine you can test yourself."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Sop Generator",
+        "applicationCategory": "BusinessApplication",
+        "url": "https://site.example/automatic-sop-generator"
+      },
+      {
+        "@type": "Article",
+        "headline": "From notes to trial run",
+        "mainEntityOfPage": "https://site.example/automatic-sop-generator",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Sop Generator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Sop Generator"
+        }
+      }
+    ]
+  }
+}

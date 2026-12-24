@@ -1,0 +1,25 @@
+{
+  "title": "AI Sop Generator Cookies Policy",
+  "description": "Find out which information your browser stores and how to remove it.",
+  "h1": "Cookies Policy",
+  "heroText": "This page explains what the SOP generator stores in your browser. This is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "local-storage",
+      "title": "Essential browser storage",
+      "body": "The browser can keep a draft locally and hold a random identifier used for the daily generation limit. Clearing this site's browser data removes both from that browser."
+    },
+    {
+      "id": "analytics",
+      "title": "Optional analytics",
+      "body": "No analytics cookies are enabled. If site analytics are added, this policy will identify the provider, purpose, duration, and choices before analytics are enabled; notes and drafts will be excluded from collection.",
+      "items": [
+        {
+          "title": "Related privacy details",
+          "body": "The [Privacy Policy](/privacy/) explains what happens outside your browser. Use the [contact form](/contact/) for questions about stored data."
+        }
+      ]
+    }
+  ]
+}

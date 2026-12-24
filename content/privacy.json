@@ -1,0 +1,62 @@
+{
+  "title": "AI Sop Generator Privacy Policy",
+  "description": "See how generation requests, local drafts, usage limits, and contact messages are handled.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers what happens to your notes when you request a draft and what stays in your browser. This is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "generation",
+      "title": "Notes and generated drafts",
+      "body": "The site processes notes and output to answer your generation request and does not keep them on the server after the request. It does not use them for training.",
+      "items": [
+        {
+          "title": "Hosting and model processing",
+          "body": "Cloudflare is the planned hosting provider. Model processing will not be enabled until the provider’s training and retention terms are confirmed and any provider retention period is disclosed here."
+        },
+        {
+          "title": "Diagnostics",
+          "body": "Service logs omit notes and generated text. Error details are stripped of draft content before logging."
+        }
+      ]
+    },
+    {
+      "id": "browser",
+      "title": "Drafts and exports",
+      "body": "A saved draft stays in your browser until you clear it. Files and clipboard copies, including Notion-ready Markdown, are created on your device."
+    },
+    {
+      "id": "limits",
+      "title": "Usage limits",
+      "body": "A random device identifier and a hashed IP address are used to count requests and limit repeated traffic, not to store draft text."
+    },
+    {
+      "id": "choices",
+      "title": "Messages and privacy requests",
+      "body": "The site keeps contact messages to respond to them. Use the [contact form](/contact/) to ask about access, correction, or deletion; include only what is needed to identify your request."
+    },
+    {
+      "id": "optional",
+      "title": "Analytics and payment",
+      "body": "Analytics and payments are not enabled. See the [Cookies Policy](/cookies/) for how optional analytics would be handled."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://site.example/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy Policy",
+        "item": "https://site.example/privacy"
+      }
+    ]
+  }
+}

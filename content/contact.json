@@ -1,0 +1,37 @@
+{
+  "title": "AI Sop Generator Contact",
+  "description": "Send a question about an SOP draft, suggest a feature, or ask about pricing or privacy.",
+  "h1": "Contact",
+  "heroText": "Use the form to send your message. This is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "message",
+      "title": "What to include",
+      "body": "",
+      "items": [
+        {
+          "title": "A draft issue",
+          "body": "Share a short, anonymized sample of your notes, the section that looked wrong, and what you expected it to say."
+        },
+        {
+          "title": "A feature request",
+          "body": "Describe the procedure you were documenting and what you still had to do by hand."
+        },
+        {
+          "title": "A plan question or waitlist request",
+          "body": "Name the option on the [pricing page](/pricing/) and say what you want to know, or ask to be added to the paid-plan waitlist."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Say which record you want to ask about. Read the [Privacy Policy](/privacy/) before including any personal details."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot review",
+      "body": "Please do not send passwords, personnel records, or full confidential SOPs. The owner cannot approve procedures for your workplace."
+    }
+  ]
+}

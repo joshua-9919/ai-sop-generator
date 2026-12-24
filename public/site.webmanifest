@@ -1,0 +1,16 @@
+{
+  "name": "AI Sop Generator",
+  "short_name": "AI Sop Generator",
+  "description": "Turn process notes into an editable standard operating procedure and export your draft without signing up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#9deaca",
+  "theme_color": "#9deaca",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
