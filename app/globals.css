@@ -1,4 +1,8 @@
+@import "@fontsource/archivo/latin-800.css";
+@import "@fontsource/public-sans/latin-400.css";
+@import "@fontsource/public-sans/latin-700.css";
 @import "tailwindcss";
+@import "./sop.css";
 @import "./frame-theme.css";
 
 /* This site's stylesheet. It is the site's own file: its engineer writes the

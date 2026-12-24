@@ -17,7 +17,7 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
+  notes:'Process notes',example:'Try an example',discard:'Undo example',seed:'Sample notes',preview:'See all eight sample sections',placeholder:'Paste meeting notes, spoken instructions or a list of steps…',hint:'20–12,000 characters',more:'More options',start:'Generate SOP',add:'Add process notes',short:'Add at least 20 characters',long:'Shorten notes to 12,000 characters',wait:'Organizing steps and exceptions',cancel:'Cancel',checking:'Checking eight sections',load:'The drafting tool could not load. Check your connection and retry.',invalid:'We couldn’t assemble all eight sections. Check your notes and try again.',remaining:'of 3 drafts left in this browser. Resets at local midnight.',limit:'All 3 drafts used. Try again at local midnight or keep editing your last draft.',previous:'Return to previous draft',storage:'Storage unavailable. The count applies to this tab only.',
   // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
 
@@ -52,3 +52,14 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
+
+export const sop={role:'[Role]',action:'[Action]',process:'[Process]',scope:'[Scope]',id:'[Document ID]',trigger:'[Trigger]',require:'[Prerequisites]',check:'[Verification criterion]',version:'[Version]',date:'[Date]',change:'[Change]',formal:'The purpose of this procedure is to document the following activity: ',standard:'Document the process: ',
+ headings:['Purpose','Scope','Roles & Responsibilities','Prerequisites','Numbered Steps','Exception/Troubleshooting Table','QA Verification Checklist','Revision Block'],columns:['Trigger','Action','Owner'],revision:['Version','Date','Change'],
+ example:'Owner: Shipping clerk\nBefore packing, get the order sheet.\nMatch each item to the order sheet. Record the parcel weight.\nIf a line is missing, hold the parcel and notify the shift lead.\nVerify that the label matches the delivery address.',
+};
+export const editorText={title:'Title',id:'Document ID',draft:'Editable SOP',review:'Check bracketed details and confirm the procedure with its owner.',up:'Move up',down:'Move down',remove:'Remove',addStep:'Add step',addRow:'Add exception',addCheck:'Add check',done:'Verified',save:'Save on this device',clear:'Clear saved draft',restore:'Open saved draft',saved:'Saved in this browser.',cleared:'Local copy deleted. The open draft stays in memory.',storeError:'Browser storage unavailable. Download a copy before leaving.',
+ word:'Download Word',md:'Download Markdown',copy:'Copy Markdown',notion:'Copy for Notion',print:'Print / PDF',export:'Export SOP',preparing:'Preparing Word file…',copied:'Copied to clipboard.',download:'Download started.',fail:'Could not prepare this file. Check your connection and retry.',copyFail:'Clipboard unavailable. Select and copy the text below.',undo:'Undo last edit',feedback:'Send feedback',confirm:'Replace saved copy',edit:'Edit notes',back:'Back to draft',sample:'Sample SOP',newDraft:'Start over',check:'Check',step:'Step',row:'Exception',reset:'Restore section',resetHelp:'Restore the original generated version of a section without using another draft.'};
+
+export const options=[{"id":"title","kind":"text","label":"Title"},{"id":"department","kind":"text","label":"Department or industry"},{"id":"reader","kind":"text","label":"Reader"},{"id":"length","kind":"select","label":"Length","options":[{"value":"standard","label":"Standard"},{"value":"brief","label":"Brief"},{"value":"detailed","label":"Detailed"}]},{"id":"tone","kind":"select","label":"Tone","options":[{"value":"neutral","label":"Neutral"},{"value":"formal","label":"Formal"}]}] as const;
+export const chrome={skip:'Skip to content',menu:'Menu',email:'hello@aisopgenerators.com',credit:'Made with ShipSite.ai',faq:'Frequently asked questions'};
+export const support={name:'Name (optional)',reply:'Reply email',subject:'Subject',message:'Message',send:'Send message',sending:'Sending…',ok:'Message saved. We’ll use your email to reply.',error:'Message not saved. Check your details and try again.',limit:'Too many messages. Wait ten minutes before trying again.',home:'Open AI SOP Generator',wait:'Join waitlist'};

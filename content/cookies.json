@@ -1,25 +1,25 @@
 {
-  "title": "AI Sop Generator Cookies Policy",
-  "description": "Find out which information your browser stores and how to remove it.",
-  "h1": "Cookies Policy",
-  "heroText": "This page explains what the SOP generator stores in your browser. This is an independent site run by its owner.",
+  "title": "Cookie Policy — AI Sop Generator",
+  "description": "Cookie Policy for AI Sop Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Sop Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "local-storage",
-      "title": "Essential browser storage",
-      "body": "The browser can keep a draft locally and hold a random identifier used for the daily generation limit. Clearing this site's browser data removes both from that browser."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "analytics",
-      "title": "Optional analytics",
-      "body": "No analytics cookies are enabled. If site analytics are added, this policy will identify the provider, purpose, duration, and choices before analytics are enabled; notes and drafts will be excluded from collection.",
-      "items": [
-        {
-          "title": "Related privacy details",
-          "body": "The [Privacy Policy](/privacy/) explains what happens outside your browser. Use the [contact form](/contact/) for questions about stored data."
-        }
-      ]
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-24"
+  }
 }

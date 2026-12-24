@@ -196,10 +196,20 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { events } from './backend/events.mjs';
+import { contact } from './backend/contact.mjs';
+import { handleShipsiteAuth } from './lib/shipsite-auth.mjs';
+import { handleShipsiteRelay } from './lib/shipsite-relay.mjs';
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (relayResponse) return relayResponse;
+    if(new URL(request.url).pathname==='/api/_site/events')return events(request,env);
+    if(new URL(request.url).pathname==='/api/_site/contact')return contact(request,env);
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);

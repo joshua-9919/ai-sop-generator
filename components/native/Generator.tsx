@@ -1,0 +1,62 @@
+'use client';
+import {useState,useEffect,useRef} from 'react';
+import {ToolFrame,PrimaryAction} from '../Layout';
+import {empty,generate,valid,type Notes,type Draft} from '../../lib/procedure';
+import {sop,editorText as e,options,type UiStrings} from '../../lib/ui-strings';
+import {Editor,Paper} from './Editor';
+const example={...empty,notes:sop.example},sampleDraft=generate(example);
+const key='sop:local',quota='sop:count';
+let session='';
+function count(increment=false){
+ const day=new Date().toDateString();let stored=true,record=session;
+ try{record=localStorage.getItem(quota)||''}catch{stored=false}
+ const used=record.startsWith(day+':')?Number(record.split(':')[1])||0:0;
+ const n=Math.min(3,used+Number(increment));
+ if(increment){session=day+':'+n;try{localStorage.setItem(quota,session)}catch{stored=false}}
+ return {left:3-n,stored};
+}
+type Work={input:Notes,d?:Draft,sample?:boolean};
+export function Generator({u}:{u:UiStrings}){
+ const [work,set]=useState<Work>({input:empty}),[backup,backupSet]=useState<Work>(),[old,keep]=useState<Work>();
+ const {input,d}=work,[edit,editing]=useState(true),[err,error]=useState(''),[notice,msg]=useState(''),[saved,save]=useState(false),[confirm,ask]=useState(false);
+ const [usage,refresh]=useState({left:3,stored:true}),[job,progress]=useState<{done:number,total:number}>(),[version,bump]=useState(0);
+ const worker=useRef<Worker|null>(null),notes=useRef<HTMLTextAreaElement>(null),result=useRef<HTMLDivElement>(null);
+ useEffect(()=>{function sync(){refresh(count());try{save(!!localStorage.getItem(key))}catch{}}sync();const timer=setInterval(sync,15000);window.addEventListener('storage',sync);return()=>{worker.current?.terminate();clearInterval(timer);window.removeEventListener('storage',sync)}},[]);
+ const demo=input.notes===example.notes,size=Array.from(input.notes).length,problem=size>12000?u.long:input.notes.trim().length<20?u.short:!demo&&!usage.left?u.limit:'';
+ function clear(){error('');msg('');ask(false)}
+ function update(field:keyof Notes,value:string){clear();set({...work,input:{...input,[field]:value}})}
+ function open(w:Work){clear();set(w);bump(n=>n+1);editing(!w.d);requestAnimationFrame(()=>{(w.d?result.current:notes.current)?.focus({preventScroll:true});document.getElementById('tool')?.scrollIntoView({block:'start'})})}
+ function tryExample(){if(backup){open(backup);backupSet(undefined)}else{backupSet(work);open({input:example})}}
+ function stop(){worker.current?.terminate();worker.current=null;progress(undefined)}
+ function run(){
+ if(job)return;clear();const daily=count();refresh(daily);
+ if(problem||(!daily.left&&!demo)){error(problem||u.limit);notes.current?.focus();return}
+ progress({done:0,total:0});
+ try{const w=new Worker(new URL('./draft.worker.ts',import.meta.url));worker.current=w;
+ w.onerror=()=>{stop();error(u.load)};
+ w.onmessage=({data})=>{if(w!==worker.current)return;
+ if('done' in data){progress(data);return}
+ stop();if(data.error||!valid(data.draft)){error(u.invalid);return}
+ if(!demo)refresh(count(true));if(d)keep(work);open({input,d:data.draft,sample:demo})};w.postMessage(input)
+ }catch{stop();error(u.load)}
+ }
+ function store(action:string){try{clear();if(action===e.clear){localStorage.removeItem(key);save(false);msg(e.cleared)}else if(action===e.restore){const next=JSON.parse(localStorage.getItem(key)||'null');if(!next||!valid(next.d))throw Error();keep(work);open(next)}else if(saved&&!confirm)ask(true);else{localStorage.setItem(key,JSON.stringify(work));save(true);msg(e.saved)}}catch{msg(e.storeError)}}
+ const state=job?'working':err?'error':d&&!edit?'success':'idle';
+ return <><ToolFrame id="tool" label={u.start} state={state} error={err?'notes':undefined}>
+ <div className="ss-stack composer" data-capability="draft-sop" data-operation="tool-spec" data-state={state} data-shipsite-sample={(demo||(!edit&&work.sample))?'true':undefined}>
+ {edit?<><div id="entry" className="ss-stack"><div className="ss-repel"><label htmlFor="notes"><strong>{u.notes}</strong></label><button className="quiet" data-shipsite-sample="true" disabled={!!job} onClick={tryExample}>{backup?u.discard:u.example}</button></div>
+ <div className="ss-fields"><div className="ss-field"><textarea data-clarity-mask="true" className="ss-field-control" rows={10} id="notes" data-tool-input="notes" ref={notes} value={input.notes} onChange={ev=>update('notes',ev.target.value)} readOnly={!!job} placeholder={u.placeholder} aria-describedby="counter" aria-invalid={!!err}/></div></div>
+ <div className="ss-repel"><small id="counter">{size?`${size.toLocaleString('en-US')} / 12,000`:u.hint}</small>{saved&&!job&&<button className="quiet" onClick={()=>store(e.restore)}>{e.restore}</button>}</div></div>
+ <details className="settings"><summary>{u.more}</summary><div className="pair">{options.map(o=><label key={o.id}>{o.label}{'options' in o?<select disabled={!!job} data-tool-input={o.id} value={input[o.id]} onChange={ev=>update(o.id,ev.target.value)}>{o.options.map(opt=><option key={opt.value} value={opt.value}>{opt.label}</option>)}</select>:<input disabled={!!job} value={input[o.id]} data-tool-input={o.id} onChange={ev=>update(o.id,ev.target.value)}/>}</label>)}</div></details>
+ {err&&<p role="alert">{err}</p>}
+ <PrimaryAction data-jtbd-action="draft-sop" data-tool-action="draft-sop" aria-disabled={!!problem||!!job} aria-busy={!!job} onClick={run}>{job?u.wait:!size?u.add:problem===u.short||problem===u.long?problem:u.start}</PrimaryAction>
+ {job&&<div className="ss-stack" role="status"><strong>{job.total&&job.done===job.total?u.checking:u.wait} {job.total?`${job.done} / ${job.total}`:''}</strong><progress max={job.total||1} value={job.done} aria-label={u.wait}/><button onClick={stop}>{u.cancel}</button></div>}
+ {d&&!job&&<button className="quiet" onClick={()=>open(work)}>{e.back}</button>}</>:d&&<div className="ss-stack answer" tabIndex={-1} ref={result}><div className="ss-repel"><button className="quiet" onClick={()=>editing(true)}>{e.edit}</button>{backup&&<button className="quiet" onClick={tryExample}>{u.discard}</button>}<button className="quiet" onClick={()=>{keep(work);open({input:empty});backupSet(undefined)}}>{e.newDraft}</button></div>
+ <Editor key={version} d={d} sample={!!work.sample} change={v=>{clear();set({...work,d:v})}}/>
+ <div className="ss-cluster"><button onClick={()=>store(e.save)}>{confirm?e.confirm:e.save}</button>{saved&&<button onClick={()=>store(e.clear)}>{e.clear}</button>}</div></div>}
+ {old&&!job&&<button className="quiet" onClick={()=>{keep(work);open(old)}}>{u.previous}</button>}
+ {notice&&<p role="status">{notice}</p>}{(!edit||size>0||usage.left<3)&&<small>{usage.left} {u.remaining} {!usage.stored&&u.storage}</small>}
+ <span role="status" className="visually-hidden">{!edit&&d?.title}</span></div></ToolFrame>
+ {!d&&!job&&<div data-shipsite-sample="true" id="example" className="sample"><div className="ss-stack"><h2>{u.seed}</h2><p>{sop.example}</p></div><div className="ss-stack"><h2>{e.sample}</h2><ol>{sampleDraft.steps.map((s,i)=><li key={i}>{s}</li>)}</ol><details><summary>{u.preview}</summary><Paper d={sampleDraft}/></details></div></div>}
+ </>
+}
