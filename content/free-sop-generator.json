@@ -34,7 +34,7 @@
     {
       "id": "draft-example",
       "title": "Example: Return intake",
-      "body": "Sample notes: “Find the original order. Check the item against the return request. If the item doesn’t match, set it aside for review. Record the outcome on the order.”",
+      "body": "Sample notes: “Find the original order. Check the item against the return request. If the item doesn’t match, set it aside for review. Record the outcome on the order.” For a shift handoff, use the [store opening and closing SOP](https://aisopgenerators.com/templates/store-opening-closing-sop/) to assign closing checks. For reimbursements, use the [expense approval SOP](https://aisopgenerators.com/templates/expense-approval-sop/) to check receipts before approval.",
       "items": [
         {
           "title": "Make the handoff visible",

@@ -1,4 +1,5 @@
 'use client';
+import {track} from '../../lib/shipsite-events';
 import {useState,useEffect,useRef} from 'react';
 import {ToolFrame,PrimaryAction} from '../Layout';
 import {empty,generate,valid,type Notes,type Draft} from '../../lib/procedure';
@@ -17,7 +18,7 @@ async function count(consume=false){
  const {left}=await r.json();if(!Number.isInteger(left)||(!r.ok&&r.status!==429))throw Error();
  return {left:Number(left),stored,allowed:r.ok};
 }
-type Work={input:Notes,d?:Draft,sample?:boolean};
+type Work={template?:string,input:Notes,d?:Draft,sample?:boolean};
 export function Generator({u}:{u:UiStrings}){
  const [work,set]=useState<Work>({input:empty}),[backup,backupSet]=useState<Work>(),[old,keep]=useState<Work>();
  const {input,d}=work,[edit,editing]=useState(true),[err,error]=useState(''),[notice,msg]=useState(''),[saved,save]=useState(false),[confirm,ask]=useState(false);
@@ -26,7 +27,8 @@ export function Generator({u}:{u:UiStrings}){
  useEffect(()=>{
  const selected=new URLSearchParams(location.search).get('template');
  const t=library.find(row=>row[0]===selected);
- if(t)set({input:{...empty,title:t[1]+' SOP',reader:t[2],notes:[...t.slice(5,9),`If ${t[9].toLowerCase()}, ${t[10].toLowerCase()}`].join('.\n')+'.'}});
+ if(t)track('template_entry',{tool:t[0]});
+ if(t)set({template:t[0],input:{...empty,title:t[1]+' SOP',reader:t[2],notes:[...t.slice(5,9),`If ${t[9].toLowerCase()}, ${t[10].toLowerCase()}`].join('.\n')+'.'}});
  function sync(){count().then(refresh).catch(()=>refresh({left:-1,stored:true}));try{save(!!localStorage.getItem(key))}catch{}}sync();const timer=setInterval(sync,60000);window.addEventListener('storage',sync);return()=>{worker.current?.terminate();clearInterval(timer);window.removeEventListener('storage',sync)}},[]);
  const demo=input.notes===example.notes,size=Array.from(input.notes).length,problem=size>12000?u.long:Array.from(input.notes.trim()).length<20?u.short:!demo&&!usage.left?u.limit:'';
  function clear(){error('');msg('');ask(false)}
@@ -34,9 +36,11 @@ export function Generator({u}:{u:UiStrings}){
  function open(w:Work){clear();set(w);bump(n=>n+1);editing(!w.d);requestAnimationFrame(()=>{(w.d?result.current:notes.current)?.focus({preventScroll:true});document.getElementById('tool')?.scrollIntoView({block:'start'})})}
  function tryExample(){if(backup){open(backup);backupSet(undefined)}else{backupSet(work);open({input:example})}}
  function stop(){worker.current?.terminate();worker.current=null;progress(undefined)}
+ const template=library.find(row=>row[0]===work.template)?.[0];
  function run(){
  if(job)return;clear();
  if(problem){error(problem||u.limit);notes.current?.focus();return}
+ if(!demo)track('task_start',template?{tool:template}:{});
  progress({done:0,total:0});
  try{const w=new Worker(new URL('./draft.worker.ts',import.meta.url));worker.current=w;
  w.onerror=()=>{stop();error(u.load)};
@@ -44,7 +48,9 @@ export function Generator({u}:{u:UiStrings}){
  if('done' in data){progress(data);return}
  if(data.error||!valid(data.draft)){stop();error(u.invalid);return}
  if(!demo){try{const daily=await count(true);refresh(daily);if(w!==worker.current)return;if(!daily.allowed){stop();error(u.limit);return}}catch{if(w===worker.current){stop();error('Could not verify the daily limit. Check your connection and try again.')}return}}
- stop();if(d)keep(work);open({input,d:data.draft,sample:demo})};w.postMessage(input)
+ stop();if(d)keep(work);
+ if(!demo)track('task_complete',template?{tool:template}:{});
+ open({template,input,d:data.draft,sample:demo})};w.postMessage(input)
  }catch{stop();error(u.load)}
  }
  function store(action:string){try{clear();if(action===e.clear){localStorage.removeItem(key);save(false);msg(e.cleared)}else if(action===e.restore){const next=JSON.parse(localStorage.getItem(key)||'null');if(!next||!valid(next.d))throw Error();keep(work);open(next)}else if(saved&&!confirm)ask(true);else{localStorage.setItem(key,JSON.stringify(work));save(true);msg(e.saved)}}catch{msg(e.storeError)}}
@@ -59,7 +65,7 @@ export function Generator({u}:{u:UiStrings}){
  <PrimaryAction data-jtbd-action="draft-sop" data-tool-action="draft-sop" aria-disabled={!!problem||!!job} aria-busy={!!job} onClick={run}>{job?u.wait:!size?u.add:problem===u.short||problem===u.long?problem:u.start}</PrimaryAction>
  {job&&<div className="ss-stack" role="status"><strong>{job.total&&job.done===job.total?u.checking:u.wait} {job.total?`${job.done} / ${job.total}`:''}</strong><progress max={job.total||1} value={job.done} aria-label={u.wait}/><button onClick={stop}>{u.cancel}</button></div>}
  {d&&!job&&<button className="quiet" onClick={()=>open(work)}>{e.back}</button>}</>:d&&<div className="ss-stack answer" tabIndex={-1} ref={result}><div className="ss-repel"><button className="quiet" onClick={()=>editing(true)}>{e.edit}</button>{backup&&<button className="quiet" onClick={tryExample}>{u.discard}</button>}<button className="quiet" onClick={()=>{keep(work);open({input:empty});backupSet(undefined)}}>{e.newDraft}</button></div>
- <Editor key={version} d={d} sample={!!work.sample} change={v=>{clear();set({...work,d:v})}}/>
+ <Editor template={template} key={version} d={d} sample={!!work.sample} change={v=>{clear();set({...work,d:v})}}/>
  <div className="ss-cluster"><button onClick={()=>store(e.save)}>{confirm?e.confirm:e.save}</button>{saved&&<button onClick={()=>store(e.clear)}>{e.clear}</button>}</div></div>}
  {old&&!job&&<button className="quiet" onClick={()=>{keep(work);open(old)}}>{u.previous}</button>}
  {notice&&<p role="status">{notice}</p>}{usage.left>=0&&<small>{usage.left} {u.remaining} {!usage.stored&&u.storage}</small>}

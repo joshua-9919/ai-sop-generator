@@ -7,7 +7,7 @@ export function markdown(d:Draft,notion=false){
  return ['# '+safe(d.title),notion?'**'+safe(d.document_id)+'**':safe(d.document_id),...content.map((s,i)=>`## ${u.headings[i]}\n\n${s}`)].join('\n\n')+'\n';
 }
 export function download(blob:Blob,extension:string){
- const url=URL.createObjectURL(blob);const a=document.createElement('a');a.download='SOP.'+extension;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.download='SOP.'+extension;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 export async function word(d:Draft){
  const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,HeadingLevel,WidthType,LevelFormat}=await import('docx').catch(()=>{throw new Error('word-load')});

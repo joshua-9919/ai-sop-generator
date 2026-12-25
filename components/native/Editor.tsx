@@ -1,4 +1,5 @@
 'use client';
+import {track} from '../../lib/shipsite-events';
 import {useState} from 'react';
 import type {Draft} from '@/lib/procedure';
 import {sop as u,editorText as e} from '@/lib/ui-strings';
@@ -10,13 +11,16 @@ export function Paper({d}:{d:Draft}){
  parts.push(<ol>{d.steps.map((text,i)=><li key={i}>{text}</li>)}</ol>,table(u.columns,d.exceptions),<ul>{d.checks.map((c,i)=><li key={i}>{c.done?'☑ ':'☐ '}{c.text}</li>)}</ul>,table(u.revision,[d.revision]));
  return <div className="paper ss-stack"><h2>{d.title}</h2><p>{d.document_id}</p>{parts.map((body,i)=><div key={i}><h3>{u.headings[i]}</h3>{body}</div>)}</div>
 }
-export function Editor({d,change,sample}:{d:Draft,change:(next:Draft)=>void,sample:boolean}){
+export function Editor({d,change,sample,template}:{template?:string,d:Draft,change:(next:Draft)=>void,sample:boolean}){
  const [prev,setPrev]=useState<Draft>();const [busy,setBusy]=useState(false);const [status,msg]=useState('');const [manual,setManual]=useState('');
  function update(patch:Partial<Draft>){setPrev(d);change({...d,...patch});msg('');setManual('')}
  async function out(kind:string){msg('');setManual('');const md=markdown(d,kind===e.notion);try{
- if(kind===e.print){window.print();return}
- if(kind===e.copy||kind===e.notion){await navigator.clipboard.writeText(md);msg(e.copied);return}
- if(kind===e.word){setBusy(true);msg(e.preparing);download(await word(d),'docx')}else download(new Blob([md],{type:'text/markdown;charset=utf-8'}),'md');msg(e.download)
+ function exported(format:string,action:string){
+   if(!sample)track('export',{format,action,moment:action+'_'+format,...(template?{tool:template}:{})});
+ }
+ if(kind===e.print){window.print();exported('pdf','print');return}
+ if(kind===e.copy||kind===e.notion){await navigator.clipboard.writeText(md);exported(kind===e.notion?'notion':'markdown','copy');msg(e.copied);return}
+ if(kind===e.word){setBusy(true);msg(e.preparing);download(await word(d),'docx')}else download(new Blob([md],{type:'text/markdown;charset=utf-8'}),'md');exported(kind===e.word?'docx':'markdown','download');msg(e.download)
  }catch(cause){if(cause instanceof Error && cause.message==='word-load')msg('The Word exporter could not load. Check your connection and retry Download Word.');else if(kind===e.copy||kind===e.notion){msg(e.copyFail);setManual(md)}else msg(e.fail)}finally{setBusy(false)}}
  function area(name:string,value:string,apply:(s:string)=>void){return <textarea aria-label={name} rows={Math.min(8,Math.ceil(value.length/64)+1)} value={value} onChange={ev=>apply(ev.target.value)}/>}
  const heading=(i:number)=><h3>{u.headings[i]}</h3>;
