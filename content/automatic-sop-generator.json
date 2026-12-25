@@ -5,7 +5,7 @@
   "heroText": "The free automatic SOP generator handles the first pass at structuring your notes without a sign-in. Paste what happens during a routine job and use the draft to see where a reader would need more direction.",
   "ctas": [
     {
-      "label": "Generate SOP",
+      "label": "Add process notes",
       "href": "/automatic-sop-generator/#tool",
       "primary": true
     }

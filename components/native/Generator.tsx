@@ -63,9 +63,10 @@ export function Generator({u}:{u:UiStrings}){
  }
  function store(action:string){try{clear();if(action===e.clear){localStorage.removeItem(key);save(false);msg(e.cleared)}else if(action===e.restore){const next=JSON.parse(localStorage.getItem(key)||'null');if(!next||!valid(next.d))throw Error();keep(work);open(next)}else if(saved&&!confirm)ask(true);else{localStorage.setItem(key,JSON.stringify(work));save(true);msg(e.saved)}}catch{msg(e.storeError)}}
  const state=job?'working':err?'error':d&&!edit?'success':'idle';
+ const exampleButton=<button className="quiet" aria-controls={!d&&!job?"process-notes packing-sample":"process-notes"} data-shipsite-example={backup?undefined:"notes"} data-shipsite-sample="true" disabled={!!job} onClick={tryExample}>{backup?u.discard:u.example}</button>;
  return <><a href="/screen-recording-to-sop/">Screen Recording to SOP →</a><ToolFrame id="tool" label={u.start}>
  <div className="ss-stack composer" data-capability="draft" data-operation="tool-spec" data-state={state} data-error={err?'notes':undefined} data-shipsite-sample={(demo||(!edit&&work.sample))?'true':undefined}>
- {edit?<><div id="entry" className="ss-stack"><div className="ss-repel"><label htmlFor="process-notes"><strong>{u.notes}</strong></label><button className="quiet" aria-controls={!d&&!job?"process-notes packing-sample":"process-notes"} data-shipsite-example={backup?undefined:"notes"} data-shipsite-sample="true" disabled={!!job} onClick={tryExample}>{backup?u.discard:u.example}</button></div>
+ {edit?<><div id="entry" className="ss-stack"><div className="ss-repel"><label htmlFor="process-notes"><strong>{u.notes}</strong></label>{(backup||d||job)&&exampleButton}</div>
  <div className="ss-fields"><div className="ss-field"><textarea data-clarity-mask="true" className="ss-field-control" rows={10} id="process-notes" data-tool-input="notes" ref={notes} value={input.notes} onChange={ev=>update('notes',ev.target.value)} readOnly={!!job} placeholder={u.placeholder} aria-describedby="counter" aria-invalid={!!err}/></div></div>
  <div className="ss-repel"><small id="counter">{size?`${size.toLocaleString('en-US')} / 12,000`:u.hint}</small>{saved&&!job&&<button className="quiet" onClick={()=>store(e.restore)}>{e.restore}</button>}</div></div>
  <details className="settings"><summary>{u.more}</summary><div className="pair">{options.map(o=><label key={o.id}>{o.label}{'options' in o?<select disabled={!!job} data-tool-input={o.id} value={input[o.id]} onChange={ev=>update(o.id,ev.target.value)}>{o.options.map(opt=><option key={opt.value} value={opt.value}>{opt.label}</option>)}</select>:<input disabled={!!job} value={input[o.id]} data-tool-input={o.id} onChange={ev=>update(o.id,ev.target.value)}/>}</label>)}</div></details>
@@ -77,7 +78,7 @@ export function Generator({u}:{u:UiStrings}){
  <div className="ss-cluster"><button onClick={()=>store(e.save)}>{confirm?e.confirm:e.save}</button>{saved&&<button onClick={()=>store(e.clear)}>{e.clear}</button>}</div></div>}
  {old&&!job&&<button className="quiet" onClick={()=>{keep(work);open(old)}}>{u.previous}</button>}
  {notice&&<p role="status">{notice}</p>}{usage.left>=0&&<small>{usage.left} {u.remaining} {!usage.stored&&u.storage}</small>}
- <span role="status" className="visually-hidden">{!edit&&d?.title}</span></div></ToolFrame>
- {!d&&!job&&<div data-shipsite-sample="true" id="packing-sample" className="sample"><div className="ss-stack"><h2>{u.seed}</h2><p>{sop.example}</p><small data-shipsite-example-credit="notes">{u.credit}</small></div><div className="ss-stack"><h2>{e.sample}</h2><output aria-label={e.sample} htmlFor="process-notes"><ol>{sampleDraft.steps.map((s,i)=><li key={i}>{s}</li>)}</ol></output><details><summary>{u.preview}</summary><Paper d={sampleDraft}/></details></div></div>}
- </>
+ <span role="status" className="visually-hidden">{!edit&&d?.title}</span>
+ {!d&&!job&&<div data-shipsite-sample="true" id="packing-sample" className="sample"><div className="ss-stack"><h2>{u.seed}</h2><p>{sop.example}</p><small data-shipsite-example-credit="notes">{u.credit}</small></div><div className="ss-stack"><div className="ss-repel"><h2>{e.sample}</h2>{!backup&&exampleButton}</div><output aria-label={e.sample} htmlFor="process-notes"><ol>{sampleDraft.steps.map((s,i)=><li key={i}>{s}</li>)}</ol></output><details><summary>{u.preview}</summary><Paper d={sampleDraft}/></details></div></div>}
+ </div></ToolFrame></>
 }

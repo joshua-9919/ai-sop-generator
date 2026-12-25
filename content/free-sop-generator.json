@@ -5,7 +5,7 @@
   "heroText": "Use the free SOP generator to turn process notes into an editable eight-section standard operating procedure. Start with a job you already know how to do, such as checking equipment back in after a loan.",
   "ctas": [
     {
-      "label": "Generate SOP",
+      "label": "Add process notes",
       "href": "/free-sop-generator/#tool",
       "primary": true
     }
