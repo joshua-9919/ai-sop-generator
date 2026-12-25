@@ -1079,7 +1079,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1279,5 +1278,15 @@
       ]
     }
   ],
-  "footerNote": "Independent of Scribe. Contact hello@aisopgenerators.com."
+  "footerNote": "Independent of Scribe. Contact hello@aisopgenerators.com.",
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-7WP1HRPYG6",
+    "clarity": "zycjr3c6hf",
+    "gtm": "GTM-PFB7VQ6R",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aisopgenerators.com"
+    }
+  }
 }
