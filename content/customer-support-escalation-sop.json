@@ -1,8 +1,132 @@
 {
-  "title": "Customer Support Escalation SOP Template | AI SOP Generator",
-  "description": "Transfer unresolved cases without losing customer context. A printable example for the Support agent with steps, exception handling and a verification checklist.",
+  "title": "Customer Support Escalation SOP Template | AI Sop Generator",
+  "description": "Use this customer support escalation SOP template to define when agents escalate tickets, what they hand over, and how they confirm resolution.",
   "h1": "Customer Support Escalation SOP Template",
-  "heroText": "Transfer unresolved cases without losing customer context. A printable example for the Support agent with steps, exception handling and a verification checklist.",
-  "ctas": [],
-  "sections": []
+  "heroText": "Use this customer support escalation SOP template to decide when an agent hands off a ticket and who keeps the customer informed. Turn your team's rules into a draft for free.",
+  "ctas": [
+    {
+      "label": "Draft my escalation SOP",
+      "href": "/free-sop-generator/",
+      "primary": true
+    },
+    {
+      "label": "Browse SOP templates",
+      "href": "/templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "sample",
+      "title": "A billing escalation",
+      "body": "In this example, a customer reports a duplicate subscription charge. Frontline support can review the account, but only the billing team can correct a verified duplicate.",
+      "steps": [
+        {
+          "title": "Check the trigger",
+          "body": "Use the normal account verification process before discussing a transaction. Check whether both entries are posted charges or whether one is a pending authorization. Route two matching posted charges to billing for investigation. If the account cannot be verified, stop the account-specific discussion and follow the verification policy."
+        },
+        {
+          "title": "Write the case summary",
+          "body": "In the internal ticket, note the two transaction references, posting dates, amounts, and what the customer asked you to do. State what you checked and what remains uncertain. Use the ticket's approved fields for payment references and leave out full card numbers, security codes, and unrelated account history."
+        },
+        {
+          "title": "Confirm the handoff",
+          "body": "Assign the ticket to the billing queue and have the receiving specialist acknowledge it under [acceptance deadline]. Until that happens, the sending agent watches the ticket. If nobody accepts it in time, notify the duty lead so the case does not sit in a queue with no person accountable for the next step."
+        },
+        {
+          "title": "Set the update time",
+          "body": "Tell the customer when you will write again, using a time and time zone they can understand. Keep that commitment even if billing is still investigating. At the checkpoint, say what remains open and set the next update using your team's policy. Do not promise a refund before the decision has been made."
+        },
+        {
+          "title": "Document the outcome",
+          "body": "Have the billing specialist record the finding and any approved adjustment. The agent tells the customer which charge was reviewed and explains any remaining action. Close the ticket under your team's closure policy only after documenting the message and linking the adjustment record, if one exists, so a returning agent can trace the decision."
+        }
+      ]
+    },
+    {
+      "id": "common-errors",
+      "title": "Common escalation errors",
+      "body": "Check for these failure points before the procedure goes live, particularly when a case moves between queues or between shifts.",
+      "items": [
+        {
+          "title": "Opening parallel tickets",
+          "body": "Link duplicate reports to the original case. Two specialists working separate records may each act on the same transaction."
+        },
+        {
+          "title": "Confusing a transfer with approval",
+          "body": "Label actions a specialist can investigate separately from actions they can authorize. Put the approval rule next to the action it governs."
+        },
+        {
+          "title": "Starting the clock late",
+          "body": "Define whether the response deadline starts at intake or at escalation. A shift change should not silently give the team a fresh deadline."
+        }
+      ]
+    },
+    {
+      "id": "rehearsal",
+      "title": "Rehearse the handoff",
+      "body": "Give two agents a fictional ticket with a missing transaction reference and watch how they proceed. If their role-play uncovers unclear language, revise the instructions before preparing a [standalone prompt from your SOP](/sop-to-skill/) for future practice."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is severity the same as escalation priority?",
+      "answer": "No. Severity describes the impact; priority determines how soon someone acts. Define both if your team uses both. For a service outage rather than a single account dispute, use an [IT incident response SOP template](/templates/it-incident-response-sop/) to document the wider response."
+    },
+    {
+      "question": "What if no specialist works overnight?",
+      "answer": "Separate the cases that can wait for the next staffed shift from those covered by an on-call procedure. Give agents a way to tell which applies, such as a published duty roster with local hours and holidays."
+    },
+    {
+      "question": "Does every request for a manager need a technical escalation?",
+      "answer": "No. A complaint about how a case was handled may belong with a supervisor even when no specialist investigation is needed. Record what decision or conversation the customer is asking for before choosing the recipient."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Customer Support Escalation SOP Template",
+        "mainEntityOfPage": "https://aisopgenerators.com/templates/customer-support-escalation-sop/",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Sop Generator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Sop Generator"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is severity the same as escalation priority?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Severity describes the impact; priority determines how soon someone acts. Define both if your team uses both. For a service outage rather than a single account dispute, use an IT incident response SOP template to document the wider response."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if no specialist works overnight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Separate the cases that can wait for the next staffed shift from those covered by an on-call procedure. Give agents a way to tell which applies, such as a published duty roster with local hours and holidays."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does every request for a manager need a technical escalation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A complaint about how a case was handled may belong with a supervisor even when no specialist investigation is needed. Record what decision or conversation the customer is asking for before choosing the recipient."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

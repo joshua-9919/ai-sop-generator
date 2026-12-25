@@ -1,40 +1,24 @@
 {
   "title": "AI Sop Generator Terms of Use",
-  "description": "Read the conditions for submitting process notes, reviewing generated SOPs, and using the service.",
+  "description": "Read the terms for using the drafting and conversion tools and for reviewing procedures before use.",
   "h1": "Terms of Use",
-  "heroText": "These terms apply to the SOP drafting service. This is an independent site run by its owner.",
+  "heroText": "These terms apply when you use the drafting and conversion tools on AI Sop Generator.",
   "ctas": [],
   "sections": [
     {
+      "id": "material",
+      "title": "Material you provide",
+      "body": "Use the tools lawfully and only with material you have permission to use. Don't paste passwords or share procedures that your organization restricts."
+    },
+    {
       "id": "review",
-      "title": "Review before use",
-      "body": "Treat every result from the [SOP generator](/) as a draft. A person familiar with the work must check each step and escalation path before anyone uses the instructions. The generator cannot approve your procedure or certify compliance.",
-      "items": [
-        {
-          "title": "Check missing details",
-          "body": "Replace bracketed prompts with verified information. You’re responsible for making sure the final document meets your organization’s needs and applicable requirements."
-        }
-      ]
+      "title": "Responsibility for procedures",
+      "body": "Treat the output as a working document, not professional advice. You are responsible for checking it against your actual process and getting the appropriate approval before adopting it or giving it to an assistant."
     },
     {
-      "id": "inputs",
-      "title": "Use authorized material",
-      "body": "Use only notes you have the right to process and share lawfully. Never include unauthorized confidential information. The [Privacy Policy](/privacy/) explains how drafts differ from messages you send us."
-    },
-    {
-      "id": "acceptable-use",
-      "title": "Use the service fairly",
-      "body": "Don’t bypass the daily limit, scrape the site, disrupt access for others or resell access to the service or its API."
-    },
-    {
-      "id": "legal-questions",
-      "title": "Questions about these terms",
-      "body": "Send questions about liability or applicable law through the [contact form](/contact/). No separate paid-service terms apply while paid plans are unavailable."
-    },
-    {
-      "id": "trademarks",
-      "title": "Third-party trademarks",
-      "body": "Scribe and IT Glue are trademarks of their respective owners. AI SOP Generator is not affiliated with, sponsored by, or endorsed by them."
+      "id": "questions",
+      "title": "Questions about use",
+      "body": "See the [Privacy Policy](/privacy/) for how the site handles information, or [send a question about these terms](/contact/)."
     }
   ],
   "schema": {
@@ -45,13 +29,13 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://site.example/"
+        "item": "https://aisopgenerators.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Terms of Use",
-        "item": "https://site.example/terms"
+        "item": "https://aisopgenerators.com/terms/"
       }
     ]
   }

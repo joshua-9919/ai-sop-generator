@@ -1,8 +1,132 @@
 {
-  "title": "Employee Onboarding SOP Template | AI SOP Generator",
-  "description": "Prepare a new hire for their first assignment. A printable example for the HR coordinator with steps, exception handling and a verification checklist.",
+  "title": "Employee Onboarding SOP Template | AI Sop Generator",
+  "description": "Use this employee onboarding SOP template to plan pre-start tasks, first-day training, and first-week sign-off for a new hire.",
   "h1": "Employee Onboarding SOP Template",
-  "heroText": "Prepare a new hire for their first assignment. A printable example for the HR coordinator with steps, exception handling and a verification checklist.",
-  "ctas": [],
-  "sections": []
+  "heroText": "Use this employee onboarding SOP template to turn a start date into a sequence the hiring manager, HR, and IT can follow. When you have your own process notes, draft the procedure free without signing in.",
+  "ctas": [
+    {
+      "label": "Draft my onboarding SOP",
+      "href": "/free-sop-generator/",
+      "primary": true
+    },
+    {
+      "label": "Browse SOP templates",
+      "href": "/templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "sample",
+      "title": "First-week walkthrough",
+      "body": "This worked example covers an office coordinator starting Monday. Replace the sample checkpoints with your own deadlines and record the roles and responsibilities by job title so the procedure survives a staffing change.",
+      "steps": [
+        {
+          "title": "Confirm the start",
+          "body": "HR opens an onboarding checklist when the start date is agreed. Record the manager, work location, and start time. Send the new hire arrival instructions and a contact for entry problems. If the location has not been confirmed, leave [office or remote location] as an open decision and assign it to the hiring manager."
+        },
+        {
+          "title": "Prepare the workstation",
+          "body": "Before the start date, the manager identifies the tools needed for front-desk work and gives IT the approved access request. IT checks the laptop, charger, and any required peripherals. Write the equipment ticket number on the checklist so the person greeting the hire knows where to look if a device is missing."
+        },
+        {
+          "title": "Run the first morning",
+          "body": "The manager greets the new hire and introduces the designated trainer. The trainer points out where to find the current desk procedures, then demonstrates how to route a visitor to their host. If reception is busy, practice with a fictional visitor rather than using a real appointment to teach the process."
+        },
+        {
+          "title": "Observe a practice task",
+          "body": "During the first week, the trainer asks the hire to handle a mock delivery from arrival to pickup. The hire identifies the recipient, records the package in the practice log, and explains where an unclaimed package goes. The trainer notes the specific step that needs another demonstration rather than marking the entire exercise failed."
+        },
+        {
+          "title": "Close the first week",
+          "body": "The manager reviews the checklist with the new hire on Friday. Put any unfinished item in the next week's plan with a named owner and a due date. Record the date of the review and where the completed checklist lives, then ask the hire which instruction was hardest to follow without help."
+        }
+      ]
+    },
+    {
+      "id": "common-errors",
+      "title": "Common onboarding errors",
+      "body": "Keep setup, training, and recordkeeping separate so a checkmark in one area cannot stand in for progress in another.",
+      "items": [
+        {
+          "title": "Copying a previous hire's permissions",
+          "body": "Request access for the actual duties of this role. A colleague's account can include exceptions that were never intended for new starters."
+        },
+        {
+          "title": "Saving private records in the checklist",
+          "body": "Record completion of HR paperwork, not the details on the forms. Keep the reusable procedure usable without opening an employee file."
+        },
+        {
+          "title": "Leaving training to chance",
+          "body": "Name a backup trainer before publishing the schedule. A reserved hour does not help the new hire if the only person able to teach is out."
+        }
+      ]
+    },
+    {
+      "id": "trial-run",
+      "title": "Test the instructions",
+      "body": "Ask someone outside the drafting group to walk through the [free SOP draft from notes](/) using a fictional hire. Revise any instruction that makes the reader stop to ask who acts next."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do contractors need a separate procedure?",
+      "answer": "Use a separate version when contractors follow a different approval or equipment process. If only a few tasks differ, label those tasks with the worker type so the main procedure stays readable."
+    },
+    {
+      "question": "What happens if the start date moves?",
+      "answer": "Recalculate every deadline tied to the start date and check for time-sensitive arrangements such as a booked orientation room or a shipment already in transit."
+    },
+    {
+      "question": "What if my reviewer needs a Word export?",
+      "answer": "For a Word handoff, paste the revised text into Word and save it there. Apply your document styles in Word and check the numbering before circulating the file. See how [automatic SOP drafting](/automatic-sop-generator/) fits before that formatting step."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Employee Onboarding SOP Template",
+        "mainEntityOfPage": "https://aisopgenerators.com/templates/employee-onboarding-sop/",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Sop Generator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Sop Generator"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do contractors need a separate procedure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a separate version when contractors follow a different approval or equipment process. If only a few tasks differ, label those tasks with the worker type so the main procedure stays readable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if the start date moves?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Recalculate every deadline tied to the start date and check for time-sensitive arrangements such as a booked orientation room or a shipment already in transit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my reviewer needs a Word export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For a Word handoff, paste the revised text into Word and save it there. Apply your document styles in Word and check the numbering before circulating the file. See how automatic SOP drafting fits before that formatting step."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

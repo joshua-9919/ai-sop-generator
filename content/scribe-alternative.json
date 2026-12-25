@@ -1,8 +1,153 @@
 {
-  "title": "Scribe Alternative for Written Procedures | AI SOP Generator",
-  "description": "Compare writing from notes with capturing a workflow on screen. Choose by the evidence your team needs.",
+  "title": "Scribe Alternative for Written Procedures | AI Sop Generator",
+  "description": "Choose a Scribe alternative when the work starts with written notes. Compare screen capture with drafting a procedure around decisions and handoffs.",
   "h1": "Scribe Alternative for Written Procedures",
-  "heroText": "Compare writing from notes with capturing a workflow on screen. Choose by the evidence your team needs.",
-  "ctas": [],
-  "sections": []
+  "heroText": "If you need a Scribe alternative because the work is already in your notes, start with the written procedure rather than staging a recording. AI Sop Generator is free and needs no sign-in.",
+  "ctas": [
+    {
+      "label": "Draft my SOP from notes",
+      "href": "/free-sop-generator/",
+      "primary": true
+    },
+    {
+      "label": "Browse SOP templates",
+      "href": "/templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "comparison",
+      "title": "Capture or write?",
+      "body": "Choose the starting material that best explains the work. A reader who cannot locate a button has a different problem from a reader who does not know whether they are allowed to press it.",
+      "items": [
+        {
+          "title": "Prepare the notes",
+          "body": "Keep policy excerpts separate from observations about a specific case. Label them before drafting so a one-time workaround does not read like a standing instruction."
+        },
+        {
+          "title": "Keep the editable draft",
+          "body": "Markdown export lets you move the edited draft into a handbook or another text editor."
+        }
+      ],
+      "table": {
+        "caption": "Two starting points for documenting work",
+        "columns": [
+          "Tool",
+          "Starts with",
+          "Use it when"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Scribe Capture",
+              "Recorded workflow",
+              "Readers need a visual walkthrough of what to do in an app."
+            ],
+            "status": "working",
+            "recordKey": "scribe-capture",
+            "evidenceRefs": [
+              "ev_047"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://scribe.com/capture"
+          },
+          {
+            "cells": [
+              "AI Sop Generator",
+              "Pasted process notes",
+              "You need an editable eight-section SOP with explicit placeholders for missing details."
+            ],
+            "recordKey": "notes-to-sop"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "decision",
+      "title": "Test a real case",
+      "body": "Take one recent example of the work and mark the first point where a new coworker would have needed help. What information would have let them continue independently?",
+      "steps": [
+        {
+          "title": "Find the obstacle",
+          "body": "Try this with a recent return: if a coworker found the returns screen but stopped at an exception, ask them to identify the missing rule. The [customer support escalation SOP template](/templates/customer-support-escalation-sop/) offers a starting point for documenting who takes over."
+        },
+        {
+          "title": "Confirm the rule",
+          "body": "Ask the process owner to test the proposed rule against a second case. A threshold that worked for one refund may fail for a partial return or a replacement."
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "Write the handoff",
+      "body": "Try the method on a request that goes from one role to another, such as an equipment replacement. Record what must be true before the receiving role takes over.",
+      "steps": [
+        {
+          "title": "Name the evidence",
+          "body": "Replace ‘send the request to operations’ with ‘send the asset tag and a description of the fault to operations.’ The receiving person can now tell whether they have enough to act."
+        },
+        {
+          "title": "Separate the branches",
+          "body": "Give each branch its own instruction: if a spare is available, reserve it; otherwise, route the request to purchasing. Do not give both instructions as consecutive numbered steps."
+        },
+        {
+          "title": "Check the end state",
+          "body": "Have the next owner identify the record that proves the handoff is complete. If operations only acknowledges receipt, do not describe that acknowledgment as confirmation that the equipment was replaced."
+        }
+      ]
+    },
+    {
+      "id": "ownership",
+      "title": "Who runs this site",
+      "body": "AI Sop Generator is an independent site run by its owner. It is not affiliated with Scribe."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I keep a visual walkthrough and a written SOP together?",
+      "answer": "Yes. Link to the walkthrough from the instruction where someone needs to see the screen. Keep rules that apply across tools in the SOP so a change in the interface does not force you to rewrite the policy."
+    },
+    {
+      "question": "What if I already have an approved procedure for an AI assistant?",
+      "answer": "Use the [SOP to Skill Converter](/sop-to-skill/) to turn the approved text into a skill or standalone prompt. Review the instructions in the context where the assistant will use them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Scribe Alternative for Written Procedures",
+        "mainEntityOfPage": "https://aisopgenerators.com/scribe-alternative/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Sop Generator",
+          "url": "https://aisopgenerators.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I keep a visual walkthrough and a written SOP together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Link to the walkthrough from the instruction where someone needs to see the screen. Keep rules that apply across tools in the SOP so a change in the interface does not force you to rewrite the policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I already have an approved procedure for an AI assistant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the SOP to Skill Converter to turn the approved text into a skill or standalone prompt. Review the instructions in the context where the assistant will use them."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,78 +1,50 @@
 {
-  "title": "AI Sop Generator Pricing | Free Drafts and Paid Options",
-  "description": "See what Free includes and compare the proposed options for recurring SOP work and one-time projects.",
+  "title": "AI Sop Generator Pricing | Free Tools",
+  "description": "See what the free tools include and choose where to start with your process notes or existing SOP.",
   "h1": "AI Sop Generator Pricing",
-  "heroText": "Draft an SOP for a single handoff or plan for a larger documentation project.",
-  "ctas": [],
+  "heroText": "For people documenting a process or preparing an existing procedure for an assistant.",
+  "ctas": [
+    {
+      "label": "Draft an SOP",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Free is available now. The two proposed options are waitlists only.",
+      "title": "Free version",
+      "body": "No account required.",
       "items": [
         {
-          "title": "Free · $0",
-          "body": "Generate 3 drafts per day without signing in. Edit every section and use all export formats. [Generate a draft](/)."
-        },
-        {
-          "title": "Pro · Proposed $15–$19 per month",
-          "body": "Regenerate individual sections without replacing the entire draft. This feature is planned, not available yet."
-        },
-        {
-          "title": "One-time pack · Proposed $9–$29",
-          "body": "For a project with a fixed end date. The number of generations per pack is undecided."
+          "title": "Free",
+          "body": "$0. Draft and edit a standard operating procedure from process notes, export your revision, or turn an existing procedure into instructions for an assistant."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Which option fits?",
-      "body": "",
-      "table": {
-        "columns": [
-          "Option",
-          "Best fit"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "An occasional handoff or a first SOP"
-            ]
-          },
-          {
-            "cells": [
-              "Pro",
-              "Operations teams revising procedures throughout the month"
-            ]
-          },
-          {
-            "cells": [
-              "One-time pack",
-              "Consultants documenting a batch of procedures for a client"
-            ]
-          }
-        ]
-      }
+      "title": "Choose your starting point",
+      "body": "Use an [SOP template](/templates/) if you need an example of what to document. If the procedure is already written, use the [SOP to Skill Converter](/sop-to-skill/)."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "This independent site is run by its owner. To join a waitlist, send the prefilled request with your reply address."
+      "body": "If you see an unfamiliar charge, check the merchant details with your payment provider."
     }
   ],
   "faq": [
     {
-      "question": "Does joining a waitlist cost anything?",
-      "answer": "No. You won’t enter payment details or start a subscription."
+      "question": "Will I be asked for a payment method?",
+      "answer": "No. There is no checkout."
     },
     {
-      "question": "When would a pack expire?",
-      "answer": "Pack validity and expiration terms have not been set. There are no credits to buy today."
+      "question": "Do I need to cancel after using the tools?",
+      "answer": "No. There is no subscription to cancel."
     },
     {
-      "question": "Can I cancel or get a refund?",
-      "answer": "There are no current charges to refund or subscriptions to cancel. Cancellation and refund terms would need to be published before sales start."
+      "question": "What if someone asks me to pay for access?",
+      "answer": "Don't send payment details. [Report the request](/contact/) and include where you saw it."
     }
   ],
   "schema": {
@@ -83,13 +55,13 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://site.example/"
+        "item": "https://aisopgenerators.com/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Pricing",
-        "item": "https://site.example/pricing"
+        "item": "https://aisopgenerators.com/pricing/"
       }
     ]
   }

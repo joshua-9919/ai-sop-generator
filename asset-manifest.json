@@ -1,8 +1,10 @@
 {
   "available": [
-    "/images/entities/free.svg",
-    "/images/entities/pro.svg",
-    "/images/entities/one-time-pack.svg"
+    "/images/entities/scribe-capture.svg",
+    "/images/entities/notes-to-sop.svg",
+    "/images/entities/card-payments-unavailable.svg",
+    "/images/entities/cash-count-differs-from-report.svg",
+    "/images/entities/opening-coverage-is-short.svg"
   ],
   "missing": []
 }

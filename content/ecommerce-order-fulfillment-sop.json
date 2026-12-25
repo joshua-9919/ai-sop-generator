@@ -1,8 +1,145 @@
 {
-  "title": "Ecommerce Order Fulfillment SOP Template | AI SOP Generator",
-  "description": "Ship the correct items against a released order. A printable example for the Fulfillment associate with steps, exception handling and a verification checklist.",
+  "title": "Ecommerce Order Fulfillment SOP Template | AI Sop Generator",
+  "description": "Use this ecommerce order fulfillment SOP template to document picking, packing, carrier handoff, and what to do when an order cannot ship.",
   "h1": "Ecommerce Order Fulfillment SOP Template",
-  "heroText": "Ship the correct items against a released order. A printable example for the Fulfillment associate with steps, exception handling and a verification checklist.",
-  "ctas": [],
-  "sections": []
+  "heroText": "Use this ecommerce order fulfillment SOP template to write instructions for orders that ship from your own stock. Start when an order is ready for warehouse review and end when the carrier takes possession. Leave returns and refunds to separate procedures.",
+  "ctas": [
+    {
+      "label": "Draft my SOP for free",
+      "href": "/free-sop-generator/",
+      "primary": true
+    },
+    {
+      "label": "Browse SOP templates",
+      "href": "/templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "preparation",
+      "title": "Before you draft",
+      "body": "Gather the prerequisites from a recent shipment, including the pick list, packing instructions, and the carrier's collection schedule. Ask a picker to point out where the written instructions differ from what happens on the floor.",
+      "items": [
+        {
+          "title": "Shipping rules",
+          "body": "Record the order cutoff and its time zone. Name the source staff should check before promising same-day dispatch near a holiday or on a reduced collection schedule."
+        },
+        {
+          "title": "Packing materials",
+          "body": "List the supplies for each product family. If two products need different protection, give packers a rule they can apply from the item description rather than relying on memory."
+        }
+      ]
+    },
+    {
+      "id": "sample",
+      "title": "Sample fulfillment procedure",
+      "body": "This example follows a single parcel from a small warehouse. Replace the example roles and bracketed fields with the ones your team uses before publishing.",
+      "steps": [
+        {
+          "title": "Release the order",
+          "body": "The fulfillment lead opens the order record and checks that payment is cleared and no hold is active. Assign the order to the current pick batch only after both checks pass. For an incomplete address, leave it out of the batch and send the order reference to [address review owner]."
+        },
+        {
+          "title": "Pick into one tote",
+          "body": "The picker attaches the order reference to an empty tote, then collects the item, variant, and quantity on each line. Compare the stock code on the unit to the pick list. If a shelf is empty, record the missing quantity for [inventory owner] rather than substituting a similar item."
+        },
+        {
+          "title": "Verify the contents",
+          "body": "At the packing bench, the packer checks each unit against the order record before sealing the parcel. For example, a navy cap and a black cap can look alike under warehouse lighting; match the stock code even when the product name and size appear correct."
+        },
+        {
+          "title": "Prepare the parcel",
+          "body": "Choose packaging that fits the contents without letting them move freely. Weigh and measure the sealed parcel, then use those values when creating the label. Compare the destination on the printed label to the order record and apply it to the parcel before bringing the next tote to the bench."
+        },
+        {
+          "title": "Reconcile the collection",
+          "body": "The dispatch lead compares the parcels staged for collection against the carrier manifest. Record the pickup receipt or accepted scan and mark the matching orders as handed off. If a parcel remains on the dock, keep the handoff open and record who will arrange the next collection."
+        }
+      ]
+    },
+    {
+      "id": "common-errors",
+      "title": "Common fulfillment errors",
+      "body": "Write down what happens to stock and unfinished work when a shipment cannot move forward. Both are easy to miss if the procedure only describes successful dispatch.",
+      "items": [
+        {
+          "title": "Stock returned too early",
+          "body": "When an order is canceled after picking, keep the units out of available stock until someone checks their condition and records where they were put back."
+        },
+        {
+          "title": "No owner at shift change",
+          "body": "For parcels that need customer input, use the [customer support escalation SOP template](/templates/customer-support-escalation-sop/) to specify who takes the case and when they should follow up."
+        }
+      ]
+    },
+    {
+      "id": "publication",
+      "title": "Test the instructions",
+      "body": "Ask someone who did not write the procedure to find the correct staging area using the draft alone. If they have to ask where to leave a parcel, add the dock or shelf label they should look for."
+    },
+    {
+      "id": "drafting",
+      "title": "Draft from your notes",
+      "body": "Once you have your warehouse details, [turn your notes into a free SOP draft](/) without signing in."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I document a split shipment?",
+      "answer": "Track the shipped quantities and tracking number against each parcel. Keep the unshipped lines visible until they go out or the order changes."
+    },
+    {
+      "question": "Should local pickup use this procedure?",
+      "answer": "Write a separate pickup branch if customers collect orders themselves. Give it its own release check, customer notification, and proof of collection instead of requiring a shipping label."
+    },
+    {
+      "question": "Where should gift instructions go?",
+      "answer": "Put them in the packing instructions, before the parcel is sealed. State where the packer finds the gift message and whether the recipient's paperwork should omit prices."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Ecommerce Order Fulfillment SOP Template",
+        "mainEntityOfPage": "https://aisopgenerators.com/templates/ecommerce-order-fulfillment-sop/",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Sop Generator",
+          "url": "https://aisopgenerators.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I document a split shipment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Track the shipped quantities and tracking number against each parcel. Keep the unshipped lines visible until they go out or the order changes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should local pickup use this procedure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write a separate pickup branch if customers collect orders themselves. Give it its own release check, customer notification, and proof of collection instead of requiring a shipping label."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where should gift instructions go?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Put them in the packing instructions, before the parcel is sealed. State where the packer finds the gift message and whether the recipient's paperwork should omit prices."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

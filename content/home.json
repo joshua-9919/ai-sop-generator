@@ -1,228 +1,202 @@
 {
   "title": "AI Sop Generator | Free SOP Drafts from Notes",
-  "description": "Use AI Sop Generator to turn process notes into a free, editable standard operating procedure and export the revised draft without an account.",
+  "description": "Use AI Sop Generator to turn process notes into an editable SOP draft and export it for free. No account or checkout.",
   "h1": "AI Sop Generator",
-  "heroText": "AI Sop Generator turns pasted process notes into an editable standard operating procedure (SOP). Draft and export for free, without an account.",
-  "ctas": [
-    {
-      "label": "Generate SOP",
-      "href": "/#tool",
-      "primary": true
-    },
-    {
-      "label": "Try an example",
-      "href": "/#example",
-      "primary": false
-    }
-  ],
+  "heroText": "AI Sop Generator turns pasted notes into an editable eight-section standard operating procedure. Revise the draft and export it in your browser, free with no account or checkout.",
+  "ctas": [],
   "sections": [
     {
       "id": "example",
-      "title": "A packing handoff",
-      "body": "Sample input: Match the items to the packing slip before sealing the box. If something is missing, set the box aside and ask the shift lead what to do.",
-      "items": [
+      "title": "From notes to draft",
+      "body": "Suppose you’re handing off the weekly office supply order. These illustrative excerpts show what to carry over from your notes and what to leave unresolved.",
+      "steps": [
         {
-          "title": "Purpose",
-          "body": "Catch missing items before a box is sealed."
+          "title": "Start with the trigger",
+          "body": "Source note: ‘Every Thursday, check the supply shelf against the stock sheet.’ Keep the day, the shelf and the reference sheet together so the reader knows when the work starts and what comparison to make."
         },
         {
-          "title": "Scope",
-          "body": "Applies at the packing station before a packed order leaves the bench. The notes do not cover picking or shipping."
+          "title": "Keep the condition",
+          "body": "Source note: ‘If there are fewer than two unopened boxes of printer paper, add paper to the order list.’ Keep ‘fewer than two’ intact; ‘two or fewer’ would trigger a different order."
         },
         {
-          "title": "Roles & Responsibilities",
-          "body": "[Role] compares the contents with the slip. The shift lead decides what to do with shortages."
+          "title": "Mark the missing owner",
+          "body": "Source note: ‘Send the list for approval before ordering.’ If no approver is named, the draft can flag that detail with an explicit placeholder rather than naming someone who may not have approval authority."
         },
         {
-          "title": "Prerequisites",
-          "body": "Have the box of picked items and its packing slip at the same workstation."
-        },
-        {
-          "title": "Numbered Steps",
-          "body": "1. Match the items in the box to the packing slip. 2. Seal the box if everything on the slip is present."
-        },
-        {
-          "title": "Exception/Troubleshooting Table",
-          "body": "Missing item → Set the box aside → Ask the shift lead for a decision. Resume when [Release condition] is met."
-        },
-        {
-          "title": "QA Verification Checklist",
-          "body": "Confirm the items on the slip are present before sealing. If the order is on hold, confirm the shift lead has been told."
-        },
-        {
-          "title": "Revision Block",
-          "body": "Revision: [Version]. Effective date: [Date]. Approver: [Approver]."
+          "title": "Make the handoff visible",
+          "body": "An example finishing instruction is ‘Save the approved order list in the purchasing folder.’ In a real draft, give the folder its actual name and identify the record the next shift should look for."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "Free draft allowance",
-      "body": "Free includes three new drafts per day, resetting at midnight UTC. If you reach the limit, keep working on the current draft or come back after the reset.",
+      "id": "input",
+      "title": "Notes worth pasting",
+      "body": "Choose a task someone already performs and write down what happens on a real run. If the process spans unrelated tasks, start with the one you want a coworker to take over.",
       "items": [
         {
-          "title": "What counts",
-          "body": "Creating a new draft uses the allowance; editing or exporting does not. See [free use details](/free-sop-generator/) or [compare planned options](/pricing/) if you regularly document more processes."
+          "title": "Starting materials",
+          "body": "Mention the document, workspace or supplies the worker needs. ‘Open the weekly count sheet’ gives the person taking over a concrete starting point that ‘check inventory’ leaves out."
+        },
+        {
+          "title": "Order of work",
+          "body": "Put the actions in the sequence people actually follow. If two activities can happen independently, say so instead of implying one has to wait for the other."
+        },
+        {
+          "title": "Local terminology",
+          "body": "Spell out initials and shorthand the next person may not know. If a workplace nickname is the name people use for a location, pair it with the label they can find on site."
+        },
+        {
+          "title": "Sources of truth",
+          "body": "If the same information appears in a message and a shared document, name the source workers should follow. Mark old instructions as superseded before pasting them so they don’t look current."
+        },
+        {
+          "title": "Examples without private details",
+          "body": "Use ‘requester’ or ‘shift lead’ where a person’s name isn’t needed. Leave out private details that don’t change the instruction; a sample record can illustrate the same decision."
+        }
+      ]
+    },
+    {
+      "id": "document",
+      "title": "What belongs in an SOP",
+      "body": "A [standard operating procedure](https://en.wikipedia.org/wiki/Standard_operating_procedure) describes how people carry out a routine task step by step. A usable procedure tells the reader enough to act without sitting beside the person who wrote it.",
+      "items": [
+        {
+          "title": "Purpose and scope",
+          "body": "Say what the procedure is meant to accomplish and what falls outside it. For instance, a routine returns procedure can stop short of disputes that require a supervisor’s decision."
+        },
+        {
+          "title": "Role boundaries",
+          "body": "Distinguish the person doing the work from the person accepting its result. If one person fills both roles in a small office, identify where those responsibilities still differ."
+        },
+        {
+          "title": "Action wording",
+          "body": "Begin an instruction with something a reader can do. ‘Compare the totals’ is easier to act on than ‘handle discrepancies’; write the decision that follows as a separate instruction."
+        },
+        {
+          "title": "Evidence of completion",
+          "body": "Name what should exist when the task is done: a reconciled sheet, a filed receipt or a sent notice. Give its destination if someone else must find it later."
+        },
+        {
+          "title": "Revision block",
+          "body": "Record the version, effective date and what changed. A note such as ‘updated pickup location’ helps returning readers find the difference without comparing the entire document line by line."
         }
       ]
     },
     {
       "id": "fit",
-      "title": "What to document",
-      "body": "Choose a job a colleague needs to do the same way again. A useful procedure has a recognizable starting point and a result the colleague can inspect. Use the [employee onboarding SOP](https://aisopgenerators.com/templates/employee-onboarding-sop/) to coordinate a new hire’s first day, or the [ecommerce order fulfillment SOP](https://aisopgenerators.com/templates/ecommerce-order-fulfillment-sop/) to check a shipment before it leaves the warehouse.",
+      "title": "Pick the right scope",
+      "body": "Use the smallest document that covers the decisions the reader actually faces. These forms answer different questions, even when they describe parts of the same job.",
       "items": [
         {
-          "title": "Operations",
-          "body": "Write down who takes over when a supplier delivery arrives damaged and where the receiving clerk leaves it while waiting for a decision."
+          "title": "A single recurring task",
+          "body": "Write a procedure for work with a clear beginning and end, such as preparing orders for pickup. The [order fulfillment template](/templates/ecommerce-order-fulfillment-sop/) offers a starting point if you have no notes yet."
         },
         {
-          "title": "HR",
-          "body": "Document the first-day handoff from the hiring manager to the person setting up equipment. Keep employee-specific details in your approved records, not in the instructions."
+          "title": "A recurring decision",
+          "body": "Describe the condition, who decides and what happens on each branch. The [expense approval template](/templates/expense-approval-sop/) is a starting point for a process where a request can be approved or sent back."
         },
         {
-          "title": "Ecommerce",
-          "body": "Capture what happens when a return reaches the warehouse without the paperwork the receiving team normally uses to match it to an order."
+          "title": "A set of reminders",
+          "body": "Use a checklist when workers already know how to perform each action and mainly need a reminder to finish it. Keep judgment calls in the procedure the checklist refers to."
         },
         {
-          "title": "Consulting",
-          "body": "Give the client a repeatable way to review a deliverable after the engagement ends. Name the client-side owner rather than assigning future tasks to the project team."
+          "title": "A policy question",
+          "body": "Keep the rule itself in the policy if it applies across multiple procedures. Cite it where the worker needs to consult it instead of copying a passage that could go stale in several places."
         },
         {
-          "title": "When a list is enough",
-          "body": "If the reader already knows how to do every task and only needs a reminder, use a checklist. A procedure earns its space when sequence or judgment matters."
+          "title": "A visual task",
+          "body": "When the hardest part is finding the right place on a screen, a screenshot guide may fit better than written instructions alone. The [written procedure comparison](/scribe-alternative/) explains that choice."
         }
       ]
     },
     {
-      "id": "notes",
-      "title": "Write usable notes",
-      "body": "Start with 20 to 12,000 characters of rough steps, meeting notes, or a plain-language description. The free tool organizes what you paste in your browser.",
-      "steps": [
+      "id": "limits",
+      "title": "Where drafting stops",
+      "body": "A draft is a working document, not an authorization to change how your organization operates. AI Sop Generator organizes written material; it does not perform the work described in it.",
+      "items": [
         {
-          "title": "Pick one trigger",
-          "body": "Write what starts the work, such as a returned parcel reaching the receiving desk. If the same notes describe several unrelated triggers, split them into separate procedures."
+          "title": "Requirements stay with you",
+          "body": "Check any legal, safety or contract requirements that apply before issuing instructions. Text that reads smoothly is not evidence that those requirements have been met."
         },
         {
-          "title": "Keep names consistent",
-          "body": "If the notes alternate between supervisor, lead, and manager for the same job, settle on the role your reader will recognize. Separate roles when they hold different authority."
+          "title": "No automated follow-through",
+          "body": "Writing that a lead should sign off does not notify a lead or capture their decision. Use whatever approval process your organization already relies on."
         },
         {
-          "title": "Name the record",
-          "body": "Replace references like ‘put it in the system’ with the actual record or field a coworker should update. Keep the description specific enough to find without embedding passwords or codes."
-        },
-        {
-          "title": "Capture decisions as conditions",
-          "body": "Write ‘If the return has no order number, set it aside’ rather than ‘Deal with unusual returns.’ If nobody has agreed who can release it, leave that decision open."
-        },
-        {
-          "title": "Separate policy from discussion",
-          "body": "Meeting notes can contain proposals that nobody approved. Cut rejected ideas or label unresolved questions before pasting, so a suggestion is less likely to read as an instruction."
-        },
-        {
-          "title": "Remove unnecessary details",
-          "body": "Swap a real customer name or order reference for a generic example. See the [privacy policy](/privacy/) for how the site handles the information you provide."
+          "title": "Track the official copy elsewhere",
+          "body": "Publish the version people are supposed to follow in your own document system. A downloaded working copy does not replace or synchronize the copies other people use."
         }
       ]
     },
     {
       "id": "review",
-      "title": "Test the handoff",
-      "body": "Treat the generated document as a draft. Have a colleague who did not write it walk through a normal case and an exception before anyone relies on it.",
+      "title": "Review before handing off",
+      "body": "Read the draft as the person doing the job, not as the person who already knows it. A reviewer should be able to identify what to do next at every decision point.",
       "steps": [
         {
-          "title": "Compare against the source",
-          "body": "Trace consequential instructions to the notes, especially sign-offs and actions that send money or goods. Fill bracketed placeholders only after confirming the missing detail; a plausible answer is not enough."
+          "title": "Compare against source records",
+          "body": "Check concrete details against the notes and any governing reference: names of forms, units, date cutoffs and destination labels. A neatly written instruction can still send someone to the wrong place."
         },
         {
-          "title": "Read the roles and responsibilities aloud",
-          "body": "Ask the person starting the work to say when they pass it on and to whom. Adapt the [Agency for Healthcare Research and Quality’s teach-back method](https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html) by asking them to explain the handoff in their own words."
+          "title": "Walk through an ordinary run",
+          "body": "Give a coworker a harmless practice case. Ask them to tell you what they would do without your prompting, and mark any step where they need you to finish the sentence."
         },
         {
-          "title": "Check permissions in practice",
-          "body": "The person named in a step may know the procedure but lack permission to complete it. Check what a colleague using their normal access can do, rather than testing with a manager’s account."
+          "title": "Try a case that stops",
+          "body": "Test a common interruption, such as a required record being unavailable. Check that the reader can tell whether to pause, use an approved substitute or hand off to someone else."
         },
         {
-          "title": "Run the exception",
-          "body": "Give the reader a case where the usual information is missing. Ask them where the work stops and what has to happen before they can continue. Do not supply the answer during the test."
-        },
-        {
-          "title": "Make the verification checklist observable",
-          "body": "Replace ‘confirm everything looks right’ with the record, item, or status someone can inspect. Distinguish evidence that the work is finished from evidence that someone merely started it."
-        },
-        {
-          "title": "Repair the first point of confusion",
-          "body": "Ask the reader to underline the first phrase they could not act on. Fix that phrase, then repeat the walk-through from the beginning. See [what automatic drafting leaves to reviewers](/automatic-sop-generator/)."
+          "title": "Remove obsolete working copies",
+          "body": "When you distribute the approved text, identify the copy it replaces. Update the link people normally use so a bookmarked draft doesn’t become the easier version to find."
         }
       ]
     },
     {
-      "id": "exports",
-      "title": "Take the draft with you",
-      "body": "The browser exports the version you have edited. Choose the format based on who takes over the document next.",
+      "id": "next-use",
+      "title": "Reuse the approved text",
+      "body": "If an assistant will refer to the procedure, use the [SOP to Skill Converter](/sop-to-skill/) to prepare a downloadable UTF-8 SKILL.md or a standalone prompt you can copy.",
       "items": [
         {
-          "title": "Markdown export",
-          "body": "Copy or download Markdown for a plain-text repository. Reviewers working there can compare changes line by line without needing a word processor."
+          "title": "Keep the sequence",
+          "body": "The conversion preserves source order so instructions that depend on earlier steps are still read after those steps."
         },
         {
-          "title": "Notion-ready Markdown",
-          "body": "Copy headings, tables, and checklist syntax for a Notion page. Check the pasted table and checkboxes before the workspace page becomes the reference your team uses."
-        },
-        {
-          "title": "Word document",
-          "body": "Use the formatted .docx for a reviewer who works in Word and wants to leave comments or suggest edits before approval."
-        },
-        {
-          "title": "Print or save as PDF",
-          "body": "Use the browser’s print dialog for a paper copy or select its PDF destination. Check the preview for any table split that makes an exception hard to read."
+          "title": "Retain the decision gates",
+          "body": "The converted text includes verification and approval rules. Before using it, check that an assistant will know when to ask for a decision instead of treating an instruction as permission to act."
         }
       ]
     },
     {
       "id": "ownership",
-      "title": "Keep one current version",
-      "body": "After export, nominate one copy as the reference. Otherwise the printed copy at the workstation can quietly diverge from the one a manager is editing.",
-      "items": [
-        {
-          "title": "Pick a home for the reference",
-          "body": "Put the approved copy where the people doing the job already look for instructions. Link to it from related onboarding material instead of pasting a second copy into the onboarding guide."
-        },
-        {
-          "title": "Write the reason for changes",
-          "body": "Use the revision block to record what changed and why. A note like ‘damaged returns now go to the receiving lead’ tells a reader more than a date by itself."
-        },
-        {
-          "title": "Retire stale copies",
-          "body": "When a step changes, replace any paper copy at the point of use and mark the old digital copy as superseded if you need to keep it for reference."
-        },
-        {
-          "title": "Name a reason to revisit",
-          "body": "Schedule a review when responsibility changes or a recurring exception exposes a gap. A review triggered by actual work is easier to act on than a calendar reminder with no owner."
-        }
-      ]
+      "title": "Who runs this site",
+      "body": "This is an independent site run by its owner. For a question about your draft, use the [contact form](/contact/) and describe what you expected without sending confidential notes."
     },
     {
       "id": "closing",
-      "title": "Draft your SOP",
-      "body": "[Generate SOP](#tool)"
+      "title": "Start with one task",
+      "body": "Pick a process you can describe from beginning to end. [Generate an SOP](/#tool)"
     }
   ],
   "faq": [
     {
-      "question": "Can it turn a screen recording into an SOP?",
-      "answer": "No. Work from a written description of what happened, including any decisions the recording would not explain by itself."
+      "question": "Can I start with a process that hasn’t been agreed on yet?",
+      "answer": "Yes, as a discussion draft. Put competing proposals in separate notes and label the decision that remains open. Avoid distributing either approach as the current procedure until the people responsible have chosen one."
     },
     {
-      "question": "Will this tool assign tasks to coworkers?",
-      "answer": "No. The SOP describes the work. Assign tasks or collect sign-offs in the system your team already uses for those jobs."
+      "question": "How do I document a temporary workaround?",
+      "answer": "State the event that starts the workaround and the event that ends it. For instance, a temporary intake form may apply only while the main form is offline. Keep the workaround separate enough that it can be removed when normal operations resume."
     },
     {
-      "question": "Can I use a draft for regulated work?",
-      "answer": "Only after the people responsible for that work check it against applicable requirements and approve it through your normal process. A draft does not certify the procedure. See the [terms of use](/terms/)."
+      "question": "What if two locations do the same job differently?",
+      "answer": "Write the shared instructions once and label each location-specific instruction with the site it applies to. If the differences change most of the sequence, separate procedures may be easier for each location to follow."
     },
     {
-      "question": "Who runs this site?",
-      "answer": "This is an independent site run by its owner. If you spot a problem, use the [contact form](/contact/) and describe what you expected with a short, non-sensitive example."
+      "question": "How much detail should I include for an experienced coworker?",
+      "answer": "Explain decisions that depend on your workplace, even if the reader already knows the trade. A skilled coworker may not need instructions for counting stock, but they still need to know your cutoff for placing an order."
+    },
+    {
+      "question": "Can an SOP help train a new hire?",
+      "answer": "Yes. Give the new hire a practice task using the written procedure, then ask where they needed help. If you’re documenting the onboarding process itself, start with the [employee onboarding template](/templates/employee-onboarding-sop/)."
     }
   ],
   "schema": {
@@ -230,50 +204,60 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "@id": "https://site.example/#app",
+        "@id": "https://aisopgenerators.com/#app",
+        "url": "https://aisopgenerators.com/",
         "name": "AI Sop Generator",
-        "url": "https://site.example/",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Any",
+        "operatingSystem": "Web browser",
+        "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
-          "price": "0",
+          "price": 0,
           "priceCurrency": "USD"
         }
       },
       {
         "@type": "FAQPage",
+        "@id": "https://aisopgenerators.com/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can it turn a screen recording into an SOP?",
+            "name": "Can I start with a process that hasn’t been agreed on yet?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Work from a written description of what happened, including any decisions the recording would not explain by itself."
+              "text": "Yes, as a discussion draft. Put competing proposals in separate notes and label the decision that remains open. Avoid distributing either approach as the current procedure until the people responsible have chosen one."
             }
           },
           {
             "@type": "Question",
-            "name": "Will this tool assign tasks to coworkers?",
+            "name": "How do I document a temporary workaround?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The SOP describes the work. Assign tasks or collect sign-offs in the system your team already uses for those jobs."
+              "text": "State the event that starts the workaround and the event that ends it. For instance, a temporary intake form may apply only while the main form is offline. Keep the workaround separate enough that it can be removed when normal operations resume."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use a draft for regulated work?",
+            "name": "What if two locations do the same job differently?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Only after the people responsible for that work check it against applicable requirements and approve it through your normal process. A draft does not certify the procedure. See the terms of use."
+              "text": "Write the shared instructions once and label each location-specific instruction with the site it applies to. If the differences change most of the sequence, separate procedures may be easier for each location to follow."
             }
           },
           {
             "@type": "Question",
-            "name": "Who runs this site?",
+            "name": "How much detail should I include for an experienced coworker?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This is an independent site run by its owner. If you spot a problem, use the contact form and describe what you expected with a short, non-sensitive example."
+              "text": "Explain decisions that depend on your workplace, even if the reader already knows the trade. A skilled coworker may not need instructions for counting stock, but they still need to know your cutoff for placing an order."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an SOP help train a new hire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Give the new hire a practice task using the written procedure, then ask where they needed help. If you’re documenting the onboarding process itself, start with the employee onboarding template."
             }
           }
         ]

@@ -15,7 +15,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-25 · Free version only: no Pro waitlist or checkout; retain the existing three daily generations, with conversion and exports outside that count. — why: The owner switched to free and the approved SOP-to-Skill flow preserves the generator allowance. (from run_bf02368a-c40-design)
 
 ## Open issues
 _(none yet)_

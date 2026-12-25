@@ -1,0 +1,100 @@
+{
+  "title": "SOP to Skill Converter | AI Sop Generator",
+  "description": "Use the free SOP to Skill Converter to turn a written procedure into a skill file or standalone prompt for your assistant.",
+  "h1": "SOP to Skill Converter",
+  "heroText": "The free SOP to Skill Converter takes pasted or edited SOP text and produces a downloadable UTF-8 SKILL.md file and a copyable standalone prompt in your browser.",
+  "ctas": [
+    {
+      "label": "Convert SOP",
+      "href": "/sop-to-skill/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "prepare",
+      "title": "Prepare the source",
+      "body": "Use the version your process owner expects people to follow. If all you have is rough notes, [draft the procedure first](/) so you can resolve missing details before handing it to an assistant.",
+      "steps": [
+        {
+          "title": "Define the job",
+          "body": "State when the procedure starts and what counts as done. For example, a return intake may end with a case ready for review, rather than a refund issued."
+        },
+        {
+          "title": "Separate steps from conditions",
+          "body": "Put each exception next to the step it changes. Include a named approver or role where the assistant needs a decision it cannot make on its own."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Test a decision point",
+      "body": "The conversion preserves source order and includes verification and approval rules. Try a return-intake procedure where the order number must be checked before anything is sent to a reviewer.",
+      "items": [
+        {
+          "title": "Sample SOP text",
+          "body": "Match the order number to the return request. If it is missing, ask for it and stop. Otherwise, prepare a summary and wait for the returns lead to approve it before issuing a refund."
+        },
+        {
+          "title": "Expected behavior",
+          "body": "Use the verification checklist to test both branches. A request with no number should stop before review. A matching number should allow preparation, not authorize a refund."
+        }
+      ]
+    },
+    {
+      "id": "handoff",
+      "title": "Choose the handoff",
+      "body": "Use the skill file for a compatible assistant that loads reusable skills. The [Agent Skills specification](https://agentskills.io/specification) defines the file as Markdown with a metadata header; consult your assistant's instructions for where to put it.",
+      "items": [
+        {
+          "title": "A single conversation",
+          "body": "Paste the standalone prompt into an assistant conversation when you want to test how it interprets the workflow before distributing instructions more widely."
+        },
+        {
+          "title": "A team workflow",
+          "body": "Keep the approved source alongside the converted copy. If an approver changes, update the source before converting again so the two versions don't send decisions to different people."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Convert your SOP",
+      "body": "Start with one procedure you can test end to end."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does conversion give an assistant access to my systems?",
+      "answer": "No. The output is text, not an integration or a grant of permissions."
+    },
+    {
+      "question": "Can I convert several procedures at once?",
+      "answer": "Convert each procedure separately if its trigger or endpoint differs. That makes it easier to check that unrelated steps don't end up in the same skill."
+    },
+    {
+      "question": "Can I use a template as the source?",
+      "answer": "Yes. Fill in the decision rules and roles in an [SOP template](/templates/) before converting it."
+    },
+    {
+      "question": "Where can I report a step that was converted incorrectly?",
+      "answer": "Use the [contact form](/contact/) with a sanitized excerpt and the result you expected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Sop Generator",
+        "url": "https://aisopgenerators.com/sop-to-skill/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

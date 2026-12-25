@@ -1,8 +1,140 @@
 {
-  "title": "Expense Approval SOP Template | AI SOP Generator",
-  "description": "Route documented business expenses for independent approval. A printable example for the Finance reviewer with steps, exception handling and a verification checklist.",
+  "title": "Expense Approval SOP Template | AI Sop Generator",
+  "description": "Use this expense approval SOP template to document receipt checks, approval routing, and payment records for employee reimbursements.",
   "h1": "Expense Approval SOP Template",
-  "heroText": "Route documented business expenses for independent approval. A printable example for the Finance reviewer with steps, exception handling and a verification checklist.",
-  "ctas": [],
-  "sections": []
+  "heroText": "This expense approval SOP template covers employees asking to be reimbursed for business costs they already paid. Use it to tell staff what to send and who makes each decision. Keep purchase requests and company card reconciliation outside this procedure.",
+  "ctas": [
+    {
+      "label": "Draft my SOP for free",
+      "href": "/free-sop-generator/",
+      "primary": true
+    },
+    {
+      "label": "Browse SOP templates",
+      "href": "/templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "policy-inputs",
+      "title": "Gather your policy rules",
+      "body": "Pull the current expense policy and identify who can resolve questions about it. The procedure should point to the authoritative policy rather than becoming a second place to maintain changing rates or limits.",
+      "items": [
+        {
+          "title": "Spending authority",
+          "body": "Find the approval rules for each expense category and cost center. Record the backup approver for absences, especially when a manager would otherwise be asked to approve their own claim."
+        },
+        {
+          "title": "Submission windows",
+          "body": "Distinguish the deadline for filing a claim from the payroll or payment cutoff. Tell staff which schedule to check when those dates fall in different periods."
+        }
+      ]
+    },
+    {
+      "id": "sample",
+      "title": "Sample reimbursement procedure",
+      "body": "This example follows a claim for a train ticket to a client meeting. Replace bracketed references with your own process details and use your policy to decide whether the fare qualifies.",
+      "steps": [
+        {
+          "title": "Submit the claim",
+          "body": "The employee records the travel date, ticket seller, amount, and cost center in [claim location]. They attach the receipt and describe the meeting the trip supported. If they lack a receipt, they flag it on the claim and attach the alternative evidence named in the policy, if one is allowed."
+        },
+        {
+          "title": "Check the evidence",
+          "body": "The reviewer matches the receipt to the line item and checks that the form identifies the person who paid. If the receipt shows a different amount, return the claim with the specific discrepancy. Keep the original submission so the correction can be traced rather than silently overwriting it."
+        },
+        {
+          "title": "Make the decision",
+          "body": "The authorized approver checks the stated business purpose and decides whether the expense qualifies under the travel policy. Record the decision against the claim, with the approver and date. If an exception needs approval, leave the claim pending and route it to [exception decision owner] with the policy provision in question."
+        },
+        {
+          "title": "Schedule reimbursement",
+          "body": "Finance adds the approved amount to [payment batch] and checks that the payee matches the employee record. If the claim misses the cutoff, tell the employee the next scheduled payment date. Keep the claim marked as approved until the payment record confirms that it was processed."
+        },
+        {
+          "title": "Close the claim",
+          "body": "After payment, finance attaches the payment reference and records the amount and date in the claim record. If the transfer fails, reopen the payment task and assign someone to resolve it. Preserve the approval decision so that a failed transfer does not send a valid expense back through policy review."
+        }
+      ]
+    },
+    {
+      "id": "common-errors",
+      "title": "Common reimbursement errors",
+      "body": "A receipt can be valid even when the reimbursement amount is wrong. Check for these mistakes before money leaves the account.",
+      "items": [
+        {
+          "title": "Duplicate claim",
+          "body": "Compare the merchant, date, and amount against prior reimbursements and company card activity. Ask the employee to explain a match before assuming it is a second purchase."
+        },
+        {
+          "title": "Mixed personal charges",
+          "body": "For a hotel bill with personal extras, record the business portion separately. Keep the itemized bill attached so the reviewer can see why the claim differs from the receipt total."
+        }
+      ]
+    },
+    {
+      "id": "publication",
+      "title": "Publish for staff",
+      "body": "If your team uses Notion-ready Markdown, test the pasted instructions in a staff workspace to check that headings and numbered steps are readable. Link the published procedure from your [employee onboarding SOP](/templates/employee-onboarding-sop/) so new hires know where to file their first claim."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How should employees submit a foreign-currency expense?",
+      "answer": "Record the original amount and currency alongside the reimbursement amount. Name the exchange-rate source your policy accepts and the date staff should use when converting."
+    },
+    {
+      "question": "What if a merchant issues a credit after reimbursement?",
+      "answer": "Ask the employee to notify finance and give the original claim reference. Finance can then record the credit against that claim and follow the company's recovery policy."
+    },
+    {
+      "question": "Can contractors use the employee process?",
+      "answer": "Only if your company explicitly routes contractor expenses that way. Otherwise, document whether contractors invoice separately or include expenses on their regular invoice. For a separate set of notes, start with the [SOP draft tool](/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Expense Approval SOP Template",
+        "mainEntityOfPage": "https://aisopgenerators.com/templates/expense-approval-sop/",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Sop Generator",
+          "url": "https://aisopgenerators.com/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How should employees submit a foreign-currency expense?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Record the original amount and currency alongside the reimbursement amount. Name the exchange-rate source your policy accepts and the date staff should use when converting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a merchant issues a credit after reimbursement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ask the employee to notify finance and give the original claim reference. Finance can then record the credit against that claim and follow the company's recovery policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can contractors use the employee process?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if your company explicitly routes contractor expenses that way. Otherwise, document whether contractors invoice separately or include expenses on their regular invoice. For a separate set of notes, start with the SOP draft tool."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

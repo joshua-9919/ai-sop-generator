@@ -1,25 +1,24 @@
 {
-  "title": "Cookie Policy — AI Sop Generator",
-  "description": "Cookie Policy for AI Sop Generator: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for AI Sop Generator. Practices change only after this page is updated.",
+  "title": "AI Sop Generator Cookies Policy",
+  "description": "Learn how to inspect or clear cookies and site data in your browser and where to ask a question.",
+  "h1": "Cookies Policy",
+  "heroText": "Cookies and other site data are stored by your browser. You can inspect them for AI Sop Generator without changing settings for unrelated sites.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "On the live site, Google Tag Manager manages measurement tags. Google Analytics 4 measures visits and interactions, and Microsoft Clarity records masked sessions to help us find usability problems. These services may store identifiers in cookies such as _ga, _clck and _clsk to recognize a browser across visits. Plausible counts page views without cookies. You can block or delete cookies in your browser settings and still use the generator.\n\nThe [SOP generator](/) uses local storage for a random device ID for the daily allowance and any draft you choose to save. Clear this site’s data in your browser to remove both. The [Privacy Policy](/privacy/) explains what happens to contact messages."
+      "id": "settings",
+      "title": "Manage site data",
+      "body": "Open your browser's privacy settings and look up this domain in the list of stored site data. You can remove its entries individually; save any work you want to keep before clearing data."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This independent site is not affiliated with, sponsored by or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "questions",
+      "title": "Ask about site data",
+      "body": "See the [Privacy Policy](/privacy/) for how the site handles messages and tool text. If you have a question about a cookie you see, [send its name through the contact form](/contact/), not its stored value."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-24"
+    "url": "https://aisopgenerators.com/cookies/"
   }
 }

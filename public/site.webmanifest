@@ -1,11 +1,11 @@
 {
   "name": "AI Sop Generator",
   "short_name": "AI Sop Generator",
-  "description": "Turn process notes into an editable standard operating procedure and export your draft without signing up.",
+  "description": "Turn process notes into an editable SOP, or convert an existing SOP to a skill file and reusable prompt in your browser.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#9deaca",
-  "theme_color": "#9deaca",
+  "background_color": "#eef8f3",
+  "theme_color": "#eef8f3",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -1,8 +1,107 @@
 {
-  "title": "IT Incident Response SOP Template | AI SOP Generator",
-  "description": "Coordinate service recovery and verify the result. A printable example for the Incident lead with steps, exception handling and a verification checklist.",
+  "title": "IT Incident Response SOP Template | AI Sop Generator",
+  "description": "Adapt this IT incident response SOP template to record impact, assign decisions, and verify recovery before closing a service outage.",
   "h1": "IT Incident Response SOP Template",
-  "heroText": "Coordinate service recovery and verify the result. A printable example for the Incident lead with steps, exception handling and a verification checklist.",
-  "ctas": [],
-  "sections": []
+  "heroText": "Use this IT incident response SOP template to write down who responds when an internal service stops working and what evidence they need before calling it restored. Draft your version for free without signing in.",
+  "ctas": [
+    {
+      "label": "Draft my incident SOP",
+      "href": "/free-sop-generator/",
+      "primary": true
+    },
+    {
+      "label": "Read the outage example",
+      "href": "/templates/it-incident-response-sop/#sample",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "sample",
+      "title": "Worked example: portal outage",
+      "body": "In this fictional example, employees cannot submit requests through the internal service portal. Replace bracketed details with your organization’s approved procedures and contacts.",
+      "steps": [
+        {
+          "title": "Open the incident record",
+          "body": "The service desk records when the first report arrived, what employees were trying to do, and the time zone. Log the support reference and use a description like ‘request submission unavailable’ rather than guessing why it failed. Link subsequent reports to that reference."
+        },
+        {
+          "title": "Determine the scope",
+          "body": "The duty analyst checks whether the problem affects all employees or only a particular office or account group. Ask whether existing requests can still be viewed. Note what is confirmed, what is reported but not yet verified, and which business tasks are blocked."
+        },
+        {
+          "title": "Assign the response lead",
+          "body": "Use [severity criteria] to classify the disruption and page [duty role]. That role accepts coordination in the incident record. The service owner handles technical decisions, while a designated communications contact keeps affected departments informed so responders are not answering separate status requests."
+        },
+        {
+          "title": "Publish the first update",
+          "body": "Name the disrupted function, the audience known to be affected, and [approved fallback] for urgent work. Set a time for the next update even if there is no recovery estimate. For requests that need manager intervention, adapt the [customer support escalation template](/templates/customer-support-escalation-sop/)."
+        },
+        {
+          "title": "Review the recovery proposal",
+          "body": "The service owner describes the proposed restoration action, what it could disrupt, and how to reverse it if validation fails. Record the decision in the change process before the authorized operator proceeds. If there is evidence of unauthorized activity, hand off to the security response process."
+        },
+        {
+          "title": "Test the restored workflow",
+          "body": "Have an authorized tester submit a harmless request using an approved test account. Confirm that the request appears in the receiving queue and that its reference reaches the tester. Ask an affected department to confirm normal use before sending the all-clear."
+        },
+        {
+          "title": "Close with follow-up owners",
+          "body": "The response lead records the restoration time, links the test results, and lists unanswered questions separately from findings. Assign the investigation and any cleanup work to named roles with due dates, then close the incident according to [closure criteria]."
+        }
+      ]
+    },
+    {
+      "id": "common-errors",
+      "title": "Common response mistakes",
+      "body": "Check that the document still works when the portal and its usual reference pages cannot be reached.",
+      "items": [
+        {
+          "title": "Storing the runbook in the affected service",
+          "body": "Keep a current copy in an approved location the duty analyst can reach during an outage. Test access from the same device and account used on call."
+        },
+        {
+          "title": "Pasting raw evidence into chat",
+          "body": "Put sensitive attachments in the authorized incident repository. Use a reference in the incident timeline rather than copying material into a broad channel."
+        },
+        {
+          "title": "Leaving approval implicit",
+          "body": "Specify who can authorize temporary service changes when the usual decision-maker is unavailable. A message acknowledging the issue is not authorization."
+        }
+      ]
+    },
+    {
+      "id": "adapt",
+      "title": "Prepare the writing notes",
+      "body": "Gather the service name, support hours, and contact roles before drafting. Use the [automatic SOP drafting guide](/automatic-sop-generator/) for help turning rough notes into numbered steps or browse [SOP templates by workflow](/templates/) for procedures an outage might interrupt."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How should we run a tabletop drill for this SOP?",
+      "answer": "Give the shift a fictional report and ask them to walk through their decisions without changing production. An observer records the points where the group had to stop and ask for information not in the document."
+    },
+    {
+      "question": "Who owns the incident if the software vendor is down?",
+      "answer": "Name an internal owner even when the vendor is doing the repair. Give that owner responsibility for the vendor case, internal impact assessment, and any work that must continue outside the service."
+    },
+    {
+      "question": "What if we cannot count affected records yet?",
+      "answer": "Mark the count as unknown and record what time window any later count covers. Do not treat missing data as zero; that distinction matters when reconciling requests after service returns."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "IT Incident Response SOP Template",
+        "url": "https://aisopgenerators.com/templates/it-incident-response-sop/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "AI Sop Generator"
+        }
+      }
+    ]
+  }
 }

@@ -1,87 +1,92 @@
 {
   "title": "Automatic SOP Generator | AI Sop Generator",
-  "description": "Use the automatic SOP generator to organize rough notes, then follow three steps to check the draft before anyone works from it.",
+  "description": "Use the automatic SOP generator to organize notes into a procedure draft, then check the order, decisions, and handoffs before sharing it.",
   "h1": "Automatic SOP Generator",
-  "heroText": "This automatic SOP generator organizes your notes into a first draft. A person who knows the process should check the decisions and instructions before anyone follows them.",
+  "heroText": "The free automatic SOP generator handles the first pass at structuring your notes without a sign-in. Paste what happens during a routine job and use the draft to see where a reader would need more direction.",
   "ctas": [
     {
       "label": "Generate SOP",
       "href": "/automatic-sop-generator/#tool",
       "primary": true
-    },
-    {
-      "label": "Try an example",
-      "href": "/automatic-sop-generator/#three-steps",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "three-steps",
-      "title": "From notes to trial run",
-      "body": "Use a routine handoff as a test case: a support rep sends a defect report to the product team. The same method works when notes come from a meeting instead of a written checklist.",
+      "title": "From notes to procedure",
+      "body": "Use a meeting-room reset to see how a short set of observations becomes instructions for the next person on duty.",
       "steps": [
         {
           "title": "Paste what happens",
-          "body": "Start with notes like these: “Rep records the affected feature and how to reproduce the issue. If they can’t reproduce it, ask the customer for more detail. Send the report to the product team and record the handoff in the ticket.” For other routines, include what starts the work and where it ends."
+          "body": "Sample input: ‘After the last booking, check for belongings. Wipe the table. Put the remote back in its tray after checking the display turns off. If the display stays on, tell reception.’"
         },
         {
-          "title": "Generate the first draft",
-          "body": "The tool arranges the text into eight sections. Look for the actions on the normal path in the numbered steps; in this example, the instruction to ask for more detail belongs with the exception for a defect that can’t be reproduced."
+          "title": "Read the sequence",
+          "body": "An example draft might put the display test before putting away the remote. Read that sequence with the room in mind: the person resetting it still needs the remote in hand when they test the display. Keep the reception handoff on the failure branch so staff know when to stop the usual sequence."
         },
         {
-          "title": "Walk through the steps",
-          "body": "Give a colleague a sample ticket and the draft, but don’t explain the routine out loud. If they stop to ask where to send the report, note exactly where they got stuck. Add the confirmed destination before running the test again."
+          "title": "Finish the draft",
+          "body": "Edit the draft to give the person receiving the report enough information to identify the problem. For example: ‘Tell reception the room number and that the display did not turn off.’ Export your revision in the browser for the person who owns the room-reset procedure."
         }
       ]
     },
     {
       "id": "what-to-review",
-      "title": "What to review",
-      "body": "Check the details against the work itself. A clear sentence can still describe the wrong process.",
+      "title": "Review the decisions",
+      "body": "Use human review to catch polished instructions that change what the source actually says. Pay particular attention to words that turn a choice into a requirement.",
       "items": [
         {
-          "title": "Check prerequisites",
-          "body": "Confirm the operator can open the ticket and reach the destination for the report. If access needs approval, identify who can grant it before the operator starts."
+          "title": "Check timing words",
+          "body": "‘After the last booking’ and ‘after each booking’ assign different work. Compare the trigger in the draft with the one in your notes before assuming the wording is interchangeable."
         },
         {
-          "title": "Verify the finish",
-          "body": "Make the verification checklist point to something observable. For this handoff, look for a ticket entry that records where the report went, rather than a box that only says “Done.”"
+          "title": "Keep unknowns visible",
+          "body": "A placeholder for an unspecified detail is a question to resolve. If the notes never name the approved table cleaner, ask facilities rather than replacing the placeholder with a plausible product."
         },
         {
-          "title": "Update the revision block",
-          "body": "Record who approved the tested procedure and when the change takes effect. For a revision to an existing procedure, name the change so a returning operator knows what to do differently."
+          "title": "Name the thing to check",
+          "body": "Replace vague references such as ‘check it’ with the object and the expected observation. In this example, the test is whether the display turns off, not whether the remote lights up."
         }
       ]
     },
     {
-      "id": "working-draft",
-      "title": "Keep a review copy",
-      "body": "Keep the review copy separate from the instructions people use on shift. Use [free draft and export options](/free-sop-generator/) when you’re ready to move the working copy into your own document system. Use the [customer support escalation SOP](https://aisopgenerators.com/templates/customer-support-escalation-sop/) to hand an unresolved ticket to a specialist, or the [IT incident response SOP](https://aisopgenerators.com/templates/it-incident-response-sop/) to coordinate recovery during an outage.",
-      "items": [
+      "id": "walkthrough",
+      "title": "Test it in context",
+      "body": "Ask a colleague who did not write the notes to walk through a routine case with the draft in hand. Their pauses can reveal missing directions even when every sentence reads well on its own.",
+      "steps": [
         {
-          "title": "Resolve conflicting instructions",
-          "body": "If a rep says to route every issue to Product but the existing procedure routes access problems to IT, ask the process owner which rule applies before treating either account as authoritative."
+          "title": "Start with what they can see",
+          "body": "Give them the booking list and ask them to decide whether the reset is due. If they need to ask where to find the final booking, add that reference where the procedure begins."
         },
         {
-          "title": "Protect the live version",
-          "body": "Mark an unapproved document as a draft in its title. After approval, update the location operators already consult so they don’t have to choose between two active procedures."
+          "title": "Check the physical handoff",
+          "body": "Watch where they look for the remote tray. If there are two trays in the room, specify the one by the display rather than relying on an informal name familiar only to the writer."
         },
         {
-          "title": "Keep risky examples out",
-          "body": "Write practice tickets with fictional customer details. Check the [terms for using workplace inputs](/terms/) before supplying material from a project or client."
+          "title": "Try the exception separately",
+          "body": "Talk through a failed display test without creating a fault. The colleague should be able to explain what information reception gets and which parts of the reset they can still complete."
         }
       ]
     },
     {
-      "id": "ownership",
-      "title": "About this site",
-      "body": "This is an independent site run by its owner. For a fresh start, use the [SOP drafting homepage](/)."
+      "id": "next-use",
+      "title": "Put the draft to work",
+      "body": "Once the instructions are approved, the [SOP to Skill Converter](/sop-to-skill/) can prepare them for an AI assistant. For a broader look at drafting from written instructions, see [free SOP drafts from notes](/).",
+      "items": [
+        {
+          "title": "Give people the operating copy",
+          "body": "Publish the procedure where staff look for room instructions. A copy that only lives in the writer's files is hard to find when the next shift needs it."
+        },
+        {
+          "title": "Route exceptions to people",
+          "body": "If an assistant uses the procedure, specify which decisions still require approval. Reporting a malfunction and authorizing a repair should remain separate even when the same instructions describe both."
+        }
+      ]
     },
     {
       "id": "closing",
-      "title": "Draft your next process",
-      "body": "Generate an SOP from a routine you can test yourself."
+      "title": "Draft your next SOP",
+      "body": "Start with a routine your colleague needs to repeat."
     }
   ],
   "schema": {
@@ -90,20 +95,12 @@
       {
         "@type": "SoftwareApplication",
         "name": "AI Sop Generator",
+        "url": "https://aisopgenerators.com/automatic-sop-generator/",
         "applicationCategory": "BusinessApplication",
-        "url": "https://site.example/automatic-sop-generator"
-      },
-      {
-        "@type": "Article",
-        "headline": "From notes to trial run",
-        "mainEntityOfPage": "https://site.example/automatic-sop-generator",
-        "author": {
-          "@type": "Organization",
-          "name": "AI Sop Generator"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "AI Sop Generator"
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
         }
       }
     ]

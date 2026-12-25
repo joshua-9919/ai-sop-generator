@@ -1,37 +1,38 @@
 {
   "title": "AI Sop Generator Contact",
-  "description": "Send a question about an SOP draft, suggest a feature, or ask about pricing or privacy.",
+  "description": "Send a question, report a draft or conversion problem, or ask about a message you previously sent.",
   "h1": "Contact",
-  "heroText": "Use the form to send your message. This is an independent site run by its owner.",
+  "heroText": "Use the form to send a message to the owner of AI Sop Generator.",
   "ctas": [],
   "sections": [
     {
-      "id": "message",
+      "id": "include",
       "title": "What to include",
-      "body": "",
+      "body": "Give enough detail to reproduce the issue without sharing a confidential procedure.",
       "items": [
         {
-          "title": "A draft issue",
-          "body": "Share a short, anonymized sample of your notes, the section that looked wrong, and what you expected it to say."
+          "title": "Incorrect result",
+          "body": "Name the tool and include a short, anonymized input, what the tool returned, and what you expected."
         },
         {
-          "title": "A feature request",
-          "body": "Describe the procedure you were documenting and what you still had to do by hand."
+          "title": "Feature request",
+          "body": "Describe what you were trying to do and where your workflow stopped."
         },
         {
-          "title": "A plan question or waitlist request",
-          "body": "Name the option on the [pricing page](/pricing/) and say what you want to know, or ask to be added to the paid-plan waitlist."
-        },
-        {
-          "title": "A privacy request",
-          "body": "Say which record you want to ask about. Read the [Privacy Policy](/privacy/) before including any personal details."
+          "title": "Privacy request",
+          "body": "Say what you'd like addressed and identify any earlier message by its subject or approximate date. See the [Privacy Policy](/privacy/)."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What we cannot review",
-      "body": "Please do not send passwords, personnel records, or full confidential SOPs. The owner cannot approve procedures for your workplace."
+      "id": "scope",
+      "title": "Support scope",
+      "body": "The owner can look into site issues, but cannot approve internal procedures or troubleshoot an assistant that imports your skill."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://aisopgenerators.com/contact/"
+  }
 }
