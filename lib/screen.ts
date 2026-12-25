@@ -16,7 +16,7 @@ function different(a:Uint8ClampedArray,b:Uint8ClampedArray){
  return n>a.length/4*.004;
 }
 // Compare with the first retained frame, not a chain of small changes.
-function similar(a:Uint8ClampedArray,b:Uint8ClampedArray,sameText:boolean){
+function similar(a:Uint8ClampedArray,b:Uint8ClampedArray,sameText:boolean,sameDisplay:boolean){
  let changed=0,strong=0,total=0;
  for(let i=0;i<a.length;i+=4){
   const delta=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
@@ -25,14 +25,20 @@ function similar(a:Uint8ClampedArray,b:Uint8ClampedArray,sameText:boolean){
   if(delta>180)strong++;
  }
  const size=a.length/4;
+ if(sameDisplay)return changed/size<.10&&strong/size<.07&&total/size<22;
  return changed<size*(sameText ? .04 : .02)&&strong<size*(sameText ? .004 : .001)&&total<size*(sameText ? 12 : 8);
 }
 function groupScreens(views:View[],prints:Uint8ClampedArray[],texts:string[]){
  const result:View[]=[];
+ const normalize=(value:string)=>value.toLowerCase().replace(/\s+/g,'');
+ const recognized=(v:View)=>v.source==='Screen text · verify'||v.source==='Screen text';
  let first=-1;
  views.forEach((view,i)=>{
   const text=texts[i]||'';
-  if(first>=0&&text===(texts[first]||'')&&similar(prints[first],prints[i],!!text)){
+  const previous=views[first];
+  const sameDisplay=first>=0&&recognized(previous)&&recognized(view)&&
+   Math.abs(view.time-previous.time)<=2&&normalize(view.text)===normalize(previous.text);
+  if(first>=0&&(sameDisplay||text===(texts[first]||''))&&similar(prints[first],prints[i],!!text,sameDisplay)){
    // Keep the actual timestamp and screenshot available for later caption matching.
    (result[result.length-1].alternates??=[]).push(view);
   }else{first=i;result.push({...view})}
