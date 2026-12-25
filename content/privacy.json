@@ -38,7 +38,7 @@
     {
       "id": "optional",
       "title": "Other services",
-      "body": "There’s no checkout, advertising cookie or third-party session recording. See the [Cookie Policy](/cookies/) for details."
+      "body": "There’s no checkout. On the live site, we use Plausible and Google Analytics 4 to measure visits, Google Tag Manager to manage tags and Microsoft Clarity to review masked sessions. These providers may receive page URLs, browser details and interaction data. We mask the editor and process notes in Clarity and don’t include SOP text in analytics events. See the [Cookie Policy](/cookies/) for details."
     },
     {
       "id": "your-files",
