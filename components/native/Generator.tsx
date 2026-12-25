@@ -15,6 +15,16 @@ async function count(consume=false){
  if(!/^[a-f0-9-]{36}$/i.test(session))session=crypto.randomUUID();
  try{if(localStorage.getItem(quota)!==session)localStorage.setItem(quota,session)}catch{stored=false}
  const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({device:session,consume}),signal:AbortSignal.timeout(12000)});
+ // Standalone static copies have no allowance endpoint. Mirror its UTC cap
+ // locally there; rate limits and service errors remain authoritative.
+ if([404,405,501].includes(r.status)){
+  const day=Math.floor(Date.now()/86400000),key='sop:static-allowance';
+  const entry=JSON.parse(localStorage.getItem(key)||'null');
+  const used=entry?.day===day?entry.used:0;
+  const allowed=!consume||used<3,next=used+Number(consume&&allowed);
+  if(consume&&allowed)localStorage.setItem(key,JSON.stringify({day,used:next}));
+  return {left:3-next,stored,allowed};
+ }
  const {left}=await r.json();if(!Number.isInteger(left)||(!r.ok&&r.status!==429))throw Error();
  return {left:Number(left),stored,allowed:r.ok};
 }
@@ -40,29 +50,27 @@ export function Generator({u}:{u:UiStrings}){
  function run(){
  if(job)return;clear();
  if(problem){error(problem||u.limit);notes.current?.focus();return}
- if(!demo)track('task_start',template?{tool:template}:{});
  progress({done:0,total:0});
  try{const w=new Worker(new URL('./draft.worker.ts',import.meta.url));worker.current=w;
  w.onerror=()=>{stop();error(u.load)};
  w.onmessage=async ({data})=>{if(w!==worker.current)return;
  if('done' in data){progress(data);return}
  if(data.error||!valid(data.draft)){stop();error(u.invalid);return}
- if(!demo){try{const daily=await count(true);refresh(daily);if(w!==worker.current)return;if(!daily.allowed){stop();error(u.limit);return}}catch{if(w===worker.current){stop();error('Could not verify the daily limit. Check your connection and try again.')}return}}
+ if(!demo){try{const daily=await count(true);refresh(daily);if(w!==worker.current)return;if(!daily.allowed){stop();error(u.limit);return}}catch{if(w===worker.current){stop();error(sop.quotaError)}return}}
  stop();if(d)keep(work);
- if(!demo)track('task_complete',template?{tool:template}:{});
  open({template,input,d:data.draft,sample:demo})};w.postMessage(input)
  }catch{stop();error(u.load)}
  }
  function store(action:string){try{clear();if(action===e.clear){localStorage.removeItem(key);save(false);msg(e.cleared)}else if(action===e.restore){const next=JSON.parse(localStorage.getItem(key)||'null');if(!next||!valid(next.d))throw Error();keep(work);open(next)}else if(saved&&!confirm)ask(true);else{localStorage.setItem(key,JSON.stringify(work));save(true);msg(e.saved)}}catch{msg(e.storeError)}}
  const state=job?'working':err?'error':d&&!edit?'success':'idle';
- return <><ToolFrame id="tool" label={u.start} state={state} error={err?'notes':undefined}>
- <div className="ss-stack composer" data-capability="draft-sop" data-operation="tool-spec" data-state={state} data-shipsite-sample={(demo||(!edit&&work.sample))?'true':undefined}>
+ return <><ToolFrame id="tool" label={u.start}>
+ <div className="ss-stack composer" data-capability="draft" data-operation="tool-spec" data-state={state} data-error={err?'notes':undefined} data-shipsite-sample={(demo||(!edit&&work.sample))?'true':undefined}>
  {edit?<><div id="entry" className="ss-stack"><div className="ss-repel"><label htmlFor="process-notes"><strong>{u.notes}</strong></label><button className="quiet" data-shipsite-example={backup?undefined:"notes"} data-shipsite-sample="true" disabled={!!job} onClick={tryExample}>{backup?u.discard:u.example}</button></div>
  <div className="ss-fields"><div className="ss-field"><textarea data-clarity-mask="true" className="ss-field-control" rows={10} id="process-notes" data-tool-input="notes" ref={notes} value={input.notes} onChange={ev=>update('notes',ev.target.value)} readOnly={!!job} placeholder={u.placeholder} aria-describedby="counter" aria-invalid={!!err}/></div></div>
  <div className="ss-repel"><small id="counter">{size?`${size.toLocaleString('en-US')} / 12,000`:u.hint}</small>{saved&&!job&&<button className="quiet" onClick={()=>store(e.restore)}>{e.restore}</button>}</div></div>
  <details className="settings"><summary>{u.more}</summary><div className="pair">{options.map(o=><label key={o.id}>{o.label}{'options' in o?<select disabled={!!job} data-tool-input={o.id} value={input[o.id]} onChange={ev=>update(o.id,ev.target.value)}>{o.options.map(opt=><option key={opt.value} value={opt.value}>{opt.label}</option>)}</select>:<input disabled={!!job} value={input[o.id]} data-tool-input={o.id} onChange={ev=>update(o.id,ev.target.value)}/>}</label>)}</div></details>
  {err&&<p role="alert">{err}</p>}
- <PrimaryAction data-jtbd-action="draft-sop" data-tool-action="draft-sop" aria-disabled={!!problem||!!job} aria-busy={!!job} onClick={run}>{job?u.wait:!size?u.add:problem===u.short||problem===u.long?problem:u.start}</PrimaryAction>
+ <PrimaryAction data-jtbd-action="draft" data-tool-action="draft" aria-disabled={!!problem||!!job} aria-busy={!!job} onClick={run}>{job?u.wait:!size?u.add:problem===u.short||problem===u.long?problem:u.start}</PrimaryAction>
  {job&&<div className="ss-stack" role="status"><strong>{job.total&&job.done===job.total?u.checking:u.wait} {job.total?`${job.done} / ${job.total}`:''}</strong><progress max={job.total||1} value={job.done} aria-label={u.wait}/><button onClick={stop}>{u.cancel}</button></div>}
  {d&&!job&&<button className="quiet" onClick={()=>open(work)}>{e.back}</button>}</>:d&&<div className="ss-stack answer" tabIndex={-1} ref={result}><div className="ss-repel"><button className="quiet" onClick={()=>editing(true)}>{e.edit}</button>{backup&&<button className="quiet" onClick={tryExample}>{u.discard}</button>}<button className="quiet" onClick={()=>{keep(work);open({input:empty});backupSet(undefined)}}>{e.newDraft}</button></div>
  <Editor template={template} key={version} d={d} sample={!!work.sample} change={v=>{clear();set({...work,d:v})}}/>

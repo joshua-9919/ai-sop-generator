@@ -1,4 +1,3 @@
-import Library from './Library';
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -12,6 +11,8 @@ import CookiesPage from "./CookiesPage";
 import FreeSopGeneratorPage from "./FreeSopGeneratorPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
+import Library from "./Library";
+import SkillPage from "./SkillPage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -32,13 +33,15 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/free-sop-generator/": FreeSopGeneratorPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
-  "/terms/": TermsPage,
-  "/templates/": Library,
   "/scribe-alternative/": Library,
-  "/templates/employee-onboarding-sop/": Library,
+  "/sop-to-skill/": SkillPage,
+  "/templates/": Library,
   "/templates/customer-support-escalation-sop/": Library,
   "/templates/ecommerce-order-fulfillment-sop/": Library,
+  "/templates/employee-onboarding-sop/": Library,
   "/templates/expense-approval-sop/": Library,
   "/templates/it-incident-response-sop/": Library,
   "/templates/store-opening-closing-sop/": Library,
+  "/terms/": TermsPage,
 };
+

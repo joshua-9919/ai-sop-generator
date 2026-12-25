@@ -1,4 +1,6 @@
 'use client';
+import {convert,serialize,transfer,saveSkill} from '@/lib/skill';
+import {skillText as sk} from '@/lib/ui-strings';
 import {track} from '../../lib/shipsite-events';
 import {useState} from 'react';
 import type {Draft} from '@/lib/procedure';
@@ -14,21 +16,25 @@ export function Paper({d}:{d:Draft}){
 export function Editor({d,change,sample,template}:{template?:string,d:Draft,change:(next:Draft)=>void,sample:boolean}){
  const [prev,setPrev]=useState<Draft>();const [busy,setBusy]=useState(false);const [status,msg]=useState('');const [manual,setManual]=useState('');
  function update(patch:Partial<Draft>){setPrev(d);change({...d,...patch});msg('');setManual('')}
- async function out(kind:string){msg('');setManual('');const md=markdown(d,kind===e.notion);try{
+ async function out(kind:string){msg('');setManual('');const source=serialize(d);const md=kind===sk.copy?convert(source).prompt:markdown(d,kind===e.notion);try{
  function exported(format:string,action:string){
    if(!sample)track('export',{format,action,moment:action+'_'+format,...(template?{tool:template}:{})});
  }
+ if(kind===sk.open){transfer(source,sample);return}
+ if(kind===sk.download){const {skill,name}=convert(source);saveSkill(skill);msg(`${e.download} ${sk.folder} ${name}.`);exported('skill','download');return}
+ if(kind===sk.copy){await navigator.clipboard.writeText(md);exported('prompt','copy');msg(e.copied);return}
  if(kind===e.print){window.print();exported('pdf','print');return}
  if(kind===e.copy||kind===e.notion){await navigator.clipboard.writeText(md);exported(kind===e.notion?'notion':'markdown','copy');msg(e.copied);return}
  if(kind===e.word){setBusy(true);msg(e.preparing);download(await word(d),'docx')}else download(new Blob([md],{type:'text/markdown;charset=utf-8'}),'md');exported(kind===e.word?'docx':'markdown','download');msg(e.download)
- }catch(cause){if(cause instanceof Error && cause.message==='word-load')msg('The Word exporter could not load. Check your connection and retry Download Word.');else if(kind===e.copy||kind===e.notion){msg(e.copyFail);setManual(md)}else msg(e.fail)}finally{setBusy(false)}}
+ }catch(cause){if(kind===sk.open)msg(sk.transferError);else if(kind===sk.download)msg(sk.fail);else if(cause instanceof Error && cause.message==='word-load')msg('The Word exporter could not load. Check your connection and retry Download Word.');else if(kind===sk.copy||kind===e.copy||kind===e.notion){msg(e.copyFail);setManual(md)}else msg(e.fail)}finally{setBusy(false)}}
  function area(name:string,value:string,apply:(s:string)=>void){return <textarea aria-label={name} rows={Math.min(8,Math.ceil(value.length/64)+1)} value={value} onChange={ev=>apply(ev.target.value)}/>}
  const heading=(i:number)=><h3>{u.headings[i]}</h3>;
  const row=(labels:string[],values:string[],apply:(next:string[])=>void,index:number)=><div className="cells">{labels.map((label,i)=><label key={i}>{label}{area(`${label} ${index+1}`,values[i],value=>apply(values.map((s,k)=>i===k?value:s)))}</label>)}</div>;
- return <article data-tool-output="draft-sop" className="ss-stack editor" data-clarity-mask="true">
+ return <article data-tool-output="draft" className="ss-stack editor" data-clarity-mask="true">
  <div className="ss-repel"><h2>{sample?e.sample:e.draft}</h2>{prev&&<button onClick={()=>{change(prev);setPrev(undefined);msg('');setManual('')}}>{e.undo}</button>}</div>
  <p>{e.review}</p>
- <div className="ss-cluster exports">{[e.word,e.copy,e.md,e.notion,e.print].map(k=><button key={k} aria-busy={k===e.word&&busy} disabled={busy} onClick={()=>out(k)}>{k}</button>)}</div>
+ <div className="ss-cluster exports">{[e.word,e.copy,e.md,e.notion,e.print,sk.download,sk.copy].map(k=><button key={k} aria-busy={k===e.word&&busy} disabled={busy} onClick={()=>out(k)}>{k}</button>)}</div>
+ <button className="quiet" onClick={()=>out(sk.open)}>{sk.open}</button><small>{sk.hint}</small>
  <div role="status">{status}</div>{manual&&<textarea readOnly aria-label={e.copy} value={manual} onFocus={ev=>ev.currentTarget.select()}/>}
  <div className="ss-stack manuscript">
  <div className="pair">{(['title','document_id'] as const).map(key=><label key={key}>{key==='title'?e.title:e.id}<textarea rows={2} value={d[key]} onChange={ev=>update({[key]:ev.target.value})}/></label>)}</div>

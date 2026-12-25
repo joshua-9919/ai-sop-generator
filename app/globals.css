@@ -1,4 +1,4 @@
-@import "@fontsource/archivo/latin-800.css";
+@import "@fontsource/zilla-slab/latin-700.css";
 @import "@fontsource/public-sans/latin-400.css";
 @import "@fontsource/public-sans/latin-700.css";
 @import "tailwindcss";
@@ -47,3 +47,11 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+body h1,body h2,body .brand{font-family:'Zilla Slab',serif;font-weight:700;letter-spacing:-.035em}
+body .ss-tool{background:#ace6cd;border-radius:20px}
+.converter{text-align:left;min-width:0}.converter>.answer .pair{align-items:start}.converter .pair>*{min-width:0}.converter [role=status]:empty{display:none}
+.skill-actions{display:flex;gap:12px;flex-wrap:wrap}.skill-actions button{flex:1 1 160px;min-height:52px}
+.sample pre,.converter pre{font-size:15px;line-height:1.5;max-height:clamp(240px,37vh,480px);white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;max-width:100%;background:white;color:var(--text);padding:18px;border-radius:10px;margin-top:12px}
+.sample:has(pre) p{white-space:pre-wrap}.sample>*{min-width:0}.converter h2{font-size:1.6rem}
+#source{padding:18px;font-size:18px}textarea::placeholder{color:#4b695e;opacity:1}
+@media(max-width:600px){#source,#process-notes{font-size:16px;max-height:29vh}.converter .ss-repel{gap:6px}.skill-actions button{flex-basis:100%}body a.brand{font-size:19px}}

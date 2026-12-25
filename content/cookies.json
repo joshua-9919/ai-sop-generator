@@ -1,24 +1,25 @@
 {
-  "title": "AI Sop Generator Cookies Policy",
-  "description": "Learn how to inspect or clear cookies and site data in your browser and where to ask a question.",
-  "h1": "Cookies Policy",
-  "heroText": "Cookies and other site data are stored by your browser. You can inspect them for AI Sop Generator without changing settings for unrelated sites.",
+  "title": "Cookie Policy — AI Sop Generator",
+  "description": "Cookie Policy for AI Sop Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Sop Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "settings",
-      "title": "Manage site data",
-      "body": "Open your browser's privacy settings and look up this domain in the list of stored site data. You can remove its entries individually; save any work you want to keep before clearing data."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "questions",
-      "title": "Ask about site data",
-      "body": "See the [Privacy Policy](/privacy/) for how the site handles messages and tool text. If you have a question about a cookie you see, [send its name through the contact form](/contact/), not its stored value."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "url": "https://aisopgenerators.com/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-25"
   }
 }

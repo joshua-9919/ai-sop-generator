@@ -6,944 +6,578 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Sop Generator | Free SOP Drafts from Notes",
-    "description": "Use AI Sop Generator to turn process notes into an editable SOP draft and export it for free. No account or checkout.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "SOP Generator",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "29df69ae5fccc53cf85e3145a0602008bb13d84ea391d59d4fe1957ffabdf6cb",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:f5f14e323526cf3067a43f705305eb1a2554431114014096bb562ecd1d951c79",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/free-sop-generator/",
-    "contentKey": "free-sop-generator",
-    "title": "Free SOP Generator | AI Sop Generator",
-    "description": "Turn equipment-return notes and other routine instructions into an editable draft with the free SOP generator.",
-    "index": true,
-    "canonical": "/free-sop-generator/",
-    "navLabel": "Free SOP Generator",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:c30f1382c00bb7f1dd0394ab0da732492fe7a211f24b3dd326cf8c4ec0657cda",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/automatic-sop-generator/",
-    "contentKey": "automatic-sop-generator",
-    "title": "Automatic SOP Generator | AI Sop Generator",
-    "description": "Use the automatic SOP generator to organize notes into a procedure draft, then check the order, decisions, and handoffs before sharing it.",
-    "index": true,
-    "canonical": "/automatic-sop-generator/",
-    "navLabel": "Automatic SOP Generator",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b78eadea4947f43ab7fd9b0565a0632ef1b0b57eacaca0c3f7ae34dc0f209c49",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/sop-to-skill/",
-    "contentKey": "sop-to-skill",
-    "title": "SOP to Skill Converter | AI Sop Generator",
-    "description": "Use the free SOP to Skill Converter to turn a written procedure into a skill file or standalone prompt for your assistant.",
-    "index": true,
-    "canonical": "/sop-to-skill/",
-    "navLabel": "SOP to Skill Converter",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/sop-to-skill/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b59d508ae16605a9a4679921692e068991c0f026cf0aceb3f89e76e587b16766",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:d88bb7995d4ce249ef3011ece0897ddec719e6185d62ecacdc2c21873cae5c3e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "AI Sop Generator Pricing | Free Tools",
-    "description": "See what the free tools include and choose where to start with your process notes or existing SOP.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "caef4343c2cc31e344493e3055e0d6ec0142102641800d28ac148afea3cdac3b",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:ae9a2cf6624b096e2227559768f2313c38ce6317aa9f82620a6e61f6657458b9",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "AI Sop Generator Privacy Policy",
-    "description": "Learn how browser-based drafting differs from sending a support message and how to make a privacy request.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9f13dcf3e1080c870c187d305b81f4383f95a7652c7495a12fc67e6206409a77",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "AI Sop Generator Terms of Use",
-    "description": "Read the terms for using the drafting and conversion tools and for reviewing procedures before use.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms of Use",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:c31be65ea44be11b98b25439ff5e10aac112a328fd252dbd167cf36c5f9584ae",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "AI Sop Generator Contact",
-    "description": "Send a question, report a draft or conversion problem, or ask about a message you previously sent.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "AI Sop Generator Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "14adff917bfb9423bd7cb4bc8103e920a2d46c910ca2f6b14837fbdf2948e74d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:17124f54607bd0323dbd8eb537f60b785807679975e7bf60ceb37aa721b699c9",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "AI Sop Generator Cookies Policy",
-    "description": "Learn how to inspect or clear cookies and site data in your browser and where to ask a question.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "AI Sop Generator Cookies Policy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b53b106f8afc30b847d4aef243b0a4623c188e10bf73a7566b3faa798f2ffac5",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/templates/",
-    "contentKey": "templates",
-    "title": "SOP Templates | AI Sop Generator",
-    "description": "Browse SOP templates for six workflows. Choose one by the outcome you need, then adapt its instructions to your workplace.",
-    "index": true,
-    "canonical": "/templates/",
-    "navLabel": "SOP Templates",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/templates/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "43fb83eafa6f564da6c78ed14140aaddce734b3d5008d68acfb591f40f4ed378",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9b0cc2c5b91ee4e66e76124e1d174d635cb49bde4764788745c0bdb67199117a",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/scribe-alternative/",
-    "contentKey": "scribe-alternative",
-    "title": "Scribe Alternative for Written Procedures | AI Sop Generator",
-    "description": "Choose a Scribe alternative when the work starts with written notes. Compare screen capture with drafting a procedure around decisions and handoffs.",
-    "index": true,
-    "canonical": "/scribe-alternative/",
-    "navLabel": "Scribe Alternative for Written Procedures",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/scribe-alternative/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "462411dde732b5942d29d25d47470fd8c9a238be74280edf792c3eac7920ff9c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:0522a5f414833cdb51c4a9aac6d2086d199cda7a3c6a9df2f97898d8e64e2462",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/templates/employee-onboarding-sop/",
-    "contentKey": "employee-onboarding-sop",
-    "title": "Employee Onboarding SOP Template | AI Sop Generator",
-    "description": "Use this employee onboarding SOP template to plan pre-start tasks, first-day training, and first-week sign-off for a new hire.",
-    "index": true,
-    "canonical": "/templates/employee-onboarding-sop/",
-    "navLabel": "Employee Onboarding SOP Template",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/templates/employee-onboarding-sop/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e8383d121901e6085ea59f7e719d743249e5ed40b9afc7d65187e607d2af9680",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:af0c6a9364d36e65db5af09e45b339ee1c6610253d7889df6b3743485f1e322b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/templates/customer-support-escalation-sop/",
-    "contentKey": "customer-support-escalation-sop",
-    "title": "Customer Support Escalation SOP Template | AI Sop Generator",
-    "description": "Use this customer support escalation SOP template to define when agents escalate tickets, what they hand over, and how they confirm resolution.",
-    "index": true,
-    "canonical": "/templates/customer-support-escalation-sop/",
-    "navLabel": "Customer Support Escalation SOP Template",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/templates/customer-support-escalation-sop/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5dd854f69823ff0b138456c35abc5485ee54fbcc6cc3309bf92eb9380179a8c5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:eb7a921b4077be684981e1c89430480d0f538a2848b2bb278ac8bb79e793aab5",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/templates/ecommerce-order-fulfillment-sop/",
-    "contentKey": "ecommerce-order-fulfillment-sop",
-    "title": "Ecommerce Order Fulfillment SOP Template | AI Sop Generator",
-    "description": "Use this ecommerce order fulfillment SOP template to document picking, packing, carrier handoff, and what to do when an order cannot ship.",
-    "index": true,
-    "canonical": "/templates/ecommerce-order-fulfillment-sop/",
-    "navLabel": "Ecommerce Order Fulfillment SOP Template",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/templates/ecommerce-order-fulfillment-sop/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ee98c99b7e570974bf3e2d965f3522998ecf0af1b0088ef7e9795472741be347",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:307586025447f2a4384d1c60a177848c9ea4d48bc2892a929f4af0f96a57223f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/templates/expense-approval-sop/",
-    "contentKey": "expense-approval-sop",
-    "title": "Expense Approval SOP Template | AI Sop Generator",
-    "description": "Use this expense approval SOP template to document receipt checks, approval routing, and payment records for employee reimbursements.",
-    "index": true,
-    "canonical": "/templates/expense-approval-sop/",
-    "navLabel": "Expense Approval SOP Template",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/templates/expense-approval-sop/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4b97e32219ed323b519a68a358a34399925a1384d519c4c46f770409ef2e7400",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:aea3aa6665c3ff1b67189a739ff0f8c8a10735524feaa69bbdbf666a26ceeca6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/templates/it-incident-response-sop/",
-    "contentKey": "it-incident-response-sop",
-    "title": "IT Incident Response SOP Template | AI Sop Generator",
-    "description": "Adapt this IT incident response SOP template to record impact, assign decisions, and verify recovery before closing a service outage.",
-    "index": true,
-    "canonical": "/templates/it-incident-response-sop/",
-    "navLabel": "IT Incident Response SOP Template",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/templates/it-incident-response-sop/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5dd854f69823ff0b138456c35abc5485ee54fbcc6cc3309bf92eb9380179a8c5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:befd1b0795c005fe89354e40b1d185f8c77c36433dcabf4e08bcca7514c5915f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/templates/store-opening-closing-sop/",
-    "contentKey": "store-opening-closing-sop",
-    "title": "Store Opening and Closing SOP Template | AI Sop Generator",
-    "description": "Adapt this store opening and closing SOP template for shift leads, register checks, customer clearance, and overnight handoffs.",
-    "index": true,
-    "canonical": "/templates/store-opening-closing-sop/",
-    "navLabel": "Store Opening and Closing SOP Template",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/templates/store-opening-closing-sop/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5dd854f69823ff0b138456c35abc5485ee54fbcc6cc3309bf92eb9380179a8c5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:0e61aa6516b329f507c9bdbde03344209948973d5f2e819d4df299d8abc71f54",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Sop Generator | Free SOP Drafts from Notes",
+      "description": "Use AI Sop Generator to turn process notes into an editable SOP draft and export it for free. No account or checkout.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "SOP Generator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "29df69ae5fccc53cf85e3145a0602008bb13d84ea391d59d4fe1957ffabdf6cb",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:f5f14e323526cf3067a43f705305eb1a2554431114014096bb562ecd1d951c79",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/free-sop-generator/",
+      "contentKey": "free-sop-generator",
+      "title": "Free SOP Generator | AI Sop Generator",
+      "description": "Turn equipment-return notes and other routine instructions into an editable draft with the free SOP generator.",
+      "index": true,
+      "canonical": "/free-sop-generator/",
+      "navLabel": "Free SOP Generator",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c30f1382c00bb7f1dd0394ab0da732492fe7a211f24b3dd326cf8c4ec0657cda",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/automatic-sop-generator/",
+      "contentKey": "automatic-sop-generator",
+      "title": "Automatic SOP Generator | AI Sop Generator",
+      "description": "Use the automatic SOP generator to organize notes into a procedure draft, then check the order, decisions, and handoffs before sharing it.",
+      "index": true,
+      "canonical": "/automatic-sop-generator/",
+      "navLabel": "Automatic SOP Generator",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b78eadea4947f43ab7fd9b0565a0632ef1b0b57eacaca0c3f7ae34dc0f209c49",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/sop-to-skill/",
+      "contentKey": "sop-to-skill",
+      "title": "SOP to Skill Converter | AI Sop Generator",
+      "description": "Use the free SOP to Skill Converter to turn a written procedure into a skill file or standalone prompt for your assistant.",
+      "index": true,
+      "canonical": "/sop-to-skill/",
+      "navLabel": "SOP to Skill Converter",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/sop-to-skill/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b59d508ae16605a9a4679921692e068991c0f026cf0aceb3f89e76e587b16766",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d88bb7995d4ce249ef3011ece0897ddec719e6185d62ecacdc2c21873cae5c3e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Sop Generator Pricing | Free Tools",
+      "description": "See what the free tools include and choose where to start with your process notes or existing SOP.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "caef4343c2cc31e344493e3055e0d6ec0142102641800d28ac148afea3cdac3b",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:ae9a2cf6624b096e2227559768f2313c38ce6317aa9f82620a6e61f6657458b9",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "AI Sop Generator Privacy Policy",
+      "description": "Learn how browser-based drafting differs from sending a support message and how to make a privacy request.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9f13dcf3e1080c870c187d305b81f4383f95a7652c7495a12fc67e6206409a77",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "AI Sop Generator Terms of Use",
+      "description": "Read the terms for using the drafting and conversion tools and for reviewing procedures before use.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c31be65ea44be11b98b25439ff5e10aac112a328fd252dbd167cf36c5f9584ae",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "AI Sop Generator Contact",
+      "description": "Send a question, report a draft or conversion problem, or ask about a message you previously sent.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "AI Sop Generator Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "14adff917bfb9423bd7cb4bc8103e920a2d46c910ca2f6b14837fbdf2948e74d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:17124f54607bd0323dbd8eb537f60b785807679975e7bf60ceb37aa721b699c9",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "AI Sop Generator Cookies Policy",
+      "description": "Learn how to inspect or clear cookies and site data in your browser and where to ask a question.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "AI Sop Generator Cookies Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "81c5e4b8d10055bf6ca1d1a9d3172ba9d91ddae507344ca7aac10ad928f9e062",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b53b106f8afc30b847d4aef243b0a4623c188e10bf73a7566b3faa798f2ffac5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/templates/",
+      "contentKey": "templates",
+      "title": "SOP Templates | AI Sop Generator",
+      "description": "Browse SOP templates for six workflows. Choose one by the outcome you need, then adapt its instructions to your workplace.",
+      "index": true,
+      "canonical": "/templates/",
+      "navLabel": "SOP Templates",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/templates/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "43fb83eafa6f564da6c78ed14140aaddce734b3d5008d68acfb591f40f4ed378",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9b0cc2c5b91ee4e66e76124e1d174d635cb49bde4764788745c0bdb67199117a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/scribe-alternative/",
+      "contentKey": "scribe-alternative",
+      "title": "Scribe Alternative for Written Procedures | AI Sop Generator",
+      "description": "Choose a Scribe alternative when the work starts with written notes. Compare screen capture with drafting a procedure around decisions and handoffs.",
+      "index": true,
+      "canonical": "/scribe-alternative/",
+      "navLabel": "Scribe Alternative for Written Procedures",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/scribe-alternative/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "462411dde732b5942d29d25d47470fd8c9a238be74280edf792c3eac7920ff9c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:0522a5f414833cdb51c4a9aac6d2086d199cda7a3c6a9df2f97898d8e64e2462",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/templates/employee-onboarding-sop/",
+      "contentKey": "employee-onboarding-sop",
+      "title": "Employee Onboarding SOP Template | AI Sop Generator",
+      "description": "Use this employee onboarding SOP template to plan pre-start tasks, first-day training, and first-week sign-off for a new hire.",
+      "index": true,
+      "canonical": "/templates/employee-onboarding-sop/",
+      "navLabel": "Employee Onboarding SOP Template",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/templates/employee-onboarding-sop/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e8383d121901e6085ea59f7e719d743249e5ed40b9afc7d65187e607d2af9680",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:af0c6a9364d36e65db5af09e45b339ee1c6610253d7889df6b3743485f1e322b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/templates/customer-support-escalation-sop/",
+      "contentKey": "customer-support-escalation-sop",
+      "title": "Customer Support Escalation SOP Template | AI Sop Generator",
+      "description": "Use this customer support escalation SOP template to define when agents escalate tickets, what they hand over, and how they confirm resolution.",
+      "index": true,
+      "canonical": "/templates/customer-support-escalation-sop/",
+      "navLabel": "Customer Support Escalation SOP Template",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/templates/customer-support-escalation-sop/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5dd854f69823ff0b138456c35abc5485ee54fbcc6cc3309bf92eb9380179a8c5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:eb7a921b4077be684981e1c89430480d0f538a2848b2bb278ac8bb79e793aab5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/templates/ecommerce-order-fulfillment-sop/",
+      "contentKey": "ecommerce-order-fulfillment-sop",
+      "title": "Ecommerce Order Fulfillment SOP Template | AI Sop Generator",
+      "description": "Use this ecommerce order fulfillment SOP template to document picking, packing, carrier handoff, and what to do when an order cannot ship.",
+      "index": true,
+      "canonical": "/templates/ecommerce-order-fulfillment-sop/",
+      "navLabel": "Ecommerce Order Fulfillment SOP Template",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/templates/ecommerce-order-fulfillment-sop/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ee98c99b7e570974bf3e2d965f3522998ecf0af1b0088ef7e9795472741be347",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:307586025447f2a4384d1c60a177848c9ea4d48bc2892a929f4af0f96a57223f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/templates/expense-approval-sop/",
+      "contentKey": "expense-approval-sop",
+      "title": "Expense Approval SOP Template | AI Sop Generator",
+      "description": "Use this expense approval SOP template to document receipt checks, approval routing, and payment records for employee reimbursements.",
+      "index": true,
+      "canonical": "/templates/expense-approval-sop/",
+      "navLabel": "Expense Approval SOP Template",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/templates/expense-approval-sop/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4b97e32219ed323b519a68a358a34399925a1384d519c4c46f770409ef2e7400",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:aea3aa6665c3ff1b67189a739ff0f8c8a10735524feaa69bbdbf666a26ceeca6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/templates/it-incident-response-sop/",
+      "contentKey": "it-incident-response-sop",
+      "title": "IT Incident Response SOP Template | AI Sop Generator",
+      "description": "Adapt this IT incident response SOP template to record impact, assign decisions, and verify recovery before closing a service outage.",
+      "index": true,
+      "canonical": "/templates/it-incident-response-sop/",
+      "navLabel": "IT Incident Response SOP Template",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/templates/it-incident-response-sop/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5dd854f69823ff0b138456c35abc5485ee54fbcc6cc3309bf92eb9380179a8c5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:befd1b0795c005fe89354e40b1d185f8c77c36433dcabf4e08bcca7514c5915f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/templates/store-opening-closing-sop/",
+      "contentKey": "store-opening-closing-sop",
+      "title": "Store Opening and Closing SOP Template | AI Sop Generator",
+      "description": "Adapt this store opening and closing SOP template for shift leads, register checks, customer clearance, and overnight handoffs.",
+      "index": true,
+      "canonical": "/templates/store-opening-closing-sop/",
+      "navLabel": "Store Opening and Closing SOP Template",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/templates/store-opening-closing-sop/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5dd854f69823ff0b138456c35abc5485ee54fbcc6cc3309bf92eb9380179a8c5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:0e61aa6516b329f507c9bdbde03344209948973d5f2e819d4df299d8abc71f54",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    }
+  ],
   "nav": [
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "SOP to Skill",
+      "href": "/sop-to-skill/"
+    },
+    {
+      "label": "Templates",
+      "href": "/templates/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "SOP Templates",
-        "href": "/templates/"
-      },
-      {
-        "label": "Scribe Alternative",
-        "href": "/scribe-alternative/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "SOP Templates",
+          "href": "/templates/"
+        },
+        {
+          "label": "Scribe Alternative",
+          "href": "/scribe-alternative/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#eef8f3",
-  "surface": "#ffffff",
-  "text": "#102f29",
-  "accent": "#005441",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "navigationModel": "One kit line for header, sections and footer; Brand home lef",
-  "surfaceTreatment": "Inset working content on every mint surface. Keep labels lef",
-  "dataDisplay": "Use equal-height wrapping actions for Word, Markdown, Notion",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "Draft rises 5px with opacity over 180ms ease-out, instant un"
-  ],
-  "typeScale": 1.25,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#eef8f3",
     "surface": "#ffffff",
     "text": "#102f29",
     "accent": "#005441",
-    "secondary": "#ace6cd",
-    "gradient": {
-      "angle": 165,
-      "from": "#d1e4de",
-      "to": "#a7c7be"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "navigationModel": "One kit line for header, sections and footer; Brand home lef",
+    "surfaceTreatment": "Inset working content on every mint surface. Keep labels lef",
+    "dataDisplay": "Use equal-height wrapping actions for Word, Markdown, Notion",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "Draft rises 5px with opacity over 180ms ease-out, instant un"
+    ],
+    "typeScale": 1.25,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#eef8f3",
+      "surface": "#ffffff",
+      "text": "#102f29",
+      "accent": "#005441",
+      "secondary": "#ace6cd",
+      "gradient": {
+        "angle": 165,
+        "from": "#d1e4de",
+        "to": "#a7c7be"
+      },
+      "font": "'Public Sans', sans-serif",
+      "headingFont": "'Zilla Slab', serif"
     },
-    "font": "'Public Sans', sans-serif",
-    "headingFont": "'Zilla Slab', serif"
-  },
-  "variantDefaults": {},
-  "aestheticDirection": "revision slip",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1,
-      "section": 1
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Who owns the missing step?",
-    "lede": "Turn your notes into an editable procedure that flags missing details for review."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "hero"
-      },
-      {
-        "type": "tool",
-        "variant": "Mint revision slip contracts notes above the editable proced",
-        "capability": "draft"
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "prose"
-          },
-          {
-            "type": "steps"
-          }
-        ]
-      },
-      {
-        "type": "actions"
-      },
-      {
-        "type": "footer"
+    "variantDefaults": {},
+    "aestheticDirection": "revision slip",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/sop-to-skill/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "tool",
-          "capability": "skill"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Who owns the missing step?",
+      "lede": "Turn your notes into an editable procedure that flags missing details for review."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "actions",
-          "variant": "Native data-shipsite-contact message form and status"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/scribe-alternative/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "table",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/templates/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/templates/employee-onboarding-sop/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "timeline"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/templates/customer-support-escalation-sop/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/templates/ecommerce-order-fulfillment-sop/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/templates/expense-approval-sop/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/templates/it-incident-response-sop/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/templates/store-opening-closing-sop/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "steps"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "actions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -977,284 +611,673 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/sop-to-skill/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "capability": "skill"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "Native data-shipsite-contact message form and status"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/scribe-alternative/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "table",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/templates/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/templates/employee-onboarding-sop/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "timeline"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/templates/customer-support-escalation-sop/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/templates/ecommerce-order-fulfillment-sop/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/templates/expense-approval-sop/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/templates/it-incident-response-sop/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/templates/store-opening-closing-sop/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "steps"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "Mint revision slip contracts notes above the editable proced",
+            "capability": "draft"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose"
+              },
+              {
+                "type": "steps"
+              }
+            ]
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "draft",
-    "title": "Generate SOP",
-    "jtbd": "Turn pasted process notes into an editable eight-section standard operating procedure with explicit placeholders for missing details, and export the revised draft in the browser.",
-    "inputs": [
-      {
-        "id": "notes",
-        "kind": "text",
-        "label": "Process notes",
-        "required": true,
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "Editable SOP draft",
-      "description": "Eight editable sections with gaps marked and local exports"
-    },
-    "acceptance": [
-      {
-        "id": "stock",
-        "given": {
-          "notes": "Check stock in bin D42. If empty, notify Sam."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "D42"
+    {
+      "id": "draft",
+      "title": "Generate SOP",
+      "jtbd": "Turn pasted process notes into an editable eight-section standard operating procedure with explicit placeholders for missing details, and export the revised draft in the browser.",
+      "inputs": [
+        {
+          "id": "notes",
+          "kind": "text",
+          "label": "Process notes",
+          "required": true,
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Editable SOP draft",
+        "description": "Eight editable sections with gaps marked and local exports"
+      },
+      "acceptance": [
+        {
+          "id": "stock",
+          "given": {
+            "notes": "Check stock in bin D42. If empty, notify Sam."
           },
-          {
-            "kind": "contains",
-            "value": "Sam"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "D42"
+            },
+            {
+              "kind": "contains",
+              "value": "Sam"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Only allowance metadata leaves the browser, never process notes."
+    },
+    {
+      "id": "skill",
+      "title": "SOP to Skill Converter",
+      "jtbd": "Convert pasted or edited SOP text in the browser into a downloadable UTF-8 SKILL.md and a copyable standalone prompt that preserve source order and include verification and approval rules.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "text",
+          "label": "SOP text",
+          "required": true,
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "Skill preview",
+        "description": "UTF-8 SKILL.md and standalone prompt with approval and verification rules"
+      },
+      "acceptance": [
+        {
+          "id": "receipt",
+          "given": {
+            "source": "Check receipt A72.\nRecord the total."
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "A72"
+            },
+            {
+              "kind": "contains",
+              "value": "description:"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Conversion stays in browser memory."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Turn pasted process notes into an editable eight-section standard operating procedure with explicit placeholders for missing details, and export the revised draft in the browser.",
+      "Convert pasted or edited SOP text in the browser into a downloadable UTF-8 SKILL.md and a copyable standalone prompt that preserve source order and include verification and approval rules."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Only allowance metadata leaves the browser, never process notes."
+    "requiresAuth": false,
+    "requiresBilling": false
   },
-  {
-    "id": "skill",
-    "title": "SOP to Skill Converter",
-    "jtbd": "Convert pasted or edited SOP text in the browser into a downloadable UTF-8 SKILL.md and a copyable standalone prompt that preserve source order and include verification and approval rules.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "text",
-        "label": "SOP text",
-        "required": true,
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "Skill preview",
-      "description": "UTF-8 SKILL.md and standalone prompt with approval and verification rules"
-    },
-    "acceptance": [
-      {
-        "id": "receipt",
-        "given": {
-          "source": "Check receipt A72.\nRecord the total."
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "A72"
-          },
-          {
-            "kind": "contains",
-            "value": "description:"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Conversion stays in browser memory."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Turn pasted process notes into an editable eight-section standard operating procedure with explicit placeholders for missing details, and export the revised draft in the browser.","Convert pasted or edited SOP text in the browser into a downloadable UTF-8 SKILL.md and a copyable standalone prompt that preserve source order and include verification and approval rules."],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "31f98ee46eb1f31012dad6f8af8d5e9742134d4c18cdf772cb2ac5d542d42e4b",
   "assetPlan": [
-  {
-    "path": "/images/entities/scribe-capture.svg",
-    "subject": "Scribe Capture",
-    "purpose": "",
-    "alt": "Scribe Capture",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "scribe-capture",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/notes-to-sop.svg",
-    "subject": "AI Sop Generator",
-    "purpose": "",
-    "alt": "AI Sop Generator",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "notes-to-sop",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/card-payments-unavailable.svg",
-    "subject": "Card payments unavailable",
-    "purpose": "",
-    "alt": "Card payments unavailable",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Card payments unavailable",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cash-count-differs-from-report.svg",
-    "subject": "Cash count differs from report",
-    "purpose": "",
-    "alt": "Cash count differs from report",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cash count differs from report",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/opening-coverage-is-short.svg",
-    "subject": "Opening coverage is short",
-    "purpose": "",
-    "alt": "Opening coverage is short",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Opening coverage is short",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/scribe-capture.svg",
+      "subject": "Scribe Capture",
+      "purpose": "",
+      "alt": "Scribe Capture",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "scribe-capture",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/notes-to-sop.svg",
+      "subject": "AI Sop Generator",
+      "purpose": "",
+      "alt": "AI Sop Generator",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "notes-to-sop",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/card-payments-unavailable.svg",
+      "subject": "Card payments unavailable",
+      "purpose": "",
+      "alt": "Card payments unavailable",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Card payments unavailable",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cash-count-differs-from-report.svg",
+      "subject": "Cash count differs from report",
+      "purpose": "",
+      "alt": "Cash count differs from report",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cash count differs from report",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/opening-coverage-is-short.svg",
+      "subject": "Opening coverage is short",
+      "purpose": "",
+      "alt": "Opening coverage is short",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Opening coverage is short",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#eef8f3;--surface:#ffffff;--text:#102f29;--accent:#005441;--surface-alt:#ace6cd;--line:#48685e;--on-accent:#fff;--radius:12px}body{background:var(--background);color:var(--text);font-family:'Public Sans',sans-serif}h1,h2{font-family:'Zilla Slab',serif;letter-spacing:-.035em}.ss-tool{background:#ace6cd;border:none;border-radius:20px}.ss-tool-part{background:transparent}textarea,input,select,.ss-secondary{background:white;color:#102f29;border:2px solid #48685e;border-radius:10px;font:inherit}textarea:hover,input:hover,select:hover{border-color:#003a2c}:focus-visible{outline:3px solid #00372b;outline-offset:3px}a,button{color:#005441;text-underline-offset:.22em}a:hover,button:hover{color:#102f29;background:#8ad7b7}a:active,button:active{color:#102f29;background:#68be9d}.ss-primary{background:#005441;color:white;border-radius:10px}.ss-primary:hover{background:#003f31;color:white}.ss-primary:active{background:#002e24;color:white}.ss-primary[aria-disabled=true],button:disabled{background:#80c9ac;color:#163e34;border:2px solid #386552}progress,select{appearance:none}[role=progressbar]{background:white}[role=progressbar]>span{display:block;background:#005441}[data-state=result] [data-tool-output]{animation:arrive 180ms ease-out}@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){[data-state=result] [data-tool-output]{animation:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "draft",
-    "skill"
+    "executableCapabilityIds": [
+      "draft",
+      "skill"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tools",
-    "links": [
-      {
-        "label": "SOP Generator",
-        "href": "/"
-      },
-      {
-        "label": "Free SOP Generator",
-        "href": "/free-sop-generator/"
-      },
-      {
-        "label": "Automatic SOP Generator",
-        "href": "/automatic-sop-generator/"
-      },
-      {
-        "label": "SOP to Skill Converter",
-        "href": "/sop-to-skill/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Guides",
-    "links": [
-      {
-        "label": "Scribe Alternative",
-        "href": "/scribe-alternative/"
-      },
-      {
-        "label": "SOP Templates",
-        "href": "/templates/"
-      },
-      {
-        "label": "Employee Onboarding",
-        "href": "/templates/employee-onboarding-sop/"
-      },
-      {
-        "label": "Customer Support Escalation",
-        "href": "/templates/customer-support-escalation-sop/"
-      },
-      {
-        "label": "Ecommerce Order Fulfillment",
-        "href": "/templates/ecommerce-order-fulfillment-sop/"
-      },
-      {
-        "label": "Expense Approval",
-        "href": "/templates/expense-approval-sop/"
-      },
-      {
-        "label": "IT Incident Response",
-        "href": "/templates/it-incident-response-sop/"
-      },
-      {
-        "label": "Store Opening and Closing",
-        "href": "/templates/store-opening-closing-sop/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies Policy",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "SOP Generator",
+          "href": "/"
+        },
+        {
+          "label": "Free SOP Generator",
+          "href": "/free-sop-generator/"
+        },
+        {
+          "label": "Automatic SOP Generator",
+          "href": "/automatic-sop-generator/"
+        },
+        {
+          "label": "SOP to Skill Converter",
+          "href": "/sop-to-skill/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Scribe Alternative",
+          "href": "/scribe-alternative/"
+        },
+        {
+          "label": "SOP Templates",
+          "href": "/templates/"
+        },
+        {
+          "label": "Employee Onboarding",
+          "href": "/templates/employee-onboarding-sop/"
+        },
+        {
+          "label": "Customer Support Escalation",
+          "href": "/templates/customer-support-escalation-sop/"
+        },
+        {
+          "label": "Ecommerce Order Fulfillment",
+          "href": "/templates/ecommerce-order-fulfillment-sop/"
+        },
+        {
+          "label": "Expense Approval",
+          "href": "/templates/expense-approval-sop/"
+        },
+        {
+          "label": "IT Incident Response",
+          "href": "/templates/it-incident-response-sop/"
+        },
+        {
+          "label": "Store Opening and Closing",
+          "href": "/templates/store-opening-closing-sop/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "Independent of Scribe. Contact hello@aisopgenerators.com."
 }
