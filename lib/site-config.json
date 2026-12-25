@@ -1005,9 +1005,15 @@
     }
   ],
   "footerNote": "hello@aisopgenerators.com",
+  "contactEmail": "hello@aisopgenerators.com",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-7WP1HRPYG6",
     "clarity": "zycjr3c6hf",
-    "gtm": "GTM-PFB7VQ6R"
+    "gtm": "GTM-PFB7VQ6R",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aisopgenerators.com"
+    }
   }
 }
