@@ -1,4 +1,4 @@
-export type View={time:number;image:string;text:string;source:string};
+export type View={time:number;image:string;text:string;source:string;alternates?:View[]};
 export function stamp(t:number){return `${String(Math.floor(t/60)).padStart(2,'0')}:${(t%60).toFixed(2).padStart(5,'0')}`}
 export const bytes=100*1024*1024, seconds=120;
 export function subtitles(raw:string){
@@ -14,6 +14,30 @@ function different(a:Uint8ClampedArray,b:Uint8ClampedArray){
  let n=0;
  for(let i=0;i<a.length;i+=4){if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>65)n++}
  return n>a.length/4*.004;
+}
+// Compare with the first retained frame, not a chain of small changes.
+function similar(a:Uint8ClampedArray,b:Uint8ClampedArray,sameText:boolean){
+ let changed=0,strong=0,total=0;
+ for(let i=0;i<a.length;i+=4){
+  const delta=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
+  total+=delta;
+  if(delta>65)changed++;
+  if(delta>180)strong++;
+ }
+ const size=a.length/4;
+ return changed<size*(sameText ? .04 : .02)&&strong<size*(sameText ? .004 : .001)&&total<size*(sameText ? 12 : 8);
+}
+function groupScreens(views:View[],prints:Uint8ClampedArray[],texts:string[]){
+ const result:View[]=[];
+ let first=-1;
+ views.forEach((view,i)=>{
+  const text=texts[i]||'';
+  if(first>=0&&text===(texts[first]||'')&&similar(prints[first],prints[i],!!text)){
+   // Keep the actual timestamp and screenshot available for later caption matching.
+   (result[result.length-1].alternates??=[]).push(view);
+  }else{first=i;result.push({...view})}
+ });
+ return result;
 }
 export async function scan(blob:Blob,signal:AbortSignal,show:(views:View[],status:string,progress:number)=>void){
  if(!blob.size||blob.size>bytes)throw Error('Choose a nonempty video up to 100 MB.');
@@ -51,6 +75,7 @@ export async function scan(blob:Blob,signal:AbortSignal,show:(views:View[],statu
  }
  }finally{video.removeAttribute('src');video.load();URL.revokeObjectURL(url)}
  signal.throwIfAborted();show([...views],'Screens found · loading local English reader',.5);
+ const texts:string[]=[];
  let reader:import('tesseract.js').Worker|undefined;
  const stop=()=>{void reader?.terminate()};signal.addEventListener('abort',stop);
  try{
@@ -60,10 +85,11 @@ export async function scan(blob:Blob,signal:AbortSignal,show:(views:View[],statu
  for(let i=0;i<views.length;i++){
  signal.throwIfAborted();show([...views],`Reading screen ${i+1} of ${views.length} locally`,.5+i/views.length*.5);
  const {data}=await reader.recognize(views[i].image);
+ texts[i]=data.text.trim().replace(/\s+/g,' ');
  const labels=data.text.split('\n').map(s=>s.trim()).filter(s=>/[a-z]{3}/i.test(s)&&s.length<=85).slice(0,3);
  if(labels.length&&data.confidence>=40)views[i]={...views[i],source:'Screen text · verify',text:`Verify that “${labels.join('” and “')}” ${labels.length===1?'is':'are'} visible. Confirm the action before proceeding.`};
  }
- }catch{signal.throwIfAborted();return {views,notice:'English recognition unavailable. Check the screenshots or import captions.'}}
+ }catch{signal.throwIfAborted();return {views:groupScreens(views,prints,texts),notice:'English recognition unavailable. Check the screenshots or import captions.'}}
  finally{signal.removeEventListener('abort',stop);stop()}
- return {views,notice:'Review each draft against the recording. Screen changes do not prove clicks.'}
+ return {views:groupScreens(views,prints,texts),notice:'Review each draft against the recording. Screen changes do not prove clicks.'}
 }

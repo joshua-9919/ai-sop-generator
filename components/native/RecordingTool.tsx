@@ -68,11 +68,22 @@ export default function RecordingTool(){
    const cues=subtitles(await file.text());if(!cues.length)throw Error();
    if(current!==job.current)return;
    let matches=0;
-   const updated=views.map((view,i)=>{
-    if(view.source==='Edited')return view;
-    const cue=cues.find(c=>c.start<=view.time&&view.time<c.end)??cues.find(c=>c.start>view.time&&c.start<Math.min(view.time+1,views[i+1]?.time??Infinity));
-    if(!cue)return view;matches++;return {...view,source:'Caption · verify',text:cue.text};
-   });show(updated);say(matches?`Matched captions to ${matches} of ${views.length} screens.`:'No captions matched unedited screens. Check the timing.');
+   const updated:View[]=[];
+   for(const [i,view] of views.entries()){
+    let currentView={...view,alternates:[] as View[]};
+    updated.push(currentView);
+    let lastCaption='';
+    for(const frame of [view,...(view.alternates??[])]){
+     const cue=cues.find(c=>c.start<=frame.time&&frame.time<c.end)??cues.find(c=>c.start>frame.time&&c.start<Math.min(frame.time+1,views[i+1]?.time??Infinity));
+     if(frame===view&&currentView.source==='Edited'){lastCaption=cue?.text??'';continue}
+     if(!cue||cue.text===lastCaption){if(frame!==view)currentView.alternates.push(frame);continue}
+     if(lastCaption||currentView.source==='Edited'){
+      currentView={...frame,alternates:[]};updated.push(currentView);
+     }else if(frame!==view)currentView.alternates.push(frame);
+     matches++;lastCaption=cue.text;currentView.source='Caption · verify';currentView.text=cue.text;
+    }
+   }
+   show(updated);say(matches?`Matched captions to ${matches} of ${updated.length} screens.`:'No captions matched unedited screens. Check the timing.');
   }catch{if(current===job.current)say('Choose a valid timed SRT or VTT file under 1 MB.')}
  }
  const busy=phase==='processing';
