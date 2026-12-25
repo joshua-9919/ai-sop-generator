@@ -13,80 +13,80 @@
   "sections": [
     {
       "id": "three-steps",
-      "title": "From notes to procedure",
-      "body": "Use a meeting-room reset to see how a short set of observations becomes instructions for the next person on duty.",
+      "title": "From rough notes to a reviewed SOP",
+      "body": "The automatic SOP generator organizes text you provide. It does not watch you work, record clicks or check your company’s policies. Start with a single run of the process and describe what actually happened.",
       "steps": [
         {
-          "title": "Paste what happens",
-          "body": "Sample input: ‘After the last booking, check for belongings. Wipe the table. Put the remote back in its tray after checking the display turns off. If the display stays on, tell reception.’"
+          "title": "Paste the notes",
+          "body": "Keep the events in order. Put the owner, prerequisites and decisions on separate lines. A note like “If the replacement fails, return the case to Tier 2” gives the reader both a trigger and a destination."
         },
         {
-          "title": "Read the sequence",
-          "body": "An example draft might put the display test before putting away the remote. Read that sequence with the room in mind: the person resetting it still needs the remote in hand when they test the display. Keep the reception handoff on the failure branch so staff know when to stop the usual sequence."
+          "title": "Generate the draft",
+          "body": "Open More options if the reader or department matters. Choose Generate SOP to arrange the material into eight editable sections, from purpose through revision history. The browser applies local rules rather than sending the notes to a cloud model."
         },
         {
-          "title": "Finish the draft",
-          "body": "Edit the draft to give the person receiving the report enough information to identify the problem. For example: ‘Tell reception the room number and that the display did not turn off.’ Export your revision in the browser for the person who owns the room-reset procedure."
+          "title": "Walk through the result",
+          "body": "Read the numbered steps as the person doing the work. Move any prerequisite ahead of the action that needs it. Check that each exception still refers to the right step before you send the document for approval."
         }
       ]
     },
     {
       "id": "what-to-review",
-      "title": "Review the decisions",
-      "body": "Use human review to catch polished instructions that change what the source actually says. Pay particular attention to words that turn a choice into a requirement.",
+      "title": "Decisions that need a person",
+      "body": "A familiar sentence can hide an important gap. Look for words like “urgent,” “usual” and “approved.” Ask the process owner what a new teammate would need to recognize each one.",
       "items": [
         {
-          "title": "Check timing words",
-          "body": "‘After the last booking’ and ‘after each booking’ assign different work. Compare the trigger in the draft with the one in your notes before assuming the wording is interchangeable."
+          "title": "Authority",
+          "body": "The person who receives an alert may not be allowed to approve the response. Name the decision maker and their backup separately."
         },
         {
-          "title": "Keep unknowns visible",
-          "body": "A placeholder for an unspecified detail is a question to resolve. If the notes never name the approved table cleaner, ask facilities rather than replacing the placeholder with a plausible product."
+          "title": "Thresholds",
+          "body": "Find the current policy before replacing a placeholder with a deadline, amount or severity level. Never treat an example value as the rule."
         },
         {
-          "title": "Name the thing to check",
-          "body": "Replace vague references such as ‘check it’ with the object and the expected observation. In this example, the test is whether the display turns off, not whether the remote lights up."
+          "title": "Evidence",
+          "body": "Replace “check everything” with a test a second person could repeat. Name the report, record or acknowledged message that proves the result."
         }
       ]
     },
     {
       "id": "walkthrough",
-      "title": "Test it in context",
-      "body": "Ask a colleague who did not write the notes to walk through a routine case with the draft in hand. Their pauses can reveal missing directions even when every sentence reads well on its own.",
+      "title": "A ticket that changes hands",
+      "body": "Imagine an agent leaves this note: “Confirmed the issue twice. Sent logs to engineering. Customer waiting.” The note describes the last case well enough for a colleague, but leaves the next agent with three questions.",
       "steps": [
         {
-          "title": "Start with what they can see",
-          "body": "Give them the booking list and ask them to decide whether the reset is due. If they need to ask where to find the final booking, add that reference where the procedure begins."
+          "title": "When does the transfer start?",
+          "body": "Add the reproduction conditions and required diagnostics. Specify which identifiers must be removed before anyone shares a log."
         },
         {
-          "title": "Check the physical handoff",
-          "body": "Watch where they look for the remote tray. If there are two trays in the room, specify the one by the display rather than relying on an informal name familiar only to the writer."
+          "title": "Who owns the conversation?",
+          "body": "Keep the agent responsible for customer updates until another person accepts that duty. Add a separate exception for a queue that rejects the case."
         },
         {
-          "title": "Try the exception separately",
-          "body": "Talk through a failed display test without creating a fault. The colleague should be able to explain what information reception gets and which parts of the reset they can still complete."
+          "title": "How does the agent know it worked?",
+          "body": "Require the receiving team’s acknowledgment in the ticket. Record the next update time and leave the case open if the acknowledgment is missing."
         }
       ]
     },
     {
       "id": "next-use",
-      "title": "Put the draft to work",
-      "body": "Once the instructions are approved, the [SOP to Skill Converter](/sop-to-skill/) can prepare them for an AI assistant. For a broader look at drafting from written instructions, see [free SOP drafts from notes](/).",
+      "title": "Choose the right escalation path",
+      "body": "A single customer’s unresolved case and an outage affecting many customers can begin with the same report. Document the point where the two paths separate.",
       "items": [
         {
-          "title": "Give people the operating copy",
-          "body": "Publish the procedure where staff look for room instructions. A copy that only lives in the writer's files is hard to find when the next shift needs it."
+          "title": "One case",
+          "body": "Use the [customer support escalation SOP](https://aisopgenerators.com/templates/customer-support-escalation-sop/) to specify what the next agent needs before accepting a ticket."
         },
         {
-          "title": "Route exceptions to people",
-          "body": "If an assistant uses the procedure, specify which decisions still require approval. Reporting a malfunction and authorizing a repair should remain separate even when the same instructions describe both."
+          "title": "A service interruption",
+          "body": "Use the [IT incident response SOP](https://aisopgenerators.com/templates/it-incident-response-sop/) to name the incident lead, coordinate updates and verify recovery before closure."
         }
       ]
     },
     {
       "id": "closing",
-      "title": "Draft your next SOP",
-      "body": "Start with a routine your colleague needs to repeat."
+      "title": "Turn one case into instructions",
+      "body": "Remove identifying details from the case notes. Keep the order of events and the decisions that changed what happened next."
     }
   ],
   "schema": {

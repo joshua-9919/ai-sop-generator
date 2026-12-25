@@ -18,43 +18,43 @@
   "sections": [
     {
       "id": "sample",
-      "title": "Worked example: daily shifts",
-      "body": "This example follows a small shop from pre-opening to the end of trade. Fill in bracketed details using the policy for your location.",
+      "title": "A day on the sales floor",
+      "body": "Start with a blank shift log. Give the opener and closer separate sign-off fields so the morning team can see what happened after they left. This example assumes a staffed register and a manager who can decide whether the store is ready for customers. Substitute your approved opening hours, staffing rules and cash controls before using it.",
       "steps": [
         {
-          "title": "Read the prior shift’s notes",
-          "body": "The opening lead reads the last handoff before assigning work. Identify any equipment awaiting service or stock set aside for pickup, then name the person handling each item. Carry forward only unresolved work so the new shift can distinguish it from completed tasks."
+          "title": "Read the last entry",
+          "body": "The opener checks the date, previous closer and any open issues. If yesterday’s log reports a leaking cooler, find the repair status and the person handling it. Don’t take a missing update as permission to put the cooler back in service."
         },
         {
-          "title": "Walk the sales floor",
-          "body": "Check that public pathways and exits are clear, lights are working, and displays do not obstruct traffic. Log areas that must remain out of use. Assign a staff member to recheck any correction before moving merchandise or signs back into place."
+          "title": "Walk the floor",
+          "body": "Follow the customer route from the entrance through the aisles to checkout. Check that exits are accessible, displays are stable and nothing blocks the route. Record the location of each problem and tell the lead which area needs attention."
         },
         {
-          "title": "Prepare the register",
-          "body": "The assigned cashier verifies the beginning cash amount under [cash-handling policy] and records the result in the shift log. Confirm that the register can produce receipts and that the planned payment methods are available. Keep opening cash records separate from the sales tally."
+          "title": "Test checkout",
+          "body": "Have the assigned cashier complete the opening count under store policy. Check receipt supplies and confirm that the payment terminal is available. Record the register number and the result in the log, keeping restricted cash details in the approved system."
         },
         {
-          "title": "Confirm readiness to open",
-          "body": "The lead checks that scheduled floor and register positions are covered and that staff know where to send pickup customers. Confirm that any approved changes to the day’s hours match the public posting. Record the actual opening time if it differs from the schedule."
+          "title": "Decide whether to open",
+          "body": "The lead compares attendance with required coverage and checks the floor and register entries. Document who approved opening and when. If a required check failed, follow the exception procedure and record the decision before admitting customers."
         },
         {
-          "title": "Finish customer service",
-          "body": "At closing, follow [store policy] for announcements and finish transactions already in progress. Check customer areas, including fitting rooms if the location has them, and clear any unattended merchandise from service counters. Keep customer exits available until customers have left."
+          "title": "Finish the last sale",
+          "body": "The closing lead confirms that customer service is complete under the store’s closing policy. Assign one person to mark outstanding pickup orders and returns so stock waiting for review does not go back on sale during cleanup."
         },
         {
-          "title": "Reconcile the day’s sales",
-          "body": "Close the register according to the store’s cash-handling policy. Record the difference between the counted and expected amounts and keep the supporting register report with the closing record. For separate spending decisions, use the [expense approval SOP template](/templates/expense-approval-sop/)."
+          "title": "Match the totals",
+          "body": "Compare the end-of-day report with the authorized register records. If the amounts differ, keep the original totals intact and route the discrepancy for review. Put the case reference in the log rather than copying payment details."
         },
         {
-          "title": "Leave a usable handoff",
-          "body": "Document any incomplete return, service ticket, or delivery expected before trading starts. Before leaving, the closing lead completes the location’s approved lockup procedure and records completion in [shift log]. Keep access codes and security instructions in the authorized reference, outside the general checklist."
+          "title": "Sign over the shift",
+          "body": "Complete the closing walk and site security checks using the restricted instructions for this location. Leave a dated note for the next lead with each open issue, who owns it and when to check back. Sign only the work you verified."
         }
       ]
     },
     {
       "id": "exceptions",
-      "title": "When the routine changes",
-      "body": "Add an exception table so staff can find the next decision without reading the entire shift checklist.",
+      "title": "Who makes the call?",
+      "body": "For each condition, add the person to contact if the decision owner is unavailable. Record the response and the time before returning to the checklist.",
       "table": {
         "caption": "Example decisions to adapt to store policy",
         "columns": [
@@ -89,20 +89,20 @@
     },
     {
       "id": "common-errors",
-      "title": "Common checklist mistakes",
-      "body": "Read the checklist from the perspective of someone covering a shift at an unfamiliar location.",
+      "title": "Gaps between shifts",
+      "body": "Run through a late delivery and a failed payment terminal with both shift leads. Look for places where each person expects the other to act.",
       "items": [
         {
-          "title": "Combining both shifts into one list",
-          "body": "Label when each entry applies so the closer never has to decide whether an unchecked opening task was missed or simply belongs to the following morning."
+          "title": "One box for both shifts",
+          "body": "Split a task like checking the returns shelf into an opening count and a closing reconciliation. One check mark cannot show both happened."
         },
         {
-          "title": "Using an action without a completion test",
-          "body": "Replace ‘tidy pickup area’ with ‘return unclaimed orders to labeled storage and clear the pickup counter.’ The second instruction gives the lead a specific result to check."
+          "title": "A vague completion test",
+          "body": "Replace “check supplies” with the items and minimum quantities the store uses. For authorized purchases, see the [expense approval SOP template](/templates/expense-approval-sop/)."
         },
         {
-          "title": "Counting skipped tasks as complete",
-          "body": "Provide a place to note when an instruction does not apply, such as checking fitting rooms at a shop without them."
+          "title": "Skipped work marked complete",
+          "body": "Give deferred tasks their own status. Include the reason, next owner and follow-up time so an unresolved issue stays visible after sign-off."
         }
       ]
     }

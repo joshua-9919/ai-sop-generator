@@ -18,16 +18,16 @@
   "sections": [
     {
       "id": "comparison",
-      "title": "Capture or write?",
-      "body": "Choose the starting material that best explains the work. A reader who cannot locate a button has a different problem from a reader who does not know whether they are allowed to press it.",
+      "title": "Where does the reader get stuck?",
+      "body": "Ask a new teammate to process a return. If they cannot find the refund button, show the screen. If they can find it but need permission to press it, write down the approval rule. See [how Scribe captures a workflow](https://scribe.com/capture) before choosing a format.",
       "items": [
         {
-          "title": "Prepare the notes",
-          "body": "Keep policy excerpts separate from observations about a specific case. Label them before drafting so a one-time workaround does not read like a standing instruction."
+          "title": "Record the screen path",
+          "body": "Show where to enter the order number, which tab holds previous refunds and how to find the confirmation. Use a test order so a real customer's address never appears in the guide."
         },
         {
-          "title": "Keep the editable draft",
-          "body": "Markdown export lets you move the edited draft into a handbook or another text editor."
+          "title": "Write the decision",
+          "body": "Use the policy owner’s words for the approval limit. If your notes only describe one exception, mark the limit for review rather than treating the last refund as a precedent."
         }
       ],
       "table": {
@@ -66,52 +66,56 @@
     },
     {
       "id": "decision",
-      "title": "Test a real case",
-      "body": "Take one recent example of the work and mark the first point where a new coworker would have needed help. What information would have let them continue independently?",
+      "title": "Try a partial return",
+      "body": "Change one detail in the test order. The customer bought two items and wants to return just one. Can the reader finish without asking the author what to do?",
       "steps": [
         {
-          "title": "Find the obstacle",
-          "body": "Try this with a recent return: if a coworker found the returns screen but stopped at an exception, ask them to identify the missing rule. The [customer support escalation SOP template](/templates/customer-support-escalation-sop/) offers a starting point for documenting who takes over."
+          "title": "Check the amount",
+          "body": "Have the reader point to the line item and explain how to account for a discount. If the amount needs review, identify who can authorize it in the [customer support escalation SOP](/templates/customer-support-escalation-sop/)."
         },
         {
-          "title": "Confirm the rule",
-          "body": "Ask the process owner to test the proposed rule against a second case. A threshold that worked for one refund may fail for a partial return or a replacement."
+          "title": "Check for a previous refund",
+          "body": "Ask what should happen if the payment history shows a refund in progress. The procedure should say when to stop, which reference to keep and who can verify settlement."
         }
       ]
     },
     {
       "id": "handoff",
-      "title": "Write the handoff",
-      "body": "Try the method on a request that goes from one role to another, such as an equipment replacement. Record what must be true before the receiving role takes over.",
+      "title": "Make the handoff testable",
+      "body": "Give the receiving team just the escalation message. Ask them to tell you the next action. If they need the original conversation, find the missing detail and put it into the SOP.",
       "steps": [
         {
-          "title": "Name the evidence",
-          "body": "Replace ‘send the request to operations’ with ‘send the asset tag and a description of the fault to operations.’ The receiving person can now tell whether they have enough to act."
+          "title": "List the evidence",
+          "body": "Replace ‘send the case to billing’ with the fields billing needs: order reference, disputed line, requested amount and prior refund status. Keep payment credentials out of the message."
         },
         {
-          "title": "Separate the branches",
-          "body": "Give each branch its own instruction: if a spare is available, reserve it; otherwise, route the request to purchasing. Do not give both instructions as consecutive numbered steps."
+          "title": "Assign the reply",
+          "body": "State whether support or billing contacts the customer. Set the next update time even if the review has no firm completion date."
         },
         {
-          "title": "Check the end state",
-          "body": "Have the next owner identify the record that proves the handoff is complete. If operations only acknowledges receipt, do not describe that acknowledgment as confirmation that the equipment was replaced."
+          "title": "Define closure",
+          "body": "An acknowledgment proves that billing received the request. It does not prove that money moved. Specify which transaction record or written decision closes the case."
         }
       ]
     },
     {
       "id": "ownership",
-      "title": "Who runs this site",
-      "body": "AI Sop Generator is an independent site run by its owner. It is not affiliated with Scribe."
+      "title": "Corrections",
+      "body": "If a capture option or export changes, [send the public feature link](/contact/) so the comparison can be checked without sharing your workspace."
     }
   ],
   "faq": [
     {
-      "question": "Can I keep a visual walkthrough and a written SOP together?",
-      "answer": "Yes. Link to the walkthrough from the instruction where someone needs to see the screen. Keep rules that apply across tools in the SOP so a change in the interface does not force you to rewrite the policy."
+      "question": "Can I use a recording and an SOP together?",
+      "answer": "Yes. Link the visual guide from the step where someone needs to see a particular screen. When a menu moves, you can update the walkthrough without rewriting the approval rules."
     },
     {
-      "question": "What if I already have an approved procedure for an AI assistant?",
-      "answer": "Use the [SOP to Skill Converter](/sop-to-skill/) to turn the approved text into a skill or standalone prompt. Review the instructions in the context where the assistant will use them."
+      "question": "What if my team already uses IT Glue?",
+      "answer": "Keep the approved copy in your existing documentation system and follow your team's access and revision rules."
+    },
+    {
+      "question": "Can I turn the procedure into instructions for an assistant?",
+      "answer": "Use the SOP to Skill converter with the reviewed text. Check that the prompt stops at any approval boundary before sharing it with an assistant."
     }
   ],
   "schema": {

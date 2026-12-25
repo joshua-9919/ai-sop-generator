@@ -18,62 +18,62 @@
   "sections": [
     {
       "id": "sample",
-      "title": "Worked example: portal outage",
-      "body": "In this fictional example, employees cannot submit requests through the internal service portal. Replace bracketed details with your organization’s approved procedures and contacts.",
+      "title": "Respond to a checkout interruption",
+      "body": "Several customers report that checkout stops after payment. The team does not yet know whether orders were created. This example separates service recovery from the work of reconciling uncertain transactions. Use your approved incident classifications, change controls and communication channels in place of the example roles.",
       "steps": [
         {
           "title": "Open the incident record",
-          "body": "The service desk records when the first report arrived, what employees were trying to do, and the time zone. Log the support reference and use a description like ‘request submission unavailable’ rather than guessing why it failed. Link subsequent reports to that reference."
+          "body": "The responder logs the first report with a time zone, the affected workflow and the observed behavior. Preserve a reference to the alert and assign a temporary coordinator. Keep customer identifiers and payment records in the restricted evidence system."
         },
         {
-          "title": "Determine the scope",
-          "body": "The duty analyst checks whether the problem affects all employees or only a particular office or account group. Ask whether existing requests can still be viewed. Note what is confirmed, what is reported but not yet verified, and which business tasks are blocked."
+          "title": "Establish the scope",
+          "body": "Compare error rates and successful orders across the affected regions and payment methods. Identify when the last known successful transaction occurred. Report the confirmed impact separately from estimates. Do not retry a real customer charge to reproduce the problem."
         },
         {
-          "title": "Assign the response lead",
-          "body": "Use [severity criteria] to classify the disruption and page [duty role]. That role accepts coordination in the incident record. The service owner handles technical decisions, while a designated communications contact keeps affected departments informed so responders are not answering separate status requests."
+          "title": "Assign a lead",
+          "body": "Use the severity policy to page the appropriate incident lead. Confirm who is investigating, who can authorize a change and who will update support. If the primary responder does not acknowledge the page, follow the backup schedule and record the attempt."
         },
         {
-          "title": "Publish the first update",
-          "body": "Name the disrupted function, the audience known to be affected, and [approved fallback] for urgent work. Set a time for the next update even if there is no recovery estimate. For requests that need manager intervention, adapt the [customer support escalation template](/templates/customer-support-escalation-sop/)."
+          "title": "Brief support",
+          "body": "Share the affected step, the evidence confirmed so far and the next update time. Use the [customer support escalation template](/templates/customer-support-escalation-sop/) to route reports of duplicate charges. Avoid publishing a cause or recovery estimate that the team has not verified."
         },
         {
-          "title": "Review the recovery proposal",
-          "body": "The service owner describes the proposed restoration action, what it could disrupt, and how to reverse it if validation fails. Record the decision in the change process before the authorized operator proceeds. If there is evidence of unauthorized activity, hand off to the security response process."
+          "title": "Review the proposed fix",
+          "body": "The technical owner documents the proposed change, the expected signal of recovery and the conditions for rolling back. Obtain approval from the authorized person. Record the decision and the change reference before proceeding under the approved runbook."
         },
         {
-          "title": "Test the restored workflow",
-          "body": "Have an authorized tester submit a harmless request using an approved test account. Confirm that the request appears in the receiving queue and that its reference reaches the tester. Ask an affected department to confirm normal use before sending the all-clear."
+          "title": "Verify recovery",
+          "body": "Use an authorized test transaction to check the customer confirmation, order record and payment status together. Compare the error rate with the agreed baseline over the observation period. If the checks disagree, keep the incident open and report which step still fails."
         },
         {
-          "title": "Close with follow-up owners",
-          "body": "The response lead records the restoration time, links the test results, and lists unanswered questions separately from findings. Assign the investigation and any cleanup work to named roles with due dates, then close the incident according to [closure criteria]."
+          "title": "Assign follow-up work",
+          "body": "Record when service returned and who confirmed it. Give finance a reference to the affected interval and assign an owner for outstanding reconciliation. Send the closing update, then schedule a review of the timeline and any missed alerts."
         }
       ]
     },
     {
       "id": "common-errors",
-      "title": "Common response mistakes",
-      "body": "Check that the document still works when the portal and its usual reference pages cannot be reached.",
+      "title": "Three ways a response can stall",
+      "body": "During a practice run, remove one dependency at a time. The team should still be able to find the current instructions, share an update and identify who can approve the next action.",
       "items": [
         {
-          "title": "Storing the runbook in the affected service",
-          "body": "Keep a current copy in an approved location the duty analyst can reach during an outage. Test access from the same device and account used on call."
+          "title": "The runbook is unavailable",
+          "body": "Keep an approved fallback copy outside the affected service. Check that the on-call team can reach it and identify which revision is current."
         },
         {
-          "title": "Pasting raw evidence into chat",
-          "body": "Put sensitive attachments in the authorized incident repository. Use a reference in the incident timeline rather than copying material into a broad channel."
+          "title": "Raw evidence in a public channel",
+          "body": "Summarize the symptom and link to the access-controlled investigation. Do not paste a customer payload, session token or full log into the incident discussion."
         },
         {
-          "title": "Leaving approval implicit",
-          "body": "Specify who can authorize temporary service changes when the usual decision-maker is unavailable. A message acknowledging the issue is not authorization."
+          "title": "An ambiguous go-ahead",
+          "body": "A suggestion to roll back is not authorization. Ask the decision maker to confirm the specific change and record who is responsible for verifying its effect."
         }
       ]
     },
     {
       "id": "adapt",
-      "title": "Prepare the writing notes",
-      "body": "Gather the service name, support hours, and contact roles before drafting. Use the [automatic SOP drafting guide](/automatic-sop-generator/) for help turning rough notes into numbered steps or browse [SOP templates by workflow](/templates/) for procedures an outage might interrupt."
+      "title": "Turn the rehearsal into a runbook",
+      "body": "Remove sensitive details from the timeline and use the [automatic SOP generator](/automatic-sop-generator/) to organize the observed steps. Review the stopping points with the on-call lead and check the [SOP templates by workflow](/templates/) for any related processes that need an update."
     }
   ],
   "faq": [

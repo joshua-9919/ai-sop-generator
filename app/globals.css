@@ -55,3 +55,4 @@ body .ss-tool{background:#ace6cd;border-radius:20px}
 .sample:has(pre) p{white-space:pre-wrap}.sample>*{min-width:0}.converter h2{font-size:1.6rem}
 #source{padding:18px;font-size:18px}textarea::placeholder{color:#4b695e;opacity:1}
 @media(max-width:600px){#source,#process-notes{font-size:16px;max-height:29vh}.converter .ss-repel{gap:6px}.skill-actions button{flex-basis:100%}body a.brand{font-size:19px}}
+main :is(p, li, dd, td) a:not(.ss-btn) { text-decoration: underline; text-underline-offset: .16em; }

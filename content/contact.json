@@ -7,27 +7,27 @@
   "sections": [
     {
       "id": "include",
-      "title": "What to include",
-      "body": "Give enough detail to reproduce the issue without sharing a confidential procedure.",
+      "title": "Reporting a problem",
+      "body": "A made-up example helps us retrace your steps without seeing a real procedure.",
       "items": [
         {
-          "title": "Incorrect result",
-          "body": "Name the tool and include a short, anonymized input, what the tool returned, and what you expected."
+          "title": "Where you started",
+          "body": "Name the tool or template, your browser and the device you used."
         },
         {
-          "title": "Feature request",
-          "body": "Describe what you were trying to do and where your workflow stopped."
+          "title": "What you tried",
+          "body": "For example, you opened the expense template, edited the approval role and downloaded SKILL.md."
         },
         {
-          "title": "Privacy request",
-          "body": "Say what you'd like addressed and identify any earlier message by its subject or approximate date. See the [Privacy Policy](/privacy/)."
+          "title": "What happened instead",
+          "body": "If the old role appeared, tell us whether you also saw it in the preview. Leave names, account numbers and access keys out of the message."
         }
       ]
     },
     {
       "id": "scope",
-      "title": "Support scope",
-      "body": "The owner can look into site issues, but cannot approve internal procedures or troubleshoot an assistant that imports your skill."
+      "title": "Questions about your SOP",
+      "body": "We can help with the [SOP generator](/) and file exports. Your process owner should confirm approval thresholds, safety rules and who can act on exceptions. For data requests, see the [Privacy Policy](/privacy/)."
     }
   ],
   "schema": {

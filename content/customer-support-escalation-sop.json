@@ -18,54 +18,54 @@
   "sections": [
     {
       "id": "sample",
-      "title": "A billing escalation",
-      "body": "In this example, a customer reports a duplicate subscription charge. Frontline support can review the account, but only the billing team can correct a verified duplicate.",
+      "title": "Escalate a disputed charge",
+      "body": "A customer reports two charges for one order. The agent can investigate the order history but cannot approve a refund. This example follows the case from the first report to the customer’s final update. Replace the routing rules and response times with the ones your team has approved.",
       "steps": [
         {
-          "title": "Check the trigger",
-          "body": "Use the normal account verification process before discussing a transaction. Check whether both entries are posted charges or whether one is a pending authorization. Route two matching posted charges to billing for investigation. If the account cannot be verified, stop the account-specific discussion and follow the verification policy."
+          "title": "Identify the trigger",
+          "body": "Verify the customer through the approved channel. Compare the order reference with the payment status available to support. If two entries appear, distinguish a pending authorization from a settled charge where possible. If the status is unclear, flag it for review rather than promising a reversal."
         },
         {
-          "title": "Write the case summary",
-          "body": "In the internal ticket, note the two transaction references, posting dates, amounts, and what the customer asked you to do. State what you checked and what remains uncertain. Use the ticket's approved fields for payment references and leave out full card numbers, security codes, and unrelated account history."
+          "title": "Prepare the case summary",
+          "body": "In the original ticket, record the reported issue, the time it began, the order reference and the checks already made. State the decision you need from billing. Link to restricted records rather than copying payment information into the conversation."
         },
         {
-          "title": "Confirm the handoff",
-          "body": "Assign the ticket to the billing queue and have the receiving specialist acknowledge it under [acceptance deadline]. Until that happens, the sending agent watches the ticket. If nobody accepts it in time, notify the duty lead so the case does not sit in a queue with no person accountable for the next step."
+          "title": "Get an acknowledgment",
+          "body": "Route the ticket to the authorized reviewer under your escalation policy. Ask for a named owner and an expected review time. If nobody accepts the case within the escalation window, contact the designated backup and keep the customer update assigned to support."
         },
         {
-          "title": "Set the update time",
-          "body": "Tell the customer when you will write again, using a time and time zone they can understand. Keep that commitment even if billing is still investigating. At the checkpoint, say what remains open and set the next update using your team's policy. Do not promise a refund before the decision has been made."
+          "title": "Send the next update",
+          "body": "Tell the customer what billing is checking and when to expect another message. Use a date, time and time zone. If the review is still open at that point, send a status update even if you have no decision yet."
         },
         {
-          "title": "Document the outcome",
-          "body": "Have the billing specialist record the finding and any approved adjustment. The agent tells the customer which charge was reviewed and explains any remaining action. Close the ticket under your team's closure policy only after documenting the message and linking the adjustment record, if one exists, so a returning agent can trace the decision."
+          "title": "Record the outcome",
+          "body": "Match the reviewer’s decision to the correct order and confirm that any authorized adjustment has been recorded. Explain the outcome in language the customer can use. Save the decision reference and last contact time before applying the team’s closure rule."
         }
       ]
     },
     {
       "id": "common-errors",
-      "title": "Common escalation errors",
-      "body": "Check for these failure points before the procedure goes live, particularly when a case moves between queues or between shifts.",
+      "title": "Where escalations stall",
+      "body": "Check a recently reopened case for a missing decision, an unclear owner or an overdue reply. Each has a different fix.",
       "items": [
         {
-          "title": "Opening parallel tickets",
-          "body": "Link duplicate reports to the original case. Two specialists working separate records may each act on the same transaction."
+          "title": "Two tickets for one issue",
+          "body": "Link a repeat request to the original case and identify the record that will hold the final answer. Otherwise two agents may arrange conflicting remedies."
         },
         {
-          "title": "Confusing a transfer with approval",
-          "body": "Label actions a specialist can investigate separately from actions they can authorize. Put the approval rule next to the action it governs."
+          "title": "A transfer mistaken for approval",
+          "body": "An assigned reviewer has agreed to investigate. Wait for an explicit decision before telling the customer that a refund is underway."
         },
         {
-          "title": "Starting the clock late",
-          "body": "Define whether the response deadline starts at intake or at escalation. A shift change should not silently give the team a fresh deadline."
+          "title": "A response clock that restarts",
+          "body": "Preserve the original report time when changing queues. Check which deadline applies to the next customer contact under your service agreement."
         }
       ]
     },
     {
       "id": "rehearsal",
-      "title": "Rehearse the handoff",
-      "body": "Give two agents a fictional ticket with a missing transaction reference and watch how they proceed. If their role-play uncovers unclear language, revise the instructions before preparing a [standalone prompt from your SOP](/sop-to-skill/) for future practice."
+      "title": "Rehearse an unanswered transfer",
+      "body": "Ask a second agent to cover the case while the billing reviewer is away. Can they find the backup and the promised update time? To practice with a fictional ticket, create a [standalone prompt from your SOP](/sop-to-skill/) and review its stop conditions before use."
     }
   ],
   "faq": [

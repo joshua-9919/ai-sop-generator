@@ -18,54 +18,54 @@
   "sections": [
     {
       "id": "sample",
-      "title": "First-week walkthrough",
-      "body": "This worked example covers an office coordinator starting Monday. Replace the sample checkpoints with your own deadlines and record the roles and responsibilities by job title so the procedure survives a staffing change.",
+      "title": "From a confirmed start to the first review",
+      "body": "Use one checklist per hire. In this example HR coordinates the start, IT handles access and the manager signs off on the first work assignment. Put a name and due date beside each handoff. Keep the checklist where those three people can update it without opening the employee’s personnel file.",
       "steps": [
         {
-          "title": "Confirm the start",
-          "body": "HR opens an onboarding checklist when the start date is agreed. Record the manager, work location, and start time. Send the new hire arrival instructions and a contact for entry problems. If the location has not been confirmed, leave [office or remote location] as an open decision and assign it to the hiring manager."
+          "title": "Confirm the first day",
+          "body": "After the offer is accepted, HR verifies the start date, time zone, manager and work location against the approved record. Send the hire arrival instructions and a contact for last-minute changes. If the date moves, notify IT before accounts become active."
         },
         {
-          "title": "Prepare the workstation",
-          "body": "Before the start date, the manager identifies the tools needed for front-desk work and gives IT the approved access request. IT checks the laptop, charger, and any required peripherals. Write the equipment ticket number on the checklist so the person greeting the hire knows where to look if a device is missing."
+          "title": "Prepare equipment and access",
+          "body": "The manager selects the approved role profile. IT records the equipment assignment and access request numbers, then confirms delivery. List any pending permissions separately, with an owner who can resolve them and a task the hire can do in the meantime."
         },
         {
-          "title": "Run the first morning",
-          "body": "The manager greets the new hire and introduces the designated trainer. The trainer points out where to find the current desk procedures, then demonstrates how to route a visitor to their host. If reception is busy, practice with a fictional visitor rather than using a real appointment to teach the process."
+          "title": "Check access together",
+          "body": "On the first morning, the manager introduces the team and watches the hire open the required tools using their own account. Ask them to find the help channel and the team handbook. Route sign-in issues to IT without sharing credentials."
         },
         {
-          "title": "Observe a practice task",
-          "body": "During the first week, the trainer asks the hire to handle a mock delivery from arrival to pickup. The hire identifies the recipient, records the package in the practice log, and explains where an unclaimed package goes. The trainer notes the specific step that needs another demonstration rather than marking the entire exercise failed."
+          "title": "Observe a practice assignment",
+          "body": "Give the hire a sample request with no customer data. Ask them to complete the routine steps and point out where approval is required. Note what they handled independently and schedule another demonstration for any unfamiliar step."
         },
         {
-          "title": "Close the first week",
-          "body": "The manager reviews the checklist with the new hire on Friday. Put any unfinished item in the next week's plan with a named owner and a due date. Record the date of the review and where the completed checklist lives, then ask the hire which instruction was hardest to follow without help."
+          "title": "Review the first week",
+          "body": "Compare the checklist with what the hire can actually do. The manager records the outcome of the exercise, reviews outstanding requests with HR and assigns the next check-in. Close completed items without marking unresolved training or access requests as done."
         }
       ]
     },
     {
       "id": "common-errors",
-      "title": "Common onboarding errors",
-      "body": "Keep setup, training, and recordkeeping separate so a checkmark in one area cannot stand in for progress in another.",
+      "title": "What the checklist can miss",
+      "body": "A completed setup ticket tells you very little about the employee’s first day. Check the following before accepting the handoff.",
       "items": [
         {
-          "title": "Copying a previous hire's permissions",
-          "body": "Request access for the actual duties of this role. A colleague's account can include exceptions that were never intended for new starters."
+          "title": "Inherited permissions",
+          "body": "A predecessor may have had temporary access for a project. Compare each grant against the current job rather than copying someone else’s account."
         },
         {
-          "title": "Saving private records in the checklist",
-          "body": "Record completion of HR paperwork, not the details on the forms. Keep the reusable procedure usable without opening an employee file."
+          "title": "Private records in shared notes",
+          "body": "Record that HR verified a required document. Leave the document itself in the restricted personnel system, along with any explanation that contains private details."
         },
         {
-          "title": "Leaving training to chance",
-          "body": "Name a backup trainer before publishing the schedule. A reserved hour does not help the new hire if the only person able to teach is out."
+          "title": "Training without an owner",
+          "body": "Name a reviewer for each practice task and specify what counts as a pass. Watching an orientation video is different from completing a request correctly."
         }
       ]
     },
     {
       "id": "trial-run",
-      "title": "Test the instructions",
-      "body": "Ask someone outside the drafting group to walk through the [free SOP draft from notes](/) using a fictional hire. Revise any instruction that makes the reader stop to ask who acts next."
+      "title": "Test a late delivery",
+      "body": "Imagine a remote hire whose laptop arrives a day late. Ask the coordinator to walk through the first morning without it. Use the revised sequence to make a [free SOP draft from notes](/), then check the new handoffs with IT."
     }
   ],
   "faq": [

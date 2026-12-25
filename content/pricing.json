@@ -18,33 +18,33 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. Draft and edit a standard operating procedure from process notes, export your revision, or turn an existing procedure into instructions for an assistant."
+          "body": "$0. Generate three SOPs per day. Edit your draft and export it as Word, Markdown or Notion-ready text, or print it. Converting a procedure to SKILL.md or a prompt uses no generations."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "Choose your starting point",
-      "body": "Use an [SOP template](/templates/) if you need an example of what to document. If the procedure is already written, use the [SOP to Skill Converter](/sop-to-skill/)."
+      "title": "Where to start",
+      "body": "For rough notes, pick an [SOP template](/templates/) to see which details to include. For an approved procedure, go straight to the [SOP to Skill Converter](/sop-to-skill/)."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "If you see an unfamiliar charge, check the merchant details with your payment provider."
+      "body": "If you see an unfamiliar charge, check the merchant name with your payment provider."
     }
   ],
   "faq": [
     {
-      "question": "Will I be asked for a payment method?",
-      "answer": "No. There is no checkout."
+      "question": "Do I need a card?",
+      "answer": "No. You can generate your first draft without entering payment details."
     },
     {
-      "question": "Do I need to cancel after using the tools?",
-      "answer": "No. There is no subscription to cancel."
+      "question": "What happens after the third draft?",
+      "answer": "The daily allowance resets at midnight UTC. You can keep editing and exporting the open draft while you wait. There is no subscription to cancel."
     },
     {
       "question": "What if someone asks me to pay for access?",
-      "answer": "Don't send payment details. [Report the request](/contact/) and include where you saw it."
+      "answer": "Keep your payment details private. Report the request through Contact and tell us where you saw it."
     }
   ],
   "schema": {

@@ -13,80 +13,80 @@
   "sections": [
     {
       "id": "allowance",
-      "title": "What free includes",
-      "body": "You can draft a procedure here without an account or a payment. For a useful first run, choose a job with a clear trigger and finish rather than documenting everything a department does.",
+      "title": "What counts as a draft?",
+      "body": "You can generate three SOPs per day without signing in. Look beside the generator for the remaining count and reset time. The allowance resets at midnight UTC, which may fall during your workday.",
       "items": [
         {
-          "title": "Name the trigger",
-          "body": "For equipment returns, start when a borrower brings an item back. The earlier steps for handing equipment out belong in a separate procedure with a different trigger."
+          "title": "Starting a document",
+          "body": "A new generation uses one draft. If you have two versions of the same process, collect the differences before you start so you can resolve them in the editor."
         },
         {
-          "title": "Set a finish line",
-          "body": "Identify what closes the job: for example, the return is recorded and the item is either shelved or held for inspection. That gives the draft a visible endpoint."
+          "title": "Revising your work",
+          "body": "Changing the title, moving steps and adding exceptions are edits. Make as many as you need without using another generation."
         },
         {
-          "title": "Separate jobs by owner",
-          "body": "If another department takes over after the handoff, document its work separately. Write down what the first person passes along so the next procedure can start in the right place."
+          "title": "Using a finished SOP",
+          "body": "Exports and conversion are free outside the daily count. If you already have a written procedure, paste it into the [SOP to Skill Converter](/sop-to-skill/) directly."
         }
       ]
     },
     {
       "id": "example",
-      "title": "Try a return example",
-      "body": "This example shows the difference between a quick note and an instruction a colleague could follow during a shift.",
+      "title": "Try a shift handoff",
+      "body": "Suppose the last shift found a difference between the closing report and the till. A useful instruction tells the next person what to do before they accept the handoff.",
       "steps": [
         {
-          "title": "Start with rough notes",
-          "body": "For a sample input, paste: ‘At return desk, match asset tag to loan sheet. Mark return date. If anything is damaged, put item in hold bin. Otherwise put it on available shelf.’"
+          "title": "Write the normal path",
+          "body": "Describe who counts the drawer, which report they compare it with and where both people record the result. Use roles instead of employee names."
         },
         {
-          "title": "Read the draft instruction",
-          "body": "An example instruction is: ‘Match the asset tag to the loan entry before recording the return date.’ That makes clear which check has to happen before the record changes."
+          "title": "Describe the exception",
+          "body": "Add a separate sentence: If the totals differ, hold the handoff and contact the duty manager. Leave the permitted variance blank unless you have a policy to cite."
         },
         {
-          "title": "Resolve a missing handoff",
-          "body": "An explicit placeholder might read ‘[Confirm who checks the hold bin].’ Ask the person responsible for equipment repairs before filling it in. The [SOP templates](/templates/) offer starting points for other kinds of work."
+          "title": "Check the result",
+          "body": "Find the discrepancy in the exception table. Add a checklist item requiring the manager’s decision to be attached to the shift record before signoff."
         }
       ]
     },
     {
       "id": "exports",
-      "title": "Hand off the export",
-      "body": "Export the revised draft in the browser after making your edits. Use the exported document to give the reviewer a specific version to mark up, rather than exchanging separate snippets from the notes.",
+      "title": "Keep the version you reviewed",
+      "body": "Export from the editor while your changes are still on screen. A copy you downloaded earlier will not update when you make another edit.",
       "steps": [
         {
-          "title": "Name the file for the job",
-          "body": "Use a name your colleague can recognize outside the chat where you sent it. ‘Equipment returns — draft’ tells them what the file covers and signals that it is not yet the instruction to follow."
+          "title": "For a reviewer",
+          "body": "Download Word and ask the supervisor to mark up the instructions. Check the exception table as well as the numbered steps."
         },
         {
-          "title": "Send it with a review question",
-          "body": "Point the reviewer to the decision you need from them. For example, ask whether an item with a missing tag should stay at the desk or go into the hold bin."
+          "title": "For a team workspace",
+          "body": "Copy the Notion-ready version or download Markdown. After pasting, verify that checkboxes and table columns survived the move."
         },
         {
-          "title": "Keep the approved copy identifiable",
-          "body": "When you publish the accepted version in your own document library, record its effective date there. Label or archive the older copy so that someone searching for a shift procedure finds the version in use."
+          "title": "For the counter",
+          "body": "Open Print and inspect the page breaks. Choose Save as PDF if your browser supports it, or print a paper copy with the revision date visible."
         }
       ]
     },
     {
       "id": "related",
-      "title": "Choose your starting material",
-      "body": "When your notes describe decisions scattered across several messages, the [automatic SOP drafting walkthrough](/automatic-sop-generator/) shows how to put them into working order. For a procedure mainly described by on-screen actions, compare [written procedures with screen capture](/scribe-alternative/)."
+      "title": "Two examples with signoff",
+      "body": "Use the [store opening and closing SOP](https://aisopgenerators.com/templates/store-opening-closing-sop/) to assign the last checks of a shift. For a receipt that needs a manager’s decision, follow the [expense approval SOP](https://aisopgenerators.com/templates/expense-approval-sop/)."
     },
     {
       "id": "closing",
-      "title": "Draft your procedure",
-      "body": "Start with the next job you need to document."
+      "title": "Draft your own handoff",
+      "body": "Start with the last task you explained to a coworker. Include the point where they should stop and call you."
     }
   ],
   "faq": [
     {
-      "question": "What if two coworkers describe the job differently?",
-      "answer": "Record both accounts and ask the process owner which one applies. Differences may reflect different shifts or locations rather than a mistake. If both methods are valid, identify the condition that determines which one applies before combining them in the notes."
+      "question": "Do I need a credit card?",
+      "answer": "No. The generator has no payment step or subscription. You can work without an account."
     },
     {
-      "question": "Does generating an SOP approve it for use?",
-      "answer": "No. Approval belongs to the person authorized to put the procedure into effect. For instructions that change how people work, agree on who signs off and how the change will be communicated before staff are expected to follow it."
+      "question": "What can I do when I reach the daily limit?",
+      "answer": "Keep the current editor open to revise and export your work. Save a copy before leaving, then return after the displayed reset time to generate another SOP."
     }
   ],
   "schema": {

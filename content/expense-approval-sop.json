@@ -18,65 +18,65 @@
   "sections": [
     {
       "id": "policy-inputs",
-      "title": "Gather your policy rules",
-      "body": "Pull the current expense policy and identify who can resolve questions about it. The procedure should point to the authoritative policy rather than becoming a second place to maintain changing rates or limits.",
+      "title": "Find the rules for this claim",
+      "body": "Work from the policy that applies to the expense date and the employee’s business unit. A team dinner and an individual travel meal may need different evidence even when the receipts show the same amount.",
       "items": [
         {
-          "title": "Spending authority",
-          "body": "Find the approval rules for each expense category and cost center. Record the backup approver for absences, especially when a manager would otherwise be asked to approve their own claim."
+          "title": "Approval authority",
+          "body": "Identify the budget owner, the authorized substitute and the threshold for an additional review. Check whether the threshold applies to a single item or the entire claim. Provide an independent reviewer if the budget owner is the claimant."
         },
         {
-          "title": "Submission windows",
-          "body": "Distinguish the deadline for filing a claim from the payroll or payment cutoff. Tell staff which schedule to check when those dates fall in different periods."
+          "title": "Submission dates",
+          "body": "Record which date starts the filing period and where to send late requests. Keep the submission deadline separate from the cutoff for the next payment run."
         }
       ]
     },
     {
       "id": "sample",
-      "title": "Sample reimbursement procedure",
-      "body": "This example follows a claim for a train ticket to a client meeting. Replace bracketed references with your own process details and use your policy to decide whether the fare qualifies.",
+      "title": "Review a travel reimbursement",
+      "body": "In this example the employee paid for a trip, the manager confirms its business purpose and finance checks the evidence. Replace these roles if your organization separates policy review from payment processing.",
       "steps": [
         {
-          "title": "Submit the claim",
-          "body": "The employee records the travel date, ticket seller, amount, and cost center in [claim location]. They attach the receipt and describe the meeting the trip supported. If they lack a receipt, they flag it on the claim and attach the alternative evidence named in the policy, if one is allowed."
+          "title": "File the request",
+          "body": "The employee records the trip dates, business purpose, cost center and each charge in the original currency. Attach an itemized receipt or the permitted alternative. Flag anything paid directly by the company so it is not reimbursed twice."
         },
         {
-          "title": "Check the evidence",
-          "body": "The reviewer matches the receipt to the line item and checks that the form identifies the person who paid. If the receipt shows a different amount, return the claim with the specific discrepancy. Keep the original submission so the correction can be traced rather than silently overwriting it."
+          "title": "Check the record",
+          "body": "Finance compares each date, vendor and amount with the supporting document. Check for earlier claims and card transactions covering the same purchase. If information is missing, return the affected line with a specific question and keep the submission history."
         },
         {
-          "title": "Make the decision",
-          "body": "The authorized approver checks the stated business purpose and decides whether the expense qualifies under the travel policy. Record the decision against the claim, with the approver and date. If an exception needs approval, leave the claim pending and route it to [exception decision owner] with the policy provision in question."
+          "title": "Document the decision",
+          "body": "Route the complete request to the authorized approver. Record the approved amount, any excluded items and the reason for each exception. Escalate charges above the reviewer’s authority before releasing them for payment."
         },
         {
-          "title": "Schedule reimbursement",
-          "body": "Finance adds the approved amount to [payment batch] and checks that the payee matches the employee record. If the claim misses the cutoff, tell the employee the next scheduled payment date. Keep the claim marked as approved until the payment record confirms that it was processed."
+          "title": "Schedule payment",
+          "body": "Compare the approved total with the reimbursement batch. Use the verified payment record already held by the organization. Pause any request to change banking details until the separate verification procedure is complete."
         },
         {
-          "title": "Close the claim",
-          "body": "After payment, finance attaches the payment reference and records the amount and date in the claim record. If the transfer fails, reopen the payment task and assign someone to resolve it. Preserve the approval decision so that a failed transfer does not send a valid expense back through policy review."
+          "title": "Reconcile the claim",
+          "body": "Match the payment reference to the claim and compare the amount issued with the decision. Notify the employee of the outcome. Leave any rejected payment open with an owner and a follow-up date."
         }
       ]
     },
     {
       "id": "common-errors",
-      "title": "Common reimbursement errors",
-      "body": "A receipt can be valid even when the reimbursement amount is wrong. Check for these mistakes before money leaves the account.",
+      "title": "Two claims that need a closer look",
+      "body": "Run these examples through the review queue before publishing the procedure. Both require a decision that a receipt alone cannot settle.",
       "items": [
         {
-          "title": "Duplicate claim",
-          "body": "Compare the merchant, date, and amount against prior reimbursements and company card activity. Ask the employee to explain a match before assuming it is a second purchase."
+          "title": "A possible duplicate",
+          "body": "A hotel deposit and a final invoice can share a vendor and date. Check whether the invoice already deducts the deposit before rejecting either item."
         },
         {
-          "title": "Mixed personal charges",
-          "body": "For a hotel bill with personal extras, record the business portion separately. Keep the itemized bill attached so the reviewer can see why the claim differs from the receipt total."
+          "title": "A personal line on a business receipt",
+          "body": "Ask the claimant to identify the business portion and explain the split. Keep the original evidence with the calculation rather than replacing it with an edited receipt."
         }
       ]
     },
     {
       "id": "publication",
-      "title": "Publish for staff",
-      "body": "If your team uses Notion-ready Markdown, test the pasted instructions in a staff workspace to check that headings and numbered steps are readable. Link the published procedure from your [employee onboarding SOP](/templates/employee-onboarding-sop/) so new hires know where to file their first claim."
+      "title": "Give employees a starting point",
+      "body": "Put the submission instructions in the [employee onboarding SOP](/templates/employee-onboarding-sop/). Ask a new employee to find the correct cost center and explain how to correct a returned claim. Add any missing instructions before circulating the approved version."
     }
   ],
   "faq": [

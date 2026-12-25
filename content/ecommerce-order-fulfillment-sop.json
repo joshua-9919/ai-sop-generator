@@ -18,70 +18,70 @@
   "sections": [
     {
       "id": "preparation",
-      "title": "Before you draft",
-      "body": "Gather the prerequisites from a recent shipment, including the pick list, packing instructions, and the carrier's collection schedule. Ask a picker to point out where the written instructions differ from what happens on the floor.",
+      "title": "Before the first pick",
+      "body": "Use a paid order for two similar products as a test. The associate should be able to tell the variants apart, confirm the delivery method and find out whether the order is still eligible to ship.",
       "items": [
         {
-          "title": "Shipping rules",
-          "body": "Record the order cutoff and its time zone. Name the source staff should check before promising same-day dispatch near a holiday or on a reduced collection schedule."
+          "title": "Release rules",
+          "body": "Check where the order system displays holds, address changes and cancellations. Decide who can clear a hold and how the warehouse learns about a change after picking starts."
         },
         {
-          "title": "Packing materials",
-          "body": "List the supplies for each product family. If two products need different protection, give packers a rule they can apply from the item description rather than relying on memory."
+          "title": "Packing station",
+          "body": "Stock the approved cartons and protective materials. Confirm that the scale, scanner and label printer are available. Clear labels and packing slips from the previous order before starting another one."
         }
       ]
     },
     {
       "id": "sample",
-      "title": "Sample fulfillment procedure",
-      "body": "This example follows a single parcel from a small warehouse. Replace the example roles and bracketed fields with the ones your team uses before publishing.",
+      "title": "Follow one parcel to collection",
+      "body": "This example covers an order that ships together from a single location. For split shipments, record the items assigned to each parcel and reconcile each tracking number separately.",
       "steps": [
         {
           "title": "Release the order",
-          "body": "The fulfillment lead opens the order record and checks that payment is cleared and no hold is active. Assign the order to the current pick batch only after both checks pass. For an incomplete address, leave it out of the batch and send the order reference to [address review owner]."
+          "body": "Confirm payment status, shipping service and the current delivery address in the order system. Stop if there is an unresolved hold or a change request. Record the order reference on the pick list once release is authorized."
         },
         {
-          "title": "Pick into one tote",
-          "body": "The picker attaches the order reference to an empty tote, then collects the item, variant, and quantity on each line. Compare the stock code on the unit to the pick list. If a shelf is empty, record the missing quantity for [inventory owner] rather than substituting a similar item."
+          "title": "Pick into a labeled tote",
+          "body": "Match each stock location, item code, size and color to the list. Count units into the tote for this order. If the shelf is empty, record the shortage and ask the inventory lead to check it before substituting an item."
         },
         {
           "title": "Verify the contents",
-          "body": "At the packing bench, the packer checks each unit against the order record before sealing the parcel. For example, a navy cap and a black cap can look alike under warehouse lighting; match the stock code even when the product name and size appear correct."
+          "body": "At the packing station, compare the physical items with the latest order record. Check quantities and inspect for visible damage. Set the entire tote aside if the order changed during picking and flag it for reconciliation."
         },
         {
           "title": "Prepare the parcel",
-          "body": "Choose packaging that fits the contents without letting them move freely. Weigh and measure the sealed parcel, then use those values when creating the label. Compare the destination on the printed label to the order record and apply it to the parcel before bringing the next tote to the bench."
+          "body": "Choose packaging that protects the contents. Verify the packed weight and service before creating the label. Compare the label with the order, attach it to the correct carton and record the tracking reference."
         },
         {
-          "title": "Reconcile the collection",
-          "body": "The dispatch lead compares the parcels staged for collection against the carrier manifest. Record the pickup receipt or accepted scan and mark the matching orders as handed off. If a parcel remains on the dock, keep the handoff open and record who will arrange the next collection."
+          "title": "Confirm carrier collection",
+          "body": "Match the collection scan or signed manifest to the parcel list. Investigate unmatched packages before closing the batch. A printed label proves postage was prepared, not that the carrier took possession."
         }
       ]
     },
     {
       "id": "common-errors",
-      "title": "Common fulfillment errors",
-      "body": "Write down what happens to stock and unfinished work when a shipment cannot move forward. Both are easy to miss if the procedure only describes successful dispatch.",
+      "title": "Changes after picking",
+      "body": "Give held totes a designated location and a named owner. These two situations can leave inventory and orders out of sync.",
       "items": [
         {
-          "title": "Stock returned too early",
-          "body": "When an order is canceled after picking, keep the units out of available stock until someone checks their condition and records where they were put back."
+          "title": "Canceled stock shown as available",
+          "body": "Inspect and return the units to their recorded location before making them available for another order."
         },
         {
-          "title": "No owner at shift change",
-          "body": "For parcels that need customer input, use the [customer support escalation SOP template](/templates/customer-support-escalation-sop/) to specify who takes the case and when they should follow up."
+          "title": "A question left between shifts",
+          "body": "For a parcel awaiting an address correction, use the [customer support escalation SOP template](/templates/customer-support-escalation-sop/) to assign the next contact and deadline."
         }
       ]
     },
     {
       "id": "publication",
-      "title": "Test the instructions",
-      "body": "Ask someone who did not write the procedure to find the correct staging area using the draft alone. If they have to ask where to leave a parcel, add the dock or shelf label they should look for."
+      "title": "Check the handoff",
+      "body": "Ask someone on the following shift to trace a single order from pick list to carrier receipt. If they have to ask where a parcel went, add the missing record or location to the procedure."
     },
     {
       "id": "drafting",
-      "title": "Draft from your notes",
-      "body": "Once you have your warehouse details, [turn your notes into a free SOP draft](/) without signing in."
+      "title": "Adapt the sequence",
+      "body": "List your own scanner prompts and hold codes in order, then [turn your notes into a free SOP draft](/)."
     }
   ],
   "faq": [

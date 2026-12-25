@@ -18,92 +18,92 @@
   "sections": [
     {
       "id": "template-cards",
-      "title": "Six workflows to adapt",
-      "body": "Start with the example that matches the change you need to make in the real world, from getting a new employee ready to closing a store for the day.",
+      "title": "Choose a process",
+      "body": "Start with the decision your team finds hardest to explain. Each example shows the person responsible, the normal order of work and an exception worth testing before you publish.",
       "items": [
         {
           "title": "Employee onboarding",
-          "body": "Use the [employee onboarding SOP template](/templates/employee-onboarding-sop/) to distinguish what must be ready before the employee arrives from what their manager checks after they start."
+          "body": "Arrange equipment, access and first-day introductions. Decide who follows up when an account is still pending on the start date."
         },
         {
           "title": "Customer support escalation",
-          "body": "Use the [customer support escalation SOP template](/templates/customer-support-escalation-sop/) to specify which details travel with a case and who keeps the customer informed after it changes hands."
+          "body": "Collect the context a specialist needs to accept a case. Keep responsibility for customer updates clear while the ticket changes hands."
         },
         {
           "title": "Ecommerce order fulfillment",
-          "body": "Use the [ecommerce order fulfillment SOP template](/templates/ecommerce-order-fulfillment-sop/) to document the point where a packed order can be released and what happens when the items do not match."
+          "body": "Follow a paid order through picking, packing and dispatch. See when an item mismatch should stop a shipment."
         },
         {
           "title": "Expense approval",
-          "body": "Use the [expense approval SOP template](/templates/expense-approval-sop/) to separate the review of supporting receipts from the decision to approve reimbursement."
+          "body": "Review a claim against the applicable policy. Separate the request for a missing receipt from the decision to approve payment."
         },
         {
           "title": "IT incident response",
-          "body": "Use the [IT incident response SOP template](/templates/it-incident-response-sop/) to assign responsibility for status updates, recovery validation, and recording what changed during the incident."
+          "body": "Coordinate the response to a service disruption. Set expectations for status updates and record the checks needed to confirm recovery."
         },
         {
           "title": "Store opening and closing",
-          "body": "Use the [store opening and closing SOP template](/templates/store-opening-closing-sop/) to distinguish the checks that make the store ready for customers from the checks that end the shift."
+          "body": "Prepare a location for customers and reconcile the shift before leaving. Assign responsibility for discrepancies that outlast the shift."
         }
       ]
     },
     {
       "id": "choose",
-      "title": "Choose by finish line",
-      "body": "Name the event that ends the procedure before you choose an example. Two workflows can share the same first action, such as opening a ticket, without having the same finish line.",
-      "steps": [
+      "title": "Which template fits your team?",
+      "body": "The title does not need to match your department. Compare where the work begins and ends. A returns desk might borrow the handoff from support escalation and leave out the parts about technical investigation.",
+      "items": [
         {
-          "title": "Define the result",
-          "body": "For a fulfillment team, ‘order labeled’ and ‘order handed to carrier’ are different results. Pick the one your procedure owns; it determines which checks belong in the document."
+          "title": "Match the trigger",
+          "body": "If the task starts with a request, look for an example with an intake check. If work starts on a schedule, choose one that explains what must be ready before the shift or event."
         },
         {
-          "title": "Mark the boundary",
-          "body": "If another team owns the next action, identify the document or record that it receives. Link to the next procedure in your own handbook rather than copying instructions that another owner maintains."
+          "title": "Match the final record",
+          "body": "Look for a similar proof of completion. A signed approval, a service check and a tracking scan answer different questions. Choose the one your reviewer would recognize."
         }
       ]
     },
     {
       "id": "adapt",
-      "title": "Replace the assumptions",
-      "body": "A template describes an example workplace. Adapt the decisions that depend on yours before polishing the wording.",
+      "title": "Replace the example with your process",
+      "body": "Read the full procedure before customizing it. The sample is a starting point for discussion, not an approved rule for your organization.",
       "steps": [
         {
-          "title": "Name local roles",
-          "body": "Replace a generic ‘manager’ with the role that can actually make the decision. If the usual approver is unavailable, record the authorized backup or say the work must wait."
+          "title": "Open the template",
+          "body": "Read its scope and identify tasks that belong to another team. Keep the handoff between the two procedures even if you remove the other team’s steps."
         },
         {
-          "title": "Find the real records",
-          "body": "Tell the reader which form or record to update and what entry shows the step is done. For example, spell out whether ‘file the receipt’ means attaching it to a request or saving it separately."
+          "title": "Customize the notes",
+          "body": "Use Customize with AI to open the generator with the example notes. Replace the roles, systems and decision points with the ones you actually use. Remove sensitive details."
         },
         {
-          "title": "Write a stop condition",
-          "body": "Choose one common failure and describe exactly where normal work stops. If the receipt is unreadable, for example, say who requests a replacement and whether the request stays open meanwhile."
+          "title": "Generate a draft",
+          "body": "Check that the numbered steps describe the work in order. Move actions in the editor and add exception rows for problems that have happened on recent shifts."
         },
         {
-          "title": "Ask for a dry run",
-          "body": "Give a coworker a sample case without explaining the procedure aloud. Note every point where they have to guess. Revise those instructions before asking the process owner to approve the document."
+          "title": "Test a difficult case",
+          "body": "Give a teammate a fictional request with one required field missing. Ask them to explain who should respond, what stays on hold and where the decision is recorded."
         }
       ]
     },
     {
       "id": "publish",
-      "title": "Keep one current copy",
-      "body": "Publish the approved procedure where people already go for work instructions. Point old copies to the current version instead of leaving several versions in circulation.",
+      "title": "Give readers one current version",
+      "body": "Choose a home for the approved procedure before distributing copies. Include the owner and revision date so a reader can check whether the copy in front of them is current.",
       "items": [
         {
-          "title": "Set a review trigger",
-          "body": "Ask the document owner to review it when a role, form, or decision rule changes. Set the effective date when the replacement takes over, not when someone first starts editing it."
+          "title": "For shared editing",
+          "body": "Download Word for review or copy the Notion-ready text into a team page. Agree on who will incorporate comments and mark the final revision."
         },
         {
-          "title": "Start from your own notes",
-          "body": "If none of the examples fits, use the [notes-to-SOP tool](/) with an account of your process. Keep the template library as a reference for the kinds of handoffs and checks to describe."
+          "title": "For reference",
+          "body": "Keep a Markdown copy in your documentation repository or print the reviewed draft. Replace older paper copies when the process changes."
         }
       ]
     },
     {
       "id": "ownership",
-      "title": "Who runs this site",
-      "body": "AI Sop Generator is an independent site run by its owner."
+      "title": "Keep an owner for each procedure",
+      "body": "Ask the person responsible for the process to review it after a system change, an unexpected exception or a missed handoff. Record why the instructions changed, not just the new date."
     }
   ],
   "faq": [
