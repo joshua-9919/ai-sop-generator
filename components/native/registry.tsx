@@ -1,3 +1,4 @@
+import Library from './Library';
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -32,5 +33,12 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
+  "/templates/": Library,
+  "/scribe-alternative/": Library,
+  "/templates/employee-onboarding-sop/": Library,
+  "/templates/customer-support-escalation-sop/": Library,
+  "/templates/ecommerce-order-fulfillment-sop/": Library,
+  "/templates/expense-approval-sop/": Library,
+  "/templates/it-incident-response-sop/": Library,
+  "/templates/store-opening-closing-sop/": Library,
 };
-

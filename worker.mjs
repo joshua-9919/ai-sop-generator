@@ -200,6 +200,7 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { allowance } from './backend/generate.mjs';
 import { events } from './backend/events.mjs';
 import { contact } from './backend/contact.mjs';
 import { handleShipsiteAuth } from './lib/shipsite-auth.mjs';
@@ -212,6 +213,7 @@ export default {
     if (authResponse) return authResponse;
     const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
     if (relayResponse) return relayResponse;
+    if(new URL(request.url).pathname==='/api/generate')return allowance(request,env);
     if(new URL(request.url).pathname==='/api/_site/events')return events(request,env);
     if(new URL(request.url).pathname==='/api/_site/contact')return contact(request,env);
     const canonical = publicHostRedirect(request, env);
