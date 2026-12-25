@@ -63,7 +63,7 @@ export function Generator({u}:{u:UiStrings}){
  }
  function store(action:string){try{clear();if(action===e.clear){localStorage.removeItem(key);save(false);msg(e.cleared)}else if(action===e.restore){const next=JSON.parse(localStorage.getItem(key)||'null');if(!next||!valid(next.d))throw Error();keep(work);open(next)}else if(saved&&!confirm)ask(true);else{localStorage.setItem(key,JSON.stringify(work));save(true);msg(e.saved)}}catch{msg(e.storeError)}}
  const state=job?'working':err?'error':d&&!edit?'success':'idle';
- return <><ToolFrame id="tool" label={u.start}>
+ return <><a href="/screen-recording-to-sop/">Screen Recording to SOP →</a><ToolFrame id="tool" label={u.start}>
  <div className="ss-stack composer" data-capability="draft" data-operation="tool-spec" data-state={state} data-error={err?'notes':undefined} data-shipsite-sample={(demo||(!edit&&work.sample))?'true':undefined}>
  {edit?<><div id="entry" className="ss-stack"><div className="ss-repel"><label htmlFor="process-notes"><strong>{u.notes}</strong></label><button className="quiet" data-shipsite-example={backup?undefined:"notes"} data-shipsite-sample="true" disabled={!!job} onClick={tryExample}>{backup?u.discard:u.example}</button></div>
  <div className="ss-fields"><div className="ss-field"><textarea data-clarity-mask="true" className="ss-field-control" rows={10} id="process-notes" data-tool-input="notes" ref={notes} value={input.notes} onChange={ev=>update('notes',ev.target.value)} readOnly={!!job} placeholder={u.placeholder} aria-describedby="counter" aria-invalid={!!err}/></div></div>

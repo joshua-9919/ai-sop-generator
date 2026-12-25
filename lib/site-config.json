@@ -492,6 +492,34 @@
       "copyContractRef": "copy:0e61aa6516b329f507c9bdbde03344209948973d5f2e819d4df299d8abc71f54",
       "verdict": "not_applicable",
       "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/screen-recording-to-sop/",
+      "contentKey": "screen-recording-to-sop",
+      "title": "Screen Recording to SOP Generator | AI Sop Generator",
+      "description": "Record a test tab or import a WebM or MP4 to create editable SOP steps with screenshots and timestamps. Review and export locally without uploading your video.",
+      "index": true,
+      "canonical": "/screen-recording-to-sop/",
+      "navLabel": "Screen Recording to SOP",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/screen-recording-to-sop/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b59d508ae16605a9a4679921692e068991c0f026cf0aceb3f89e76e587b16766",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d88bb7995d4ce249ef3011ece0897ddec719e6185d62ecacdc2c21873cae5c3e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
     }
   ],
   "nav": [
@@ -985,6 +1013,32 @@
           }
         ]
       }
+    },
+    "/screen-recording-to-sop/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "capability": "skill"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "actions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     }
   },
   "capabilities": [],
@@ -1197,6 +1251,10 @@
     {
       "title": "Tools",
       "links": [
+        {
+          "label": "Screen Recording to SOP",
+          "href": "/screen-recording-to-sop/"
+        },
         {
           "label": "SOP Generator",
           "href": "/"

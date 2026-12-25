@@ -1,0 +1,62 @@
+{
+  "title": "Screen Recording to SOP Generator | AI Sop Generator",
+  "description": "Record a test tab or import a WebM or MP4 to create editable SOP steps with screenshots and timestamps. Review and export locally without uploading your video.",
+  "h1": "Screen Recording to SOP Generator",
+  "heroText": "Turn screen changes into editable steps with timestamps and screenshots. No upload or daily credit needed.",
+  "ctas": [
+    {
+      "label": "Return to recorder",
+      "href": "/screen-recording-to-sop/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "guide",
+      "title": "How to record a clear procedure",
+      "body": "Use a desktop browser and share only a test tab. For example, show a blank order form, pause on the completed test order, then hold the confirmation screen for a second. Stop sharing when you finish. On mobile, import a saved video instead.\n\nReview each timestamp against its screenshot. Add timed captions if you have them, correct the wording and delete distractions. Choose Edit SOP to add responsibilities, exceptions and checks before exporting the text."
+    },
+    {
+      "id": "limits",
+      "title": "What the recording can show",
+      "body": "The browser compares sampled frames and keeps up to 24 distinct views. Fast transitions or small changes can be missed. A still screen produces one view. English text recognition can misread small labels and cannot prove what you clicked. Confirm every action."
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy and local processing",
+      "body": "Video, screenshots, captions and draft text stay in this browser. The English reader loads from this site. Audio is not recorded or transcribed. Clear the session when done and remove sensitive details before copying or downloading. Only text goes to the SOP editor."
+    },
+    {
+      "id": "closing",
+      "title": "Capture your next procedure",
+      "body": "Start with a test account and pause at each decision point."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does recording use a daily draft?",
+      "answer": "No. Recording, importing and editing run locally without using the three daily generations."
+    },
+    {
+      "question": "Can I use a narrated walkthrough?",
+      "answer": "Import the video and add timed SRT or VTT captions to match instructions to frames. Audio is not transcribed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AI Sop Generator",
+        "url": "https://aisopgenerators.com/screen-recording-to-sop/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

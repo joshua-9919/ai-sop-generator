@@ -1,3 +1,4 @@
+import RecordingPage from "./RecordingPage";
 import type { ComponentType } from "react";
 
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -35,6 +36,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/scribe-alternative/": Library,
   "/sop-to-skill/": SkillPage,
+  "/screen-recording-to-sop/": RecordingPage,
   "/templates/": Library,
   "/templates/customer-support-escalation-sop/": Library,
   "/templates/ecommerce-order-fulfillment-sop/": Library,
