@@ -17,7 +17,7 @@ export function Editor({d,change,sample}:{d:Draft,change:(next:Draft)=>void,samp
  if(kind===e.print){window.print();return}
  if(kind===e.copy||kind===e.notion){await navigator.clipboard.writeText(md);msg(e.copied);return}
  if(kind===e.word){setBusy(true);msg(e.preparing);download(await word(d),'docx')}else download(new Blob([md],{type:'text/markdown;charset=utf-8'}),'md');msg(e.download)
- }catch{if(kind===e.copy||kind===e.notion){msg(e.copyFail);setManual(md)}else msg(e.fail)}finally{setBusy(false)}}
+ }catch(cause){if(cause instanceof Error && cause.message==='word-load')msg('The Word exporter could not load. Check your connection and retry Download Word.');else if(kind===e.copy||kind===e.notion){msg(e.copyFail);setManual(md)}else msg(e.fail)}finally{setBusy(false)}}
  function area(name:string,value:string,apply:(s:string)=>void){return <textarea aria-label={name} rows={Math.min(8,Math.ceil(value.length/64)+1)} value={value} onChange={ev=>apply(ev.target.value)}/>}
  const heading=(i:number)=><h3>{u.headings[i]}</h3>;
  const row=(labels:string[],values:string[],apply:(next:string[])=>void,index:number)=><div className="cells">{labels.map((label,i)=><label key={i}>{label}{area(`${label} ${index+1}`,values[i],value=>apply(values.map((s,k)=>i===k?value:s)))}</label>)}</div>;

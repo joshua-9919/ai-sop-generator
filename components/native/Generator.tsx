@@ -3,41 +3,48 @@ import {useState,useEffect,useRef} from 'react';
 import {ToolFrame,PrimaryAction} from '../Layout';
 import {empty,generate,valid,type Notes,type Draft} from '../../lib/procedure';
 import {sop,editorText as e,options,type UiStrings} from '../../lib/ui-strings';
+import library from '../../content/library.json';
 import {Editor,Paper} from './Editor';
 const example={...empty,notes:sop.example},sampleDraft=generate(example);
 const key='sop:local',quota='sop:count';
 let session='';
-function count(increment=false){
- const day=new Date().toDateString();let stored=true,record=session;
- try{record=localStorage.getItem(quota)||''}catch{stored=false}
- const used=record.startsWith(day+':')?Number(record.split(':')[1])||0:0;
- const n=Math.min(3,used+Number(increment));
- if(increment){session=day+':'+n;try{localStorage.setItem(quota,session)}catch{stored=false}}
- return {left:3-n,stored};
+async function count(consume=false){
+ let stored=true;
+ try{session=localStorage.getItem(quota)||session}catch{stored=false}
+ if(!/^[a-f0-9-]{36}$/i.test(session))session=crypto.randomUUID();
+ try{if(localStorage.getItem(quota)!==session)localStorage.setItem(quota,session)}catch{stored=false}
+ const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({device:session,consume}),signal:AbortSignal.timeout(12000)});
+ const {left}=await r.json();if(!Number.isInteger(left)||(!r.ok&&r.status!==429))throw Error();
+ return {left:Number(left),stored,allowed:r.ok};
 }
 type Work={input:Notes,d?:Draft,sample?:boolean};
 export function Generator({u}:{u:UiStrings}){
  const [work,set]=useState<Work>({input:empty}),[backup,backupSet]=useState<Work>(),[old,keep]=useState<Work>();
  const {input,d}=work,[edit,editing]=useState(true),[err,error]=useState(''),[notice,msg]=useState(''),[saved,save]=useState(false),[confirm,ask]=useState(false);
- const [usage,refresh]=useState({left:3,stored:true}),[job,progress]=useState<{done:number,total:number}>(),[version,bump]=useState(0);
+ const [usage,refresh]=useState({left:-1,stored:true}),[job,progress]=useState<{done:number,total:number}>(),[version,bump]=useState(0);
  const worker=useRef<Worker|null>(null),notes=useRef<HTMLTextAreaElement>(null),result=useRef<HTMLDivElement>(null);
- useEffect(()=>{function sync(){refresh(count());try{save(!!localStorage.getItem(key))}catch{}}sync();const timer=setInterval(sync,15000);window.addEventListener('storage',sync);return()=>{worker.current?.terminate();clearInterval(timer);window.removeEventListener('storage',sync)}},[]);
- const demo=input.notes===example.notes,size=Array.from(input.notes).length,problem=size>12000?u.long:input.notes.trim().length<20?u.short:!demo&&!usage.left?u.limit:'';
+ useEffect(()=>{
+ const selected=new URLSearchParams(location.search).get('template');
+ const t=library.find(row=>row[0]===selected);
+ if(t)set({input:{...empty,title:t[1]+' SOP',reader:t[2],notes:[...t.slice(5,9),`If ${t[9].toLowerCase()}, ${t[10].toLowerCase()}`].join('.\n')+'.'}});
+ function sync(){count().then(refresh).catch(()=>refresh({left:-1,stored:true}));try{save(!!localStorage.getItem(key))}catch{}}sync();const timer=setInterval(sync,60000);window.addEventListener('storage',sync);return()=>{worker.current?.terminate();clearInterval(timer);window.removeEventListener('storage',sync)}},[]);
+ const demo=input.notes===example.notes,size=Array.from(input.notes).length,problem=size>12000?u.long:Array.from(input.notes.trim()).length<20?u.short:!demo&&!usage.left?u.limit:'';
  function clear(){error('');msg('');ask(false)}
  function update(field:keyof Notes,value:string){clear();set({...work,input:{...input,[field]:value}})}
  function open(w:Work){clear();set(w);bump(n=>n+1);editing(!w.d);requestAnimationFrame(()=>{(w.d?result.current:notes.current)?.focus({preventScroll:true});document.getElementById('tool')?.scrollIntoView({block:'start'})})}
  function tryExample(){if(backup){open(backup);backupSet(undefined)}else{backupSet(work);open({input:example})}}
  function stop(){worker.current?.terminate();worker.current=null;progress(undefined)}
  function run(){
- if(job)return;clear();const daily=count();refresh(daily);
- if(problem||(!daily.left&&!demo)){error(problem||u.limit);notes.current?.focus();return}
+ if(job)return;clear();
+ if(problem){error(problem||u.limit);notes.current?.focus();return}
  progress({done:0,total:0});
  try{const w=new Worker(new URL('./draft.worker.ts',import.meta.url));worker.current=w;
  w.onerror=()=>{stop();error(u.load)};
- w.onmessage=({data})=>{if(w!==worker.current)return;
+ w.onmessage=async ({data})=>{if(w!==worker.current)return;
  if('done' in data){progress(data);return}
- stop();if(data.error||!valid(data.draft)){error(u.invalid);return}
- if(!demo)refresh(count(true));if(d)keep(work);open({input,d:data.draft,sample:demo})};w.postMessage(input)
+ if(data.error||!valid(data.draft)){stop();error(u.invalid);return}
+ if(!demo){try{const daily=await count(true);refresh(daily);if(w!==worker.current)return;if(!daily.allowed){stop();error(u.limit);return}}catch{if(w===worker.current){stop();error('Could not verify the daily limit. Check your connection and try again.')}return}}
+ stop();if(d)keep(work);open({input,d:data.draft,sample:demo})};w.postMessage(input)
  }catch{stop();error(u.load)}
  }
  function store(action:string){try{clear();if(action===e.clear){localStorage.removeItem(key);save(false);msg(e.cleared)}else if(action===e.restore){const next=JSON.parse(localStorage.getItem(key)||'null');if(!next||!valid(next.d))throw Error();keep(work);open(next)}else if(saved&&!confirm)ask(true);else{localStorage.setItem(key,JSON.stringify(work));save(true);msg(e.saved)}}catch{msg(e.storeError)}}
@@ -55,7 +62,7 @@ export function Generator({u}:{u:UiStrings}){
  <Editor key={version} d={d} sample={!!work.sample} change={v=>{clear();set({...work,d:v})}}/>
  <div className="ss-cluster"><button onClick={()=>store(e.save)}>{confirm?e.confirm:e.save}</button>{saved&&<button onClick={()=>store(e.clear)}>{e.clear}</button>}</div></div>}
  {old&&!job&&<button className="quiet" onClick={()=>{keep(work);open(old)}}>{u.previous}</button>}
- {notice&&<p role="status">{notice}</p>}{(!edit||size>0||usage.left<3)&&<small>{usage.left} {u.remaining} {!usage.stored&&u.storage}</small>}
+ {notice&&<p role="status">{notice}</p>}{usage.left>=0&&<small>{usage.left} {u.remaining} {!usage.stored&&u.storage}</small>}
  <span role="status" className="visually-hidden">{!edit&&d?.title}</span></div></ToolFrame>
  {!d&&!job&&<div data-shipsite-sample="true" id="packing-sample" className="sample"><div className="ss-stack"><h2>{u.seed}</h2><p>{sop.example}</p><small data-shipsite-example-credit="notes">{u.credit}</small></div><div className="ss-stack"><h2>{e.sample}</h2><ol>{sampleDraft.steps.map((s,i)=><li key={i}>{s}</li>)}</ol><details><summary>{u.preview}</summary><Paper d={sampleDraft}/></details></div></div>}
  </>

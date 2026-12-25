@@ -19,51 +19,69 @@
     {
       "id": "three-steps",
       "title": "From notes to trial run",
-      "body": "A procedure is ready to share when someone else can follow it without asking you to fill in the gaps.",
+      "body": "Use a routine handoff as a test case: a support rep sends a defect report to the product team. The same method works when notes come from a meeting instead of a written checklist.",
       "steps": [
         {
-          "title": "Describe one routine",
-          "body": "Paste 20–12,000 characters in working order. Give decisions their own lines: “If the shipment is damaged, photograph the carton and alert receiving.”"
+          "title": "Paste what happens",
+          "body": "Start with notes like these: “Rep records the affected feature and how to reproduce the issue. If they can’t reproduce it, ask the customer for more detail. Send the report to the product team and record the handoff in the ticket.” For other routines, include what starts the work and where it ends."
         },
         {
-          "title": "Generate the SOP",
-          "body": "The browser sorts your text into eight editable sections. Look for the damage condition in the exception table and the ordinary receiving tasks in the numbered steps."
+          "title": "Generate the first draft",
+          "body": "The tool arranges the text into eight sections. Look for the actions on the normal path in the numbered steps; in this example, the instruction to ask for more detail belongs with the exception for a defect that can’t be reproduced."
         },
         {
-          "title": "Run both paths",
-          "body": "Ask a teammate to walk through an intact delivery and a damaged one. Note where they stop or take a different action. Correct those lines before sharing the procedure."
+          "title": "Walk through the steps",
+          "body": "Give a colleague a sample ticket and the draft, but don’t explain the routine out loud. If they stop to ask where to send the report, note exactly where they got stuck. Add the confirmed destination before running the test again."
         }
       ]
     },
     {
       "id": "what-to-review",
-      "title": "Check the decisions",
-      "body": "The generator uses wording and labels in your notes. It can’t tell whether a shift lead actually has permission to release a shipment.",
+      "title": "What to review",
+      "body": "Check the details against the work itself. A clear sentence can still describe the wrong process.",
       "items": [
         {
-          "title": "Responsibility",
-          "body": "Replace bracketed roles with job titles. Where two teams meet, specify who receives the handoff and how they acknowledge it."
+          "title": "Check prerequisites",
+          "body": "Confirm the operator can open the ticket and reach the destination for the report. If access needs approval, identify who can grant it before the operator starts."
         },
         {
-          "title": "Checks",
-          "body": "Change “check the order” to a test a second person can repeat, such as matching the packing slip quantity against the count received."
+          "title": "Verify the finish",
+          "body": "Make the verification checklist point to something observable. For this handoff, look for a ticket entry that records where the report went, rather than a box that only says “Done.”"
+        },
+        {
+          "title": "Update the revision block",
+          "body": "Record who approved the tested procedure and when the change takes effect. For a revision to an existing procedure, name the change so a returning operator knows what to do differently."
         }
       ]
     },
     {
       "id": "working-draft",
       "title": "Keep a review copy",
-      "body": "Give the draft a document ID and record the change in the revision block. Download Word for comments or copy Markdown into your team’s workspace. Print uses the current edits and can save a PDF where supported."
+      "body": "Keep the review copy separate from the instructions people use on shift. Use [free draft and export options](/free-sop-generator/) when you’re ready to move the working copy into your own document system.",
+      "items": [
+        {
+          "title": "Resolve conflicting instructions",
+          "body": "If a rep says to route every issue to Product but the existing procedure routes access problems to IT, ask the process owner which rule applies before treating either account as authoritative."
+        },
+        {
+          "title": "Protect the live version",
+          "body": "Mark an unapproved document as a draft in its title. After approval, update the location operators already consult so they don’t have to choose between two active procedures."
+        },
+        {
+          "title": "Keep risky examples out",
+          "body": "Write practice tickets with fictional customer details. Check the [terms for using workplace inputs](/terms/) before supplying material from a project or client."
+        }
+      ]
     },
     {
       "id": "ownership",
-      "title": "Who approves the SOP?",
-      "body": "This independent site is run by its owner. Your process owner decides when the draft is accurate enough to use. Keep the approved version in a place your team controls."
+      "title": "About this site",
+      "body": "This is an independent site run by its owner. For a fresh start, use the [SOP drafting homepage](/)."
     },
     {
       "id": "closing",
       "title": "Draft your next process",
-      "body": "Start with the first action, the usual sequence and one thing that can go wrong."
+      "body": "Generate an SOP from a routine you can test yourself."
     }
   ],
   "schema": {

@@ -10,7 +10,7 @@ export function download(blob:Blob,extension:string){
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.download='SOP.'+extension;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 export async function word(d:Draft){
- const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,HeadingLevel,WidthType,LevelFormat}=await import('docx');
+ const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,HeadingLevel,WidthType,LevelFormat}=await import('docx').catch(()=>{throw new Error('word-load')});
  const para=(s:string,heading?:typeof HeadingLevel[keyof typeof HeadingLevel])=>new Paragraph({heading,children:s.split(/\r?\n/).map((text,i)=>new TextRun({text,break:i?1:0}))});
  const h=(i:number)=>para(u.headings[i],HeadingLevel.HEADING_2);
  const table=(titles:string[],data:string[][])=>new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[titles,...data].map((row,i)=>new TableRow({tableHeader:!i,children:row.map(s=>new TableCell({children:[para(s)]}))}))});

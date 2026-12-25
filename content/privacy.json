@@ -28,7 +28,7 @@
     {
       "id": "limits",
       "title": "Daily allowance",
-      "body": "A date and count in local storage track the three free drafts. The count starts over at local midnight. Clearing site data removes the count and saved draft."
+      "body": "For three free drafts per day, your browser stores a random device ID until you clear site data. Cloudflare receives it for quota checks only. Our Worker combines it with your IP address and the UTC date into a daily hash. The allowance database stores only that hash, day and count. Counts reset at midnight UTC; the next quota request removes prior days. No process notes are sent for this check."
     },
     {
       "id": "choices",

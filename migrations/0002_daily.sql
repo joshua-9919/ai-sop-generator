@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS daily_drafts (bucket TEXT PRIMARY KEY, day INTEGER NOT NULL, used INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS drafts_expiry ON daily_drafts(day);
