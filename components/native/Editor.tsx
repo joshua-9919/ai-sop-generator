@@ -1,4 +1,5 @@
 'use client';
+import {record} from '@/lib/workspace';
 import SaveToLibrary from './SaveToLibrary';
 import {convert,serialize,transfer,saveSkill} from '@/lib/skill';
 import {skillText as sk} from '@/lib/ui-strings';
@@ -19,7 +20,7 @@ export function Editor({d,change,sample,template,library}:{library?:boolean,temp
  function update(patch:Partial<Draft>){setPrev(d);change({...d,...patch});msg('');setManual('')}
  async function out(kind:string){msg('');setManual('');const source=serialize(d);const md=kind===sk.copy?convert(source).prompt:markdown(d,kind===e.notion);try{
  function exported(format:string,action:string){
-   if(!sample)track('export',{format,action,moment:action+'_'+format,...(template?{tool:template}:{})});
+   if(library)void record('reuse');if(!sample)track('export',{format,action,moment:action+'_'+format,...(template?{tool:template}:{})});
  }
  if(kind===sk.open){transfer(source,sample);return}
  if(kind===sk.download){const {skill,name}=convert(source);saveSkill(skill);msg(`${e.download} ${sk.folder} ${name}.`);exported('skill','download');return}

@@ -1,3 +1,4 @@
+import {workspace} from './backend/workspace.mjs';
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -213,6 +214,7 @@ export default {
     if (authResponse) return authResponse;
     const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
     if (relayResponse) return relayResponse;
+    if(new URL(request.url).pathname.startsWith('/api/workspace/'))return workspace(request,env);
     if(new URL(request.url).pathname==='/api/generate')return allowance(request,env);
     if(new URL(request.url).pathname==='/api/_site/events')return events(request,env);
     if(new URL(request.url).pathname==='/api/_site/contact')return contact(request,env);

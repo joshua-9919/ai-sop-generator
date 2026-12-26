@@ -1,3 +1,4 @@
+import CloudPage from './CloudPage';
 import VaultPage from "./VaultPage";
 import RecordingPage from "./RecordingPage";
 import type { ComponentType } from "react";
@@ -38,6 +39,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/scribe-alternative/": Library,
   "/sop-to-skill/": SkillPage,
   "/skill-library/": VaultPage,
+  "/cloud-workspace/": CloudPage,
   "/screen-recording-to-sop/": RecordingPage,
   "/templates/": Library,
   "/templates/customer-support-escalation-sop/": Library,

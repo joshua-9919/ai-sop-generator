@@ -6,9 +6,14 @@
   "ctas": [],
   "sections": [
     {
+      "id":"workspace",
+      "title":"Cloud Workspace",
+      "body":"Only confirmed uploads send a selected version, including text, name and tags, to Cloudflare D1. We retain versions until deletion. Team members can keep copies even after removal. We store account key and invitation digests, memberships and expiring session records. An essential secure cookie keeps you signed in. Workspace activity counts use random session markers, not document contents, to measure saves, reuse, sharing and voluntary Team Pro interest. Team owners can see team totals. Delete your account in Cloud Workspace to remove your private library and teams you own."
+    },
+    {
       "id": "skill-library",
       "title": "My Skill Library",
-      "body": "When you save or confirm an import, this browser keeps the text, names, tags and versions in IndexedDB until you delete them or browser storage is cleared. Clearing site data loses your library. Searches and file previews stay in this browser. There is no cloud sync. Download a team file to back up one version, including its name and tags. Remove sensitive details before sharing. Recipients keep independent copies that you cannot revoke."
+      "body": "When you save or confirm an import, this browser keeps the text, names, tags and versions in IndexedDB until you delete them or browser storage is cleared. Clearing site data loses your library. Searches and file previews stay in this browser. There is no automatic cloud sync. Download a team file to back up one version, including its name and tags. Remove sensitive details before sharing. Recipients keep independent copies that you cannot revoke."
     },
     {
       "id": "data-categories",
@@ -18,7 +23,7 @@
     {
       "id": "processors",
       "title": "Processors",
-      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). Cloudflare hosts optional workspace storage and processes requests for us."
     },
     {
       "id": "retention",
