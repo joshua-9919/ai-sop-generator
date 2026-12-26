@@ -35,6 +35,10 @@ export async function workspace(req,{DB}){
  await DB.batch([...(fresh?[sql('INSERT INTO ws_user VALUES(?,?)',id,hash),sql('INSERT INTO ws_space VALUES(?,?,NULL)',id,id)]:[]),sql('DELETE FROM ws_session WHERE token=?',token),sql('INSERT INTO ws_session VALUES(?,?,?)',await digest(cookie),id,now+30*day)]);
  return reply(fresh?{key:secret}:{},200,cookie);
  }
+ if(op==='event'){
+ if(!['edit','save','open','reuse','share','view','interest'].includes(kind)||!/^[-0-9a-f]{36}$/.test(sid))return fail();
+ if(!session)return reply({ok:true,ignored:true});
+ }
  if(!session)return op==='me'?reply({spaces:[]}):fail('Sign in again.',401);
  const u=session.uid;
  const access=`SELECT s.id,s.name,CASE WHEN s.owner=? THEN 'Owner' ELSE m.role END role FROM ws_space s LEFT JOIN ws_member m ON s.id=m.space AND m.uid=? WHERE (s.owner=? OR m.uid IS NOT NULL)`;
@@ -72,7 +76,6 @@ export async function workspace(req,{DB}){
  return ok?reply({asset:id,rev:rev+1,team}):fail('Version or access changed. Reopen the upload panel and review the latest version.',409);
  }
  if(op==='event'){
- if(!['edit','save','open','reuse','share','view','interest'].includes(kind)||!/^[-0-9a-f]{36}$/.test(sid))return fail();
  const metric=target=>sql(`INSERT OR IGNORE INTO ws_metric SELECT ?,?,?,? WHERE ${guard}`,target,Math.floor(now/day)+':'+sid,kind,now,...args);
  await DB.batch(team?[metric(s),metric(u)]:[metric(u)]);return reply();
  }

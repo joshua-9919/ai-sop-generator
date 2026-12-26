@@ -8,8 +8,8 @@ import {serialize,convert,saveSkill} from '@/lib/skill';
 type Member={uid:string;role:string};
 type Version=Snapshot & {rev:number;stamp:number;version:number};
 type Stats=Record<string,number>;
-function Metrics({data}:{data:Stats}){
- return <div className="ss-stack"><p>Last 30 UTC dates including today. Each signed-in tab counts once per UTC day per measure. Personal totals include your local and cloud activity; team totals include only activity in that team.</p>
+function Metrics({data,team}:{data:Stats;team:boolean}){
+ return <div className="ss-stack"><p>Last 30 UTC dates including today. Each signed-in tab counts once per UTC day per measure. Personal totals include your local and cloud activity; team totals include only activity in that team.</p><p>{team?'Save rate counts sessions that chose this team as the upload destination.':'Save rate counts sessions that entered an editor or draft, or chose an upload destination.'} Only successful saves count toward the rate.</p>
  {[["Save","saves","edits","saves / editing or drafting sessions"],["Reuse","reuses","opens","duplicates, exports or local retrievals / sessions opening saved assets"],["Share","shares","opens","team file downloads or team publications / sessions opening saved assets"],["Team Pro interest","interests","views","opt-ins / visible offers"]].map(([title,n,d,help])=><div key={n}><strong>{title}: {data[d]?`${Math.round(data[n]*100/data[d])}% (${data[n]} / ${data[d]})`:'No data (0 / 0)'}</strong><p>{help}</p></div>)}</div>
 }
 function Interest({space}:{space:string}){
@@ -58,7 +58,7 @@ export default function Cloud(){
  {expiry>0&&<p>Code expires {new Date(expiry).toLocaleString()}</p>}<div className="ss-cluster"><button disabled={busy} onClick={()=>run(()=>update('invite'))}>{expiry?'Replace':'Create'} 15-minute invite</button>{!!expiry&&<button disabled={busy} onClick={()=>run(()=>update('revoke'))}>Revoke invite</button>}</div>
  {members.map(m=><div className="ss-cluster" key={m.uid}><label>Account {m.uid.slice(0,10)}<select value={m.role} disabled={busy} onChange={e=>run(()=>update('role',{member:m.uid,role:e.target.value}))}><option>Viewer</option><option>Editor</option></select></label><button disabled={busy} onClick={()=>{if(confirm('Remove this member?'))void run(()=>update('remove',{member:m.uid}))}}>Remove</button></div>)}
  <div><button disabled={busy} onClick={()=>{if(confirm('Delete this team, its assets and membership permanently?'))void run(()=>update('destroy'))}}>Delete team</button></div></div></details>}
- {owner&&<details><summary>Private statistics</summary><button disabled={busy} onClick={()=>run(async()=>report((await api('stats',{space})).totals))}>Load latest rates</button>{stats&&<Metrics data={stats}/>}</details>}
+ {owner&&<details><summary>Private statistics</summary><button disabled={busy} onClick={()=>run(async()=>report((await api('stats',{space})).totals))}>Load latest rates</button>{stats&&<Metrics team={!!current?.name} data={stats}/>}</details>}
  <Interest space={space} key={space}/></>}
  <details><summary>Delete account</summary><p>Deletes your private library, owned teams and memberships on all devices. Local files and contributions to teams owned by others remain.</p><button disabled={busy} onClick={()=>{if(confirm('Permanently delete this account and all teams you own?'))void run(()=>update('erase'))}}>Delete my account</button></details></>}
  <a href="/skill-library/">My Skill Library</a>

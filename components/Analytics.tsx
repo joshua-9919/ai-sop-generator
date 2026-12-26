@@ -28,7 +28,7 @@ export default function Analytics() {
       w.gtag("js", new Date());
       w.gtag("config", ga4);
     });
-    if (clarity) load(`https://www.clarity.ms/tag/${clarity}`, {}, () => {
+    if (clarity && !/^\/(cloud-workspace|skill-library)\/?$/.test(location.pathname)) load(`https://www.clarity.ms/tag/${clarity}`, {}, () => {
       w.clarity ||= function () { (w.clarity!.q ||= []).push(arguments); };
     });
     if (gtm) load(`https://www.googletagmanager.com/gtm.js?id=${gtm}`, {}, () => {

@@ -33,8 +33,8 @@ export default function VaultTool(){
  }catch(e){say(explain(e))}finally{wait(false)}}
  function download(){if(!saved)return;try{const url=URL.createObjectURL(new Blob([pack(saved,index+1)],{type:'application/json;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`team-skill-v${index+1}.json`;a.click();void record('share');void record('reuse');setTimeout(()=>URL.revokeObjectURL(url),30000)}catch{say('Team file download failed. Check your download settings and retry.')}}
  const matches=items?.filter(i=>{const v=latest(i);return [v.name,v.tags,source(v)].join('\n').toLowerCase().includes(query.trim().toLowerCase())});
- return <ToolFrame><div onInput={()=>say('')} className="ss-stack vault ph-no-capture" data-clarity-mask="true" data-hj-suppress="true" data-private="true" autoCorrect="off" spellCheck={false}>
- <p>Only in this browser. Clearing site data deletes your library. Download a team file to back up each version you need.</p>
+ return <ToolFrame><div onInput={()=>say('')} className="ss-stack vault ph-no-capture rr-block fs-exclude" data-clarity-mask="true" data-hj-suppress="true" data-private="true" autoCorrect="off" spellCheck={false}>
+ <p>Your library stays in this browser. Only the selected saved version goes to the cloud when you confirm an upload. Clearing site data deletes your library. Download a team file to back up each version you need.</p>
  {message&&<strong role="status">{message}</strong>}
  {draft?<><div className="ss-cluster"><button disabled={busy} onClick={()=>{if(leave()){open();void refresh()}}}>Back to library</button>
  {item&&<label>Version history<select disabled={busy} value={index} onChange={e=>{if(leave())open(item,Number(e.target.value))}}>{item.versions.map((v,i)=><option key={i} value={i}>Version {i+1} · {date(v.time)}</option>)}</select></label>}</div>
@@ -43,9 +43,9 @@ export default function VaultTool(){
  {item&&<><button disabled={busy} onClick={()=>write({...draft,name:draft.name.slice(0,152)+' (copy)'})}>Duplicate</button>
  {saved&&index<item.versions.length-1&&<button disabled={busy} onClick={()=>{if(leave())void write(saved,item)}}>Restore as new version</button>}
  <button disabled={busy} onClick={()=>{if(confirm('Delete this item and all its versions permanently?'))void write(null,item)}}>Delete</button></>}</div>
- {saved&&<Upload key={epoch} value={saved} source={index+1}/>}
- {saved&&<details key={epoch}><summary>Share with team</summary><p>Remove sensitive information first. Only saved version {index+1} ({saved.name}), including its tags, will be shared. Unsaved edits are excluded. Send the file to your teammate to import as an independent copy. No cloud sync or remote revocation.</p><button onClick={download}>Download team file</button></details>}
- {typeof draft.body==='string'?<Raw key={epoch} text={draft.body} edit={body=>edit({...draft,body})}/>:<><Previews text={source(draft)}/><Editor key={epoch} library d={draft.body} sample={false} change={body=>edit({...draft,body})}/></>}
+ {saved&&<Upload key={`upload-${epoch}`} value={saved} source={index+1}/>}
+ {saved&&<details key={`details-${epoch}`}><summary>Share with team</summary><p>Remove sensitive information first. Only saved version {index+1} ({saved.name}), including its tags, will be shared. Unsaved edits are excluded. Send the file to your teammate to import as an independent copy. No cloud sync or remote revocation.</p><button onClick={download}>Download team file</button></details>}
+ {typeof draft.body==='string'?<Raw key={`raw-${epoch}`} text={draft.body} edit={body=>edit({...draft,body})}/>:<><Previews text={source(draft)}/><Editor key={`editor-${epoch}`} library d={draft.body} sample={false} change={body=>edit({...draft,body})}/></>}
  </>:<>
  <div className="ss-cluster"><button className="ss-primary" disabled={busy} onClick={()=>{say('');void record('edit');edit({name:'',tags:'',body:''})}}>Create from text</button><a href="/">Create a structured SOP</a><a href="/cloud-workspace/">Cloud Workspace</a></div>
  <div className="ss-cluster">
