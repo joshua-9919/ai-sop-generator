@@ -48,9 +48,9 @@ export function Generator({u}:{u:UiStrings}){
    sessionStorage.removeItem('sop:handoff');
    if(raw && location.pathname==='/' && performance.getEntriesByType('navigation').every(n=>(n as PerformanceNavigationTiming).type==='navigate')){
      const {notes:text,template:id,from,time}=JSON.parse(raw);
-     const source=id==='shipping-discrepancy-checklist'?'/shipping-discrepancy-checklist/':id==='worksheet'?'/templates/':`/templates/${id}-sop/`;
+     const source=id==='scribe-alternative'?'/scribe-alternative/':id==='shipping-discrepancy-checklist'?'/shipping-discrepancy-checklist/':id==='worksheet'?'/templates/':`/templates/${id}-sop/`;
      const ref=new URL(document.referrer);
-     if(['shipping-discrepancy-checklist','worksheet','employee-onboarding','ecommerce-order-fulfillment','store-opening-closing'].includes(id) && from===source && ref.origin===location.origin && ref.pathname===source && Date.now()-time>=0 && Date.now()-time<60000 && typeof text==='string' && text.trim()){
+     if(['scribe-alternative','shipping-discrepancy-checklist','worksheet','employee-onboarding','ecommerce-order-fulfillment','store-opening-closing'].includes(id) && from===source && ref.origin===location.origin && ref.pathname===source && Date.now()-time>=0 && Date.now()-time<60000 && typeof text==='string' && text.trim()){
        open({template:id,input:{...empty,notes:text}});
        msg('Template notes loaded. Review them before generating.');
        track('template_entry',{tool:id});

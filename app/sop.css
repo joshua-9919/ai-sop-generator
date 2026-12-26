@@ -21,3 +21,5 @@ footer.ss-footer .ss-footer-columns{inline-size:100%;max-inline-size:none}
 @media screen{.composer .manuscript{max-block-size:32vh;overflow:auto;scrollbar-gutter:stable;padding:6px}}
 
 .vault{overflow-wrap:anywhere;text-align:left}.vault pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.vault summary{cursor:pointer;color:var(--accent);font-weight:600}.vault :is(input,select,button,label,details){min-inline-size:0;max-inline-size:100%}.vault button{white-space:normal}.vault details[open]{background:var(--surface-alt);padding:16px}.vault strong[role=status]{color:var(--accent)}
+
+.keep-words{white-space:nowrap}
