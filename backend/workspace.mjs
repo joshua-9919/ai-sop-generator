@@ -1,3 +1,4 @@
+import {eligible,trialEvent} from './events.mjs';
 import {pack} from '../lib/vault.ts';
 import {schema} from './workspace-schema.mjs';
 const random=()=>crypto.randomUUID().replaceAll('-','');
@@ -44,13 +45,21 @@ export async function workspace(req,{DB}){
  const access=`SELECT s.id,s.name,CASE WHEN s.owner=? THEN 'Owner' ELSE m.role END role FROM ws_space s LEFT JOIN ws_member m ON s.id=m.space AND m.uid=? WHERE (s.owner=? OR m.uid IS NOT NULL)`;
  if(op==='me')return reply({user:u,spaces:await rows(access+' ORDER BY s.name,s.id',u,u,u)});
  if(op==='erase'){await changed('DELETE FROM ws_user WHERE id=?',u);return reply({},200,'')}
+ async function milestone(id,event){
+ if(!eligible(req))return;
+ try{
+ await sql('INSERT OR REPLACE INTO ws_metric VALUES(?,?,?,?)',id,await digest(id+':'+u),event,now).run();
+ await trialEvent(DB,event);
+ }catch{} // Measurement must never interrupt a successful workspace action.
+ }
  if(op==='team'){
  if(!name.trim()||name.length>60||/[<>\x00-\x1f]/.test(name))return fail('Use a short plain team name.');
- const id=random();await changed('INSERT INTO ws_space VALUES(?,?,?)',id,u,name.trim());return reply({id});
+ const id=random();await changed('INSERT INTO ws_space VALUES(?,?,?)',id,u,name.trim());await milestone(id,'trial_created');return reply({id});
  }
  if(op==='join'){
  const hash=await digest(key);
  const [added]=await DB.batch([sql(`INSERT OR IGNORE INTO ws_member SELECT i.space,?,'Viewer' FROM ws_invite i JOIN ws_space s ON s.id=i.space WHERE i.digest=? AND i.expires>? AND s.owner<>? AND s.name IS NOT NULL RETURNING space`,u,hash,now,u),sql('DELETE FROM ws_invite WHERE digest=? AND changes()=1',hash)]);
+ if(added.results.length)await milestone(added.results[0].space,'trial_joined');
  return added.results.length?reply({id:added.results[0].space}):fail('Expired or invalid code, or already a member.');
  }
  const s=space||u,scope=await sql(access+' AND s.id=?',u,u,u,s).first();
@@ -63,8 +72,19 @@ export async function workspace(req,{DB}){
  const items=await rows(`SELECT asset,rev,stamp,json_extract(payload,'$.name') name,json_extract(payload,'$.tags') tags FROM ws_version v WHERE space=? AND rev=(SELECT max(rev) FROM ws_version WHERE space=v.space AND asset=v.asset) AND ${guard} ORDER BY stamp DESC`,s,...args);
  return reply({items});
  }
- if(op==='read'){
+ if(op==='read'||op==='retrieval'){
  const v=await sql(`SELECT payload,rev,stamp FROM ws_version WHERE space=? AND asset=? AND (rev=? OR ?=0) AND ${guard} ORDER BY rev DESC LIMIT 1`,s,asset,rev,rev,...args).first();
+ if(v&&team&&eligible(req)){
+ const vid=await digest([s,asset,v.rev,v.stamp].join(':'));
+ const actor=await digest(s+':'+u);
+ const proof=await digest(vid+actor);
+ const other=await sql("SELECT 1 FROM ws_metric WHERE space=? AND sid=? AND kind LIKE 'author:%' AND kind<>? AND stamp>=?",s,vid,'author:'+actor,(Math.floor(now/day)-29)*day).first();
+ if(other&&op==='read'){
+ await changed("INSERT OR REPLACE INTO ws_metric VALUES(?,?,'fetched',?)",s,proof,now);
+ await milestone(s,'trial_opened');
+ }else if(other&&await changed("DELETE FROM ws_metric WHERE space=? AND sid=? AND kind='fetched' AND stamp>=?",s,proof,now-day))await milestone(s,'trial_reused');
+ }
+ if(op==='retrieval')return v?reply():denied();
  return v?reply({...JSON.parse(v.payload),rev:v.rev,stamp:v.stamp}):fail('Version unavailable.',404);
  }
  if(op==='upload'){
@@ -73,6 +93,7 @@ export async function workspace(req,{DB}){
  let payload;try{payload=JSON.stringify(JSON.parse(pack(b.value,b.source)))}catch{return fail('Invalid version. Check plain text and size.')}
  const id=asset||random();
  const ok=await changed(`INSERT INTO ws_version SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM (${access}) WHERE id=? AND role IN ('Editor','Owner')) AND (SELECT coalesce(max(rev),0) FROM ws_version WHERE space=? AND asset=?)=?`,s,id,rev+1,now,payload,...args,s,id,rev);
+ if(ok&&team&&eligible(req))await changed('INSERT OR IGNORE INTO ws_metric VALUES(?,?,?,?)',s,await digest([s,id,rev+1,now].join(':')),'author:'+await digest(s+':'+u),now).catch(()=>{});
  return ok?reply({asset:id,rev:rev+1,team}):fail('Version or access changed. Reopen the upload panel and review the latest version.',409);
  }
  if(op==='event'){
@@ -80,7 +101,7 @@ export async function workspace(req,{DB}){
  await DB.batch(team?[metric(s),metric(u)]:[metric(u)]);return reply();
  }
  if(!owner)return denied();
- if(op==='stats')return reply({totals:await sql(`WITH flags AS (SELECT sid,max(kind='edit') ed,max(kind='save') sv,max(kind='open') opened,max(kind='reuse') reused,max(kind='share') shared,max(kind='view') seen,max(kind='interest') interested FROM ws_metric WHERE space=? AND stamp>=? AND ${owned} GROUP BY sid) SELECT sum(ed) edits,sum(ed*sv) saves,sum(opened) opens,sum(opened*reused) reuses,sum(opened*shared) shares,sum(seen) views,sum(seen*interested) interests FROM flags`,s,(Math.floor(now/day)-29)*day,s,u).first()});
+ if(op==='stats')return reply({totals:await sql(`WITH flags AS (SELECT sid,max(kind='trial_created') created,max(kind='trial_joined') joined,max(kind='trial_opened') retrieved,max(kind='trial_reused') used,max(kind='edit') ed,max(kind='save') sv,max(kind='open') opened,max(kind='reuse') reused,max(kind='share') shared,max(kind='view') seen,max(kind='interest') interested FROM ws_metric WHERE space=? AND stamp>=? AND ${owned} GROUP BY sid) SELECT sum(created) created,sum(joined) joined,sum(retrieved) retrieved,sum(used) used,sum(ed) edits,sum(ed*sv) saves,sum(opened) opens,sum(opened*reused) reuses,sum(opened*shared) shares,sum(seen) views,sum(seen*interested) interests FROM flags`,s,(Math.floor(now/day)-29)*day,s,u).first()});
  if(op==='delete')return await changed(`DELETE FROM ws_version WHERE space=? AND asset=? AND ${owned} AND (SELECT max(rev) FROM ws_version WHERE space=? AND asset=?)=?`,s,asset,s,u,s,asset,rev)?reply():fail('Refresh before deleting.',409);
  if(!team)return denied();
  if(op==='members')return reply({members:await rows(`SELECT uid,role FROM ws_member WHERE space=? AND ${owned}`,s,s,u),invite:await sql(`SELECT expires FROM ws_invite WHERE space=? AND expires>? AND ${owned}`,s,now,s,u).first()});

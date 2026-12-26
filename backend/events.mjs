@@ -1,3 +1,12 @@
+export function eligible(req){
+ const ua=req.headers.get('user-agent')||'';
+ return !!ua&&!/bot|crawler|spider|headless|test|playwright|lighthouse|curl|wget|probe|preview|monitor/i.test(ua)&&!req.headers.has('x-shipsite-test')&&!req.headers.has('x-automation')&&!req.cf?.botManagement?.verifiedBot;
+}
+export async function trialEvent(DB,name){
+ if(!['trial_click','trial_created','trial_joined','trial_opened','trial_reused'].includes(name))return;
+ const path=name==='trial_click'?'/sop-handoff/':'/cloud-workspace/';
+ await DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+crypto.randomUUID().replaceAll('-','').slice(0,16),name,path,'{}',new Date().toISOString(),'').run();
+}
 const counts=new Map();
 export async function events(request,env){
  const reject=status=>Response.json({error:'event_rejected'},{status});
@@ -13,6 +22,11 @@ export async function events(request,env){
  const raw=await request.text(); if(raw.length>4096)return reject(413);
  const data=JSON.parse(raw),{name,path}=data;
  if(typeof name!=='string'||!/^([a-z][a-z0-9_]{1,39})$/.test(name)||['purchase','refund','checkout_started','checkout_completed'].includes(name)||typeof path!=='string'||!/^\/[a-z0-9\/-]{0,180}$/.test(path))return reject(400);
+ if(name.startsWith('trial_')){
+ if(name!=='trial_click'||path!=='/sop-handoff/')return reject(400);
+ if(eligible(request))await trialEvent(env.DB,name);
+ return Response.json({ok:true});
+ }
  const props={};
  for(const [key,val] of Object.entries(data.props||{})){
  if(!/^(site_version_id|probe|retry|reason|error|tool|tool_id|capability|operation|format|duration_ms|duration|where|source|funnel|moment|offer|variant|experiment|plan|stage|action|product|step)$/.test(key))continue;

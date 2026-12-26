@@ -576,6 +576,62 @@
       "copyContractRef": "copy:d88bb7995d4ce249ef3011ece0897ddec719e6185d62ecacdc2c21873cae5c3e",
       "verdict": "not_applicable",
       "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/shipping-discrepancy-checklist/",
+      "contentKey": "shipping-discrepancy-checklist",
+      "title": "Shipping discrepancy checklist | AI SOP Generator",
+      "description": "Compare planned and counted units, flag shortages or extras and download an editable shipping checklist with recount and notification steps.",
+      "index": true,
+      "canonical": "/shipping-discrepancy-checklist/",
+      "navLabel": "Shipping Discrepancy Checklist",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/shipping-discrepancy-checklist/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b59d508ae16605a9a4679921692e068991c0f026cf0aceb3f89e76e587b16766",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d88bb7995d4ce249ef3011ece0897ddec719e6185d62ecacdc2c21873cae5c3e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/sop-handoff/",
+      "contentKey": "sop-handoff",
+      "title": "How to hand off an SOP to a teammate | AI SOP Generator",
+      "description": "Practice a shift handoff with a fictional order. Export a skill or prompt, then share a reviewed version with a teammate in a private workspace.",
+      "index": true,
+      "canonical": "/sop-handoff/",
+      "navLabel": "SOP Handoff",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/sop-handoff/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b59d508ae16605a9a4679921692e068991c0f026cf0aceb3f89e76e587b16766",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d88bb7995d4ce249ef3011ece0897ddec719e6185d62ecacdc2c21873cae5c3e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
     }
   ],
   "nav": [
@@ -1375,6 +1431,14 @@
         {
           "label": "Store Opening and Closing",
           "href": "/templates/store-opening-closing-sop/"
+        },
+        {
+          "label": "Shipping Discrepancy Checklist",
+          "href": "/shipping-discrepancy-checklist/"
+        },
+        {
+          "label": "SOP Handoff",
+          "href": "/sop-handoff/"
         }
       ]
     },

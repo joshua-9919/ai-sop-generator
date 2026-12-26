@@ -65,6 +65,18 @@
         {
           "title": "For the counter",
           "body": "Open Print and inspect the page breaks. Choose Save as PDF if your browser supports it, or print a paper copy with the revision date visible."
+        },
+        {
+          "title": "Name the file for the job",
+          "body": "Use a name your colleague can recognize outside the chat where you sent it. ‘Equipment returns — draft’ tells them what the file covers and signals that it is not yet the instruction to follow."
+        },
+        {
+          "title": "Send it with a review question",
+          "body": "Point the reviewer to the decision you need from them. For example, ask whether an item with a missing tag should stay at the desk or go into the hold bin."
+        },
+        {
+          "title": "Keep the approved copy identifiable",
+          "body": "When you publish the accepted version in your own document library, record its effective date there. Label or archive the older copy so that someone searching for a shift procedure finds the version in use."
         }
       ]
     },

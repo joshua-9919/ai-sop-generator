@@ -1,3 +1,4 @@
+import OrderPage from "./OrderPage";
 import CloudPage from './CloudPage';
 import VaultPage from "./VaultPage";
 import RecordingPage from "./RecordingPage";
@@ -29,6 +30,7 @@ export type NativeRouteProps = {
 };
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  "/shipping-discrepancy-checklist/": OrderPage, "/sop-handoff/": OrderPage,
   "/": HomePage,
   "/automatic-sop-generator/": AutomaticSopGeneratorPage,
   "/contact/": ContactPage,

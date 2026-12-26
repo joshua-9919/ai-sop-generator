@@ -21,6 +21,7 @@ function assemble(input:Notes,progress?:(done:number,total:number)=>void):Draft{
    const parts=line.trim().split(/(?<!\bMr|\bMs|\bDr|\be\.g|\bi\.e)(?<=[.!?])\s+|;\s+(?=(?:if|otherwise|else|then|when)\b)/i);
    for(const part of parts){
     let s=clean(part);if(!s)continue;
+    const request=s.match(/^write a short SOP for (?:a |an )?([^.!?]+)[.!?]?$/i);if(request){owner=cap(request[1]);roles.push(owner);continue}
     const label=s.match(/^(purpose|goal|objective|scope|department|audience|role[s]?|owner|responsibilities|prerequisites?|requirements?|before you start|materials|steps?|procedure|actions|qa|checks?|verification|acceptance|checklist|version|date|revision|change|title|document[_ ]id|exceptions?|troubleshooting)\s*[:–-]\s*(.*)/i);
     let key=label?.[1].toLowerCase()||mode;
     if(label){s=label[2].trim();mode=s?'':key;if(!s)continue}
