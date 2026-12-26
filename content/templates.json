@@ -151,5 +151,116 @@
         ]
       }
     ]
+  },
+  "worksheet": {
+    "hint": "Fill in this free SOP template, then copy your notes into the generator.",
+    "blank": "Title:\nPurpose:\nScope:\nOwner:\nPrerequisites:\nStep:\nIf …, …\nCheck:\nRevision:",
+    "example": "Title: Hand off a return for review\nPurpose: Give the returns team a matched order and item to review.\nScope: From the first return request to a verified queue entry.\nOwner: Support agent\nPrerequisites: Return request and access to the order history and Returns queue.\nStep: Open the request and locate the order number.\nIf the order number is missing, keep the ticket in Support and ask for the number.\nStep: Match the item on the request to the order line.\nStep: Add the order reference, item and return reason to the ticket.\nStep: Assign the ticket to the Returns queue.\nCheck: Confirm the same ticket appears in Returns with the matching item and reason.\nRevision: Added a queue check after assignment.",
+    "sections": [
+      {
+        "title": "A blank SOP template you can fill in",
+        "intro": "An SOP tells someone how to repeat a task and how to tell when it’s done. Pick one task you watched someone complete this week. Write down the first thing they saw and the last thing they checked. Those two observations give you the boundaries of the procedure.",
+        "rows": [
+          [
+            "Title and purpose",
+            "Name the action and its outcome. “Hand off a return for review” tells a new agent more than “Returns.” Under Purpose, explain what the next person needs to be able to do."
+          ],
+          [
+            "Scope",
+            "State the event that starts the work and the evidence that ends it. If a different team makes the next decision, leave its instructions in a separate procedure."
+          ],
+          [
+            "Owner",
+            "Use a job role that a new hire can find on the shift schedule. If two people share the work, say which one keeps the case until the other accepts it."
+          ],
+          [
+            "Prerequisites",
+            "List the records, tools and permissions needed before the first step. Distinguish access to view a record from permission to change it."
+          ],
+          [
+            "Steps",
+            "Repeat the Step label for each action. Name the screen or record and the field to change. Put the steps in the order someone at the desk would perform them."
+          ],
+          [
+            "Exceptions",
+            "Replace the dots with a condition and a response, separated by a comma. Describe a signal the reader can see, such as an empty field, rather than asking them to judge whether something looks wrong."
+          ],
+          [
+            "Checks",
+            "Give the reader a way to verify the outcome independently. Seeing a success message after clicking Save is weaker evidence than reopening the record and reading the new assignment."
+          ],
+          [
+            "Revision",
+            "Record what changed and why. Add separate Version and Date lines if you have those details. Use the date your team agreed on rather than assuming the day you wrote the draft is its effective date."
+          ]
+        ]
+      },
+      {
+        "title": "Worked example: handing off a return",
+        "intro": "A customer wants to return one of two mugs bought in the same order. The support agent writes, “Look up the order and send it to Returns.” Try following that note as the person who receives the ticket. Which mug should you inspect? Where would you find the reason for the return?",
+        "rows": [
+          [
+            "Input",
+            "Choose the return example above to edit the notes. For this practice run, use a fictional ticket R-17, order 204, a blue mug and a chipped rim. The other mug is green. Keep these case details in your test record so the SOP still works for the next order."
+          ],
+          [
+            "What the draft says",
+            "The four Step lines become four ordered actions: locate the number, match the item, add the details and assign the ticket. The Owner line puts the support agent in Roles. The sentence beginning with “If” becomes an exception, so the agent doesn’t ask every customer for a number they already supplied."
+          ],
+          [
+            "First pass: failed",
+            "Suppose the agent enters “204, mug, chipped rim” and assigns R-17. The ticket appears in Returns. Leave the check unchecked: the receiving team can identify the order but still has two possible items. A successful transfer alone doesn’t meet the stated purpose."
+          ],
+          [
+            "Checked output",
+            "Edit the third step to read, “Add the order reference, order line, item color and return reason to the ticket.” Run it again. In Returns, open R-17 and compare “204, line 2, blue mug, chipped rim” with the request and the order. If line 2 is the blue mug and the reason agrees, mark the check complete for this test."
+          ],
+          [
+            "Where to stop",
+            "The verified queue entry is the end of this handoff. It tells the next agent which item to review. It doesn’t tell them whether to approve the return. Leave that decision to the person responsible for applying your policy."
+          ]
+        ]
+      },
+      {
+        "title": "What if the order number is missing?",
+        "intro": "Keep the ticket in Support and ask for the order number. Put that instruction immediately after the lookup in your notes. In the draft, look under Exceptions for the condition, the response and the owner. Then make sure the person reading the normal steps knows when to stop.",
+        "rows": [
+          [
+            "No number",
+            "Try the same request with the number erased. The agent should stop before matching an item. A useful reply is “Which order number appears on the confirmation for the blue mug?” Record that you requested the number so the next shift knows why the ticket is still open."
+          ],
+          [
+            "Number supplied, wrong item",
+            "An order containing only a green mug is a different problem. Asking for the same number again may get the same answer. Add a separate exception for a mismatch and name the role authorized to resolve it. Don’t select the closest product just to move the ticket along."
+          ],
+          [
+            "Ready to resume",
+            "When the customer replies, return to the lookup and match the item before routing the ticket. Test this by giving a second agent the waiting ticket and the reply. If they start a duplicate ticket, add “Continue on the original request” to the response instruction."
+          ]
+        ]
+      },
+      {
+        "title": "Turn your notes into a draft",
+        "intro": "Use the blank worksheet for a process you know well. If you’re unsure how much detail to include, compare the six standard operating procedure templates below. Choose by the decision the reader needs to make. A store opening needs a readiness check, while a support escalation needs a clear transfer of responsibility.",
+        "rows": [
+          [
+            "Prepare the text",
+            "Remove empty labels and replace any customer details with field names. Keep each action on its own line. For a quick test, read only the verbs. If they jump from “open” to “assign,” check whether you left out the comparison that makes assignment safe."
+          ],
+          [
+            "Copy and paste",
+            "Copy your completed notes before leaving this page. Open the homepage generator and paste them into Process notes. Start generation there. The worksheet doesn’t send your text through the link or use a daily generation. You can generate three drafts a day for free."
+          ],
+          [
+            "Review all eight sections",
+            "Read Purpose and Scope together, then check Roles and Prerequisites against the access people actually have. Walk through the steps, test each exception and inspect the checks. They start unchecked. In the revision record, fill in any missing version and date before circulating the document."
+          ],
+          [
+            "Keep the tested copy",
+            "Make corrections directly in the editable draft. For the mug example, keep the more precise third step and note why the item color matters in the revision record. Download Word for a colleague to edit or Markdown for a text repository. Open the file and find the revised step before closing the editor."
+          ]
+        ]
+      }
+    ]
   }
 }
