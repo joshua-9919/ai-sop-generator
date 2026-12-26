@@ -34,7 +34,29 @@ export function Generator({u}:{u:UiStrings}){
  const {input,d}=work,[edit,editing]=useState(true),[err,error]=useState(''),[notice,msg]=useState(''),[saved,save]=useState(false),[confirm,ask]=useState(false);
  const [usage,refresh]=useState({left:-1,stored:true}),[job,progress]=useState<{done:number,total:number}>(),[version,bump]=useState(0);
  const worker=useRef<Worker|null>(null),notes=useRef<HTMLTextAreaElement>(null),result=useRef<HTMLDivElement>(null);
+ const [hydrated,markReady]=useState(false);
  useEffect(()=>{
+ markReady(true);
+ try {
+   const previous=JSON.parse(sessionStorage.getItem('sop:working')||'null');
+   if(previous?.input && Object.keys(empty).every(k=>typeof previous.input[k]==='string') && (!previous.d || valid(previous.d))){
+     set(previous);editing(!previous.d);
+   }
+ }catch{}
+ try {
+   const raw=sessionStorage.getItem('sop:handoff');
+   sessionStorage.removeItem('sop:handoff');
+   if(raw && location.pathname==='/' && performance.getEntriesByType('navigation').every(n=>(n as PerformanceNavigationTiming).type==='navigate')){
+     const {notes:text,template:id,from,time}=JSON.parse(raw);
+     const source=id==='worksheet'?'/templates/':`/templates/${id}-sop/`;
+     const ref=new URL(document.referrer);
+     if(['worksheet','employee-onboarding','ecommerce-order-fulfillment','store-opening-closing'].includes(id) && from===source && ref.origin===location.origin && ref.pathname===source && Date.now()-time>=0 && Date.now()-time<60000 && typeof text==='string' && text.trim()){
+       open({template:id,input:{...empty,notes:text}});
+       msg('Template notes loaded. Review them before generating.');
+       track('template_entry',{tool:id});
+     }
+   }
+ }catch{ /* Storage or referrer unavailable. Leave the current editor intact. */ }
  const selected=new URLSearchParams(location.search).get('template');
  const t=library.find(row=>row[0]===selected);
  if(t)track('template_entry',{tool:t[0]});
@@ -46,7 +68,14 @@ export function Generator({u}:{u:UiStrings}){
  function open(w:Work){clear();set(w);bump(n=>n+1);editing(!w.d);requestAnimationFrame(()=>{(w.d?result.current:notes.current)?.focus({preventScroll:true});document.getElementById('tool')?.scrollIntoView({block:'start'})})}
  function tryExample(){if(backup){open(backup);backupSet(undefined)}else{backupSet(work);open({input:example})}}
  function stop(){worker.current?.terminate();worker.current=null;progress(undefined)}
- const template=library.find(row=>row[0]===work.template)?.[0];
+ useEffect(()=>{
+   if(!hydrated)return;
+   try{
+     if(work.d || (Object.keys(empty) as (keyof Notes)[]).some(field=>work.input[field]!==empty[field]))sessionStorage.setItem('sop:working',JSON.stringify(work));
+     else sessionStorage.removeItem('sop:working');
+   }catch{}
+ },[work,hydrated]);
+ const template=work.template==='worksheet'?'worksheet':library.find(row=>row[0]===work.template)?.[0];
  function run(){
  if(job)return;clear();
  if(problem){error(problem||u.limit);notes.current?.focus();return}
