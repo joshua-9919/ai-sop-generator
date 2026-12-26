@@ -80,6 +80,6 @@ export function Generator({u}:{u:UiStrings}){
  {notice&&<p role="status">{notice}</p>}{usage.left>=0&&<small>{usage.left} {u.remaining} {!usage.stored&&u.storage}</small>}
  <span role="status" className="visually-hidden">{!edit&&d?.title}</span>
  </div></ToolFrame>
- {!d&&!job&&<div data-shipsite-sample="true" id="packing-sample" className="sample"><div className="ss-stack"><h2>{u.seed}</h2><p>{sop.example}</p><small data-shipsite-example-credit="notes">{u.credit}</small></div><div className="ss-stack"><div className="ss-repel"><h2>{e.sample}</h2>{!backup&&exampleButton}</div><output aria-label={e.sample} htmlFor="process-notes"><ol>{sampleDraft.steps.map((s,i)=><li key={i}>{s}</li>)}</ol></output><details><summary>{u.preview}</summary><Paper d={sampleDraft}/></details></div></div>}
+ {!d&&!job&&<div data-shipsite-sample="true" id="packing-sample" className="sample"><div className="ss-stack"><h2>{u.seed}</h2><p>{sop.example}</p></div><div className="ss-stack"><div className="ss-repel"><h2>{e.sample}</h2>{!backup&&exampleButton}</div><output aria-label={e.sample} htmlFor="process-notes"><ol>{sampleDraft.steps.map((s,i)=><li key={i}>{s}</li>)}</ol></output><details><summary>{u.preview}</summary><Paper d={sampleDraft}/></details><small data-shipsite-example-credit="notes">{u.credit}</small></div></div>}
  </>
 }
