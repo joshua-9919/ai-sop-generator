@@ -25,6 +25,6 @@ export default function SkillTool(){
  {data&&<div data-tool-output="skill" className="ss-stack answer"><small>{u.folder} <strong>{data.name}</strong>.</small><div className="pair">{[data.skill,data.prompt].map((text,i)=><div key={i}><h2>{i?u.prompt:u.skill}</h2><pre tabIndex={0}>{text}</pre></div>)}</div>{!sample&&<a href="/contact/">{e.feedback}</a>}</div>}
  {sample&&backup!==undefined&&<small data-shipsite-example-credit>{u.credit}</small>}
  </div></ToolFrame>
- {!source&&<div className="sample skill-example" data-shipsite-sample="true"><div><h2>{u.sample}</h2><p>{example}</p></div><div><div className="ss-repel"><h2>{u.sampleOutput}</h2>{backup===undefined&&exampleButton}</div><pre tabIndex={0}><output id="skill-sample" aria-label={u.sampleOutput} htmlFor="source">{convert(example).skill}</output></pre></div></div>}
+ {!source&&<div className="sample skill-example ss-stack" data-shipsite-sample="true"><div><h2>{u.sample}</h2><p>{example}</p></div><div><div className="ss-repel"><h2>{u.sampleOutput}</h2>{backup===undefined&&exampleButton}</div><pre tabIndex={0}><output id="skill-sample" aria-label={u.sampleOutput} htmlFor="source">{convert(example).skill}</output></pre></div></div>}
  </>
 }
