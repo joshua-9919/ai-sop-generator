@@ -6,6 +6,11 @@
   "ctas": [],
   "sections": [
     {
+      "id": "skill-library",
+      "title": "My Skill Library",
+      "body": "When you save or confirm an import, this browser keeps the text, names, tags and versions in IndexedDB until you delete them or browser storage is cleared. Clearing site data loses your library. Searches and file previews stay in this browser. There is no cloud sync. Download a team file to back up one version, including its name and tags. Remove sensitive details before sharing. Recipients keep independent copies that you cannot revoke."
+    },
+    {
       "id": "data-categories",
       "title": "Data Categories",
       "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."

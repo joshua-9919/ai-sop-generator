@@ -1,4 +1,5 @@
 'use client';
+import SaveToLibrary from './SaveToLibrary';
 import {useState,useEffect,useRef} from 'react';
 import {ToolFrame,PrimaryAction} from '../Layout';
 import {convert,receive,saveSkill} from '@/lib/skill';
@@ -19,7 +20,7 @@ export default function SkillTool(){
  return <><a href="/screen-recording-to-sop/">Screen Recording to SOP →</a><ToolFrame id="tool" label={u.source}><div className="ss-stack converter" data-capability="skill" data-operation="tool-spec" data-state={data?'success':'idle'} data-clarity-mask="true" data-shipsite-sample={sample||undefined}>
  <div className="ss-repel"><label htmlFor="source"><strong>{u.source}</strong></label><div className="ss-cluster">{(backup!==undefined||source)&&exampleButton}{source&&<button className="quiet" onClick={()=>{update('');if(!backup)keep(undefined);input.current?.focus()}}>{u.clear}</button>}</div></div>
  <textarea id="source" ref={input} rows={data?5:10} data-tool-input="source" value={source} placeholder={u.placeholder} onChange={ev=>update(ev.target.value,sample)}/>
- <small>{u.hint}</small><div className="skill-actions"><PrimaryAction data-tool-action="skill" data-jtbd-action="skill" aria-disabled={!data} onClick={download}>{data?u.download:u.empty}</PrimaryAction>{data&&<button aria-busy={busy} disabled={busy} onClick={copy}>{u.copy}</button>}</div>
+ <small>{u.hint}</small><div className="skill-actions"><PrimaryAction data-tool-action="skill" data-jtbd-action="skill" aria-disabled={!data} onClick={download}>{data?u.download:u.empty}</PrimaryAction>{data&&<button aria-busy={busy} disabled={busy} onClick={copy}>{u.copy}</button>}{data&&<SaveToLibrary value={source}/>}</div>
  <div role="status">{status}</div>{manual&&data&&<textarea aria-label={u.copy} readOnly value={data.prompt} onFocus={ev=>ev.target.select()}/>}
  {data&&<div data-tool-output="skill" className="ss-stack answer"><small>{u.folder} <strong>{data.name}</strong>.</small><div className="pair">{[data.skill,data.prompt].map((text,i)=><div key={i}><h2>{i?u.prompt:u.skill}</h2><pre tabIndex={0}>{text}</pre></div>)}</div>{!sample&&<a href="/contact/">{e.feedback}</a>}</div>}
  {sample&&backup!==undefined&&<small data-shipsite-example-credit>{u.credit}</small>}{!source&&<div className="sample skill-example" data-shipsite-sample="true"><div><h2>{u.sample}</h2><p>{example}</p></div><div><div className="ss-repel"><h2>{u.sampleOutput}</h2>{backup===undefined&&exampleButton}</div><pre tabIndex={0}><output id="skill-sample" aria-label={u.sampleOutput} htmlFor="source">{convert(example).skill}</output></pre></div></div>}

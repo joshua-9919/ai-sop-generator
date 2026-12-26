@@ -27,5 +27,5 @@ export function transfer(source:string,sample:boolean){
 export function receive(){
  try{const text=sessionStorage.getItem(key);sessionStorage.removeItem(key);if(!text)return;
  const v=JSON.parse(text),r=new URL(document.referrer);const age=Date.now()-v.time;
- if(r.origin===location.origin&&r.pathname===v.from&&['/','/automatic-sop-generator/','/free-sop-generator/','/screen-recording-to-sop/'].includes(v.from)&&age>=0&&age<60000&&performance.getEntriesByType('navigation').every(n=>(n as PerformanceNavigationTiming).type==='navigate')&&typeof v.source==='string'&&v.source.trim())return {source:v.source as string,sample:v.sample===true};
+ if(r.origin===location.origin&&r.pathname===v.from&&['/','/automatic-sop-generator/','/free-sop-generator/','/screen-recording-to-sop/','/skill-library/'].includes(v.from)&&age>=0&&age<60000&&performance.getEntriesByType('navigation').every(n=>(n as PerformanceNavigationTiming).type==='navigate')&&typeof v.source==='string'&&v.source.trim())return {source:v.source as string,sample:v.sample===true};
  }catch{} }

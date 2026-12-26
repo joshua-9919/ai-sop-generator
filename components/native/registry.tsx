@@ -1,3 +1,4 @@
+import VaultPage from "./VaultPage";
 import RecordingPage from "./RecordingPage";
 import type { ComponentType } from "react";
 
@@ -36,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/scribe-alternative/": Library,
   "/sop-to-skill/": SkillPage,
+  "/skill-library/": VaultPage,
   "/screen-recording-to-sop/": RecordingPage,
   "/templates/": Library,
   "/templates/customer-support-escalation-sop/": Library,

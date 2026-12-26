@@ -520,12 +520,44 @@
       "copyContractRef": "copy:d88bb7995d4ce249ef3011ece0897ddec719e6185d62ecacdc2c21873cae5c3e",
       "verdict": "not_applicable",
       "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/skill-library/",
+      "contentKey": "skill-library",
+      "title": "My Skill Library | Save and Share SOP Versions",
+      "description": "Keep editable SOPs and skills in this browser. Review versions, restore earlier steps and share a single snapshot as a team file without an account.",
+      "index": true,
+      "canonical": "/skill-library/",
+      "navLabel": "Skill Library",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/skill-library/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b59d508ae16605a9a4679921692e068991c0f026cf0aceb3f89e76e587b16766",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d88bb7995d4ce249ef3011ece0897ddec719e6185d62ecacdc2c21873cae5c3e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
     }
   ],
   "nav": [
     {
       "label": "SOP to Skill",
       "href": "/sop-to-skill/"
+    },
+    {
+      "label": "Skill Library",
+      "href": "/skill-library/"
     },
     {
       "label": "Templates",

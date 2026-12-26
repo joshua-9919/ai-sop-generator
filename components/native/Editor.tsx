@@ -1,4 +1,5 @@
 'use client';
+import SaveToLibrary from './SaveToLibrary';
 import {convert,serialize,transfer,saveSkill} from '@/lib/skill';
 import {skillText as sk} from '@/lib/ui-strings';
 import {track} from '../../lib/shipsite-events';
@@ -13,7 +14,7 @@ export function Paper({d}:{d:Draft}){
  parts.push(<ol>{d.steps.map((text,i)=><li key={i}>{text}</li>)}</ol>,table(u.columns,d.exceptions),<ul>{d.checks.map((c,i)=><li key={i}>{c.done?'☑ ':'☐ '}{c.text}</li>)}</ul>,table(u.revision,[d.revision]));
  return <div className="paper ss-stack"><h2>{d.title}</h2><p>{d.document_id}</p>{parts.map((body,i)=><div key={i}><h3>{u.headings[i]}</h3>{body}</div>)}</div>
 }
-export function Editor({d,change,sample,template}:{template?:string,d:Draft,change:(next:Draft)=>void,sample:boolean}){
+export function Editor({d,change,sample,template,library}:{library?:boolean,template?:string,d:Draft,change:(next:Draft)=>void,sample:boolean}){
  const [prev,setPrev]=useState<Draft>();const [busy,setBusy]=useState(false);const [status,msg]=useState('');const [manual,setManual]=useState('');
  function update(patch:Partial<Draft>){setPrev(d);change({...d,...patch});msg('');setManual('')}
  async function out(kind:string){msg('');setManual('');const source=serialize(d);const md=kind===sk.copy?convert(source).prompt:markdown(d,kind===e.notion);try{
@@ -33,7 +34,7 @@ export function Editor({d,change,sample,template}:{template?:string,d:Draft,chan
  return <article data-tool-output="draft" className="ss-stack editor" data-clarity-mask="true">
  <div className="ss-repel"><h2>{sample?e.sample:e.draft}</h2>{prev&&<button onClick={()=>{change(prev);setPrev(undefined);msg('');setManual('')}}>{e.undo}</button>}</div>
  <p>{e.review}</p>
- <div className="ss-cluster exports">{[e.word,e.copy,e.md,e.notion,e.print,sk.download,sk.copy].map(k=><button key={k} aria-busy={k===e.word&&busy} disabled={busy} onClick={()=>out(k)}>{k}</button>)}</div>
+ <div className="ss-cluster exports">{!library&&<SaveToLibrary value={d}/>}{[e.word,e.copy,e.md,e.notion,e.print,sk.download,sk.copy].map(k=><button key={k} aria-busy={k===e.word&&busy} disabled={busy} onClick={()=>out(k)}>{k}</button>)}</div>
  <button className="quiet" onClick={()=>out(sk.open)}>{sk.open}</button><small>{sk.hint}</small>
  <div role="status">{status}</div>{manual&&<textarea readOnly aria-label={e.copy} value={manual} onFocus={ev=>ev.currentTarget.select()}/>}
  <div className="ss-stack manuscript">
