@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {ToolFrame} from '../Layout';
 import {Editor} from './Editor';
 import {commit,load,pack,unpack,latest,focusKey,explain,type Snapshot,type Item} from '@/lib/vault';
@@ -17,6 +17,7 @@ function Raw({text,edit}:{text:string;edit:(s:string)=>void}){
  </div>
 }
 export default function VaultTool(){
+ const teamFile=useRef<HTMLInputElement>(null);
  const [items,list]=useState<Item[]>(),[item,select]=useState<Item>(),[index,pick]=useState(0),[draft,edit]=useState<Snapshot>(),[query,search]=useState('');
  const [incoming,preview]=useState<Awaited<ReturnType<typeof unpack>>>(),[busy,wait]=useState(false),[message,say]=useState(''),[epoch,reset]=useState(0);
  function open(i?:Item,n=i?i.versions.length-1:0){select(i);pick(n);edit(i?.versions[n]);preview(undefined);say('');reset(x=>x+1)}
@@ -44,7 +45,11 @@ export default function VaultTool(){
  {typeof draft.body==='string'?<Raw key={epoch} text={draft.body} edit={body=>edit({...draft,body})}/>:<><Previews text={source(draft)}/><Editor key={epoch} library d={draft.body} sample={false} change={body=>edit({...draft,body})}/></>}
  </>:<>
  <div className="ss-cluster"><button className="ss-primary" disabled={busy} onClick={()=>{say('');edit({name:'',tags:'',body:''})}}>Create from text</button><a href="/">Create a structured SOP</a></div>
- <label>Import team file (JSON, up to 512 KB)<input type="file" accept=".json,application/json" disabled={busy} onChange={async e=>{const f=e.target.files?.[0];if(!f)return;wait(true);say('');e.target.value="";try{preview(await unpack(f))}catch{say(`Invalid team file. ${incoming?"The previous preview is still shown. ":""}Choose a valid plain-text Skill Library JSON export up to 512 KB.`)}finally{wait(false)}}}/></label>
+ <div className="ss-cluster">
+  <button type="button" className="ss-secondary" disabled={busy} aria-describedby="team-file-hint" onClick={()=>teamFile.current?.click()}>Import team file</button>
+  <span id="team-file-hint">JSON, up to 512 KB</span>
+  <input ref={teamFile} hidden style={{display:'none'}} aria-label="Import team file" type="file" accept=".json,application/json" disabled={busy} onChange={async e=>{const f=e.target.files?.[0];if(!f)return;wait(true);say('');e.target.value="";try{preview(await unpack(f))}catch{say(`Invalid team file. ${incoming?"The previous preview is still shown. ":""}Choose a valid plain-text Skill Library JSON export up to 512 KB.`)}finally{wait(false)}}}/>
+ </div>
  {incoming&&<section className="ss-stack"><h2>{incoming.name}</h2><p>Version {incoming.version} · {incoming.tags}</p><pre>{source(incoming)}</pre><button disabled={busy} onClick={()=>write(incoming)}>Import as copy</button> <button onClick={()=>preview(undefined)}>Cancel</button></section>}
  {!items?message?<button onClick={()=>{say('');void refresh()}}>Retry</button>:<p>Opening library…</p>:!items.length?<div className="sample"><h2>Your library is empty</h2><p>Choose Create from text to paste a procedure, import a teammate’s file or choose Save to library in any SOP editor. Open an item to edit, save versions or export a Skill and prompt.</p></div>:<>
  <div className="ss-cluster"><label>Search by name, tag or text<input type="search" autoComplete="off" value={query} onChange={e=>search(e.target.value)}/></label><button onClick={()=>search('')}>Clear filters</button></div>
