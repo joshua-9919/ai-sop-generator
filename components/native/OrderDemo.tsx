@@ -6,6 +6,7 @@ import {convert,saveSkill,transfer} from '@/lib/skill';
 const labels=['Order ID','Planned units','Counted units','Responsible person','Notify if different'];
 export default function OrderDemo({handoff}:{handoff:boolean}){
  const [values,set]=useState(['DEMO-482','12',handoff?'12':'10','Morgan, shipping clerk','Shift lead']);
+ const [preview,setPreview]=useState(false);
  const [status,say]=useState('');
  const [order,plan,count,owner,notify]=values.map(s=>s.trim());
  const valid=(s:string)=>/^\d+$/.test(s)&&Number.isSafeInteger(Number(s));
@@ -30,7 +31,7 @@ export default function OrderDemo({handoff}:{handoff:boolean}){
  <p>Local only. Download before leaving. Exporting or opening a tool uses none of your three free daily drafts.</p></div>} result={<div className="ss-stack" style={{overflowWrap:'anywhere'}}>
  <strong role="status">{error||action}</strong>
  {!error&&<><div className="ss-cluster"><button className="ss-primary" onClick={()=>send(handoff)}>{handoff?'Open in SOP to Skill':'Use this template'}</button>{!handoff&&<button className="quiet" onClick={()=>send(true)}>Open in SOP to Skill</button>}<button className="quiet" onClick={download}>{handoff?'Download SKILL.md':'Download .txt'}</button><button className="quiet" onClick={copy}>{handoff?'Copy prompt':'Copy checklist'}</button></div>
- <strong>{title} · {owner}</strong><ol>{lines.map((l,i)=>i===1?null:<li key={i}>{l}</li>)}</ol><details><summary>View {handoff?'prompt':'plain text'}</summary><p style={{whiteSpace:'pre-wrap'}}>{handoff?convert(text).prompt:text}</p></details></>}
+ {!preview&&<><strong>{title} · {owner}</strong><ol>{lines.map((l,i)=>i===1?null:<li key={i}>{l}</li>)}</ol></>}<details open={preview} onToggle={e=>setPreview(e.currentTarget.open)}><summary>View {handoff?'prompt':'plain text'}</summary>{preview&&<p style={{whiteSpace:'pre-wrap'}}>{handoff?convert(text).prompt:text}</p>}</details></>}
  <span role="status">{status}</span></div>}/></div>
 }
 export function Trial(){return <a href="/cloud-workspace/" onClick={()=>{if(!navigator.webdriver)void fetch('/api/_site/events',{method:'POST',keepalive:true,body:JSON.stringify({name:'trial_click',path:'/sop-handoff/'})}).catch(()=>{})}}>Try with a teammate</a>}
