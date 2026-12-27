@@ -12,7 +12,10 @@ table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px;ver
 @media print{body:has(.print-only) :not(:has(.print-only),.print-only,.print-only *){display:none!important}body:has(.print-only),body:has(.print-only) :has(.print-only),.print-only{display:block!important;background:white!important;color:black!important;animation:none!important;padding:0!important;margin:0!important;overflow:visible!important;max-width:none!important;width:auto!important;height:auto!important}.print-only .paper{font-size:11pt;text-align:left}.print-only :is(h2,h3,strong){break-after:avoid}.print-only tr{break-inside:avoid}}
 .support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:clamp(24px,4vw,64px);align-items:start}.policy-index{display:grid;gap:12px}.message,.tier,.policy-index{padding:clamp(20px,3vw,36px);border-radius:16px;background:white}.message{background:#d8f1e6}.message label{display:grid;gap:6px}.tier strong{font-size:1.45rem}.tier a:last-child{margin-top:auto;align-self:start}.tier p{padding-bottom:24px}.policy p{max-width:78ch}.prices table{width:100%;text-align:left}.prices :is(td,th){padding:16px;border-bottom:1px solid var(--line)}
 .skip{left:var(--space-m,20px)}
-main#main>.ss-hero~section.ss-section:not(.ss-closing)>.ss-container:has(>.ss-head h2){inline-size:100%;grid-column:feature}
+main :is(p,li){text-wrap:pretty}
+main :is(h1,h2,h3,.ss-lead){text-wrap:balance}
+.ss-scroll thead th[scope=col]{white-space:nowrap}
+.ss-scroll th[scope=row]{overflow-wrap:normal;word-break:normal}
 footer.ss-footer .ss-footer-columns{inline-size:100%;max-inline-size:none}
 .manuscript textarea{field-sizing:content;max-height:18rem;font-weight:400}
 @media(max-width:680px){.manuscript textarea{min-height:5.5em}.pair,.cells{grid-template-columns:minmax(0,1fr)}}
