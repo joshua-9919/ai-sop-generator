@@ -28,6 +28,7 @@ export async function events(request,env){
  return Response.json({ok:true});
  }
  const props={};
+ if(name==='page_view' && data.props?.entrance===true)props.entrance=true;
  for(const [key,val] of Object.entries(data.props||{})){
  if(!/^(site_version_id|probe|retry|reason|error|tool|tool_id|capability|operation|format|duration_ms|duration|where|source|funnel|moment|offer|variant|experiment|plan|stage|action|product|step)$/.test(key))continue;
  if(['number','boolean'].includes(typeof val)||typeof val==='string'&&/^[a-z0-9_:.\/-]{1,120}$/i.test(val))props[key]=val;
