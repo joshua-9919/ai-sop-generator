@@ -188,7 +188,7 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "AI Sop Generator Terms of Use",
+      "title": "AI SOP Generator Terms of Use",
       "description": "Read the terms for using the drafting and conversion tools and for reviewing procedures before use.",
       "index": true,
       "canonical": "/terms/",
@@ -272,7 +272,7 @@
     {
       "path": "/templates/",
       "contentKey": "templates",
-      "title": "SOP Templates | AI Sop Generator",
+      "title": "Standard Operating Procedure Templates | AI SOP Generator",
       "description": "Browse SOP templates for six workflows. Choose one by the outcome you need, then adapt its instructions to your workplace.",
       "index": true,
       "canonical": "/templates/",
