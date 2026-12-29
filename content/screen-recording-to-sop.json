@@ -14,7 +14,7 @@
     {
       "id": "guide",
       "title": "How to record a clear procedure",
-      "body": "Use a desktop browser and share only a test tab. For example, show a blank order form, pause on the completed test order, then hold the confirmation screen for a second. Stop sharing when you finish. On mobile, import a saved video instead.\n\nReview each timestamp against its screenshot. Add timed captions if you have them, correct the wording and delete distractions. Choose Edit SOP to add responsibilities, exceptions and checks before exporting the text."
+      "body": "Use a desktop browser and share only a test tab. For example, show a blank order form, pause on the completed test order, then hold the confirmation screen for a second. Stop sharing when you finish. On mobile, import a saved video instead.\n\nReview each timestamp against its screenshot. Add timed captions if you have them, correct the wording and delete distractions. Choose Edit SOP to add responsibilities, exceptions and checks before exporting the text.\n\nPause on a test pick list that calls for two units when only one is available. During review, manually add this exception to the SOP: “Put the order on hold and recount inventory.” An order confirmation does not prove shipment. For the steps from picking through carrier handoff, use the [ecommerce order fulfillment SOP template](/templates/ecommerce-order-fulfillment-sop/)."
     },
     {
       "id": "limits",
