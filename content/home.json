@@ -3,7 +3,13 @@
   "description": "Use AI Sop Generator to turn process notes into an editable SOP draft and export it for free. No account or checkout.",
   "h1": "AI Sop Generator",
   "heroText": "AI Sop Generator turns pasted notes into an editable eight-section standard operating procedure. Revise the draft and export it in your browser, free with no account or checkout.",
-  "ctas": [],
+  "ctas": [
+    {
+      "label": "Add process notes",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "example",

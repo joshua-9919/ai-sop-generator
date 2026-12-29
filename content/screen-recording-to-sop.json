@@ -5,7 +5,7 @@
   "heroText": "Turn screen changes into editable steps with timestamps and screenshots. No upload or daily credit needed.",
   "ctas": [
     {
-      "label": "Return to recorder",
+      "label": "Start recording or import a video",
       "href": "/screen-recording-to-sop/#tool",
       "primary": true
     }
