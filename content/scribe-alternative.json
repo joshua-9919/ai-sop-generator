@@ -67,7 +67,7 @@
     {
       "id": "decision",
       "title": "Try a partial return",
-      "body": "Change one detail in the test order. The customer bought two items and wants to return just one. Can the reader finish without asking the author what to do?",
+      "body": "Change one detail in the test order. The customer bought two items and wants to return just one. Can the reader finish without asking the author what to do? To test a Scribe alternative, hide the refund screen and ask the trainee which item qualifies and why.",
       "steps": [
         {
           "title": "Check the amount",
@@ -82,7 +82,7 @@
     {
       "id": "handoff",
       "title": "Make the handoff testable",
-      "body": "Give the receiving team just the escalation message. Ask them to tell you the next action. If they need the original conversation, find the missing detail and put it into the SOP.",
+      "body": "Give the receiving team just the escalation message. Ask them to tell you the next action. If they need the original conversation, find the missing detail and put it into the SOP. If you need a Scribe alternative for shift changes, check whether the next shift can identify which decisions still need human review.",
       "steps": [
         {
           "title": "List the evidence",

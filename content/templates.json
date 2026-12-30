@@ -50,7 +50,7 @@
     {
       "id": "choose",
       "title": "Which template fits your team?",
-      "body": "The title does not need to match your department. Compare where the work begins and ends. A returns desk might borrow the handoff from support escalation and leave out the parts about technical investigation.",
+      "body": "The title does not need to match your department. Compare where the work begins and ends. A returns desk might borrow the handoff from support escalation and leave out the parts about technical investigation. When two standard operating procedure templates seem to fit, trace one failed order through both and pick the one that stops at the right handoff.",
       "items": [
         {
           "title": "Match the trigger",
@@ -65,7 +65,7 @@
     {
       "id": "adapt",
       "title": "Replace the example with your process",
-      "body": "Read the full procedure before customizing it. The sample is a starting point for discussion, not an approved rule for your organization.",
+      "body": "Read the full procedure before customizing it. The sample is a starting point for discussion, not an approved rule for your organization. For roles and responsibilities, name both the person doing the work and the person authorized to resolve exceptions.",
       "steps": [
         {
           "title": "Open the template",
