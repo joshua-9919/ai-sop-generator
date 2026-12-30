@@ -88,12 +88,12 @@ export default function RecordingTool(){
  }
  const busy=phase==='processing';
  return <ToolFrame id="tool" label="Screen recording"><div className="composer ss-stack" data-clarity-mask="true" spellCheck={false}>
- {phase==='idle'&&<><strong>Share only a test tab. Hide private information and notifications first.</strong>
+ {phase==='idle'&&<div className="ss-stack py-2xl text-center"><strong>Share only a test tab. Hide private information and notifications first.</strong>
  <p>No audio · Up to 2 minutes and 100 MB</p>
- <div className="ss-cluster">{!unsupported&&<PrimaryAction onClick={start}>Start recording</PrimaryAction>}
+ <div className="ss-cluster justify-center">{!unsupported&&<PrimaryAction onClick={start}>Start recording</PrimaryAction>}
  <button className={unsupported?'ss-primary':'quiet'} onClick={()=>input.current?.click()}>Import WebM or MP4</button>
  <input hidden ref={input} aria-label="Video file" type="file" accept=".webm,.mp4,video/mp4,video/webm" onChange={e=>{const file=e.target.files?.[0];e.target.value='';if(file){if(!/\.(webm|mp4)$/i.test(file.name))clear('Import a WebM or MP4 video.');else void processVideo(file)}}}/></div>
- {unsupported&&<p>Screen capture is unavailable here. Import a saved video instead.</p>}</>}
+ {unsupported&&<p>Screen capture is unavailable here. Import a saved video instead.</p>}</div>}
  {note&&<p role="status">{note}</p>}
  {busy&&<progress aria-label="Find screens and read text" max={1} value={progress}/>}
  {phase!=='idle'&&<div className="ss-cluster">
