@@ -30,7 +30,7 @@ async function count(consume=false){
 }
 type Work={template?:string,input:Notes,d?:Draft,sample?:boolean};
 const packingPreview={...sampleDraft,title:'Packing a shipment',purpose:'Prepare a parcel for dispatch.',roles:sampleDraft.roles.split('\n')[0]};
-export function Generator({u,home=false}:{u:UiStrings;home?:boolean}){
+export function Generator({u,home=false,compactSample=false}:{u:UiStrings;home?:boolean;compactSample?:boolean}){
  const [work,set]=useState<Work>({input:empty}),[backup,backupSet]=useState<Work>(),[old,keep]=useState<Work>();
  const {input,d}=work,[edit,editing]=useState(true),[err,error]=useState(''),[notice,msg]=useState(''),[saved,save]=useState(false),[confirm,ask]=useState(false);
  const [usage,refresh]=useState({left:-1,stored:true}),[job,progress]=useState<{done:number,total:number}>(),[version,bump]=useState(0);
@@ -110,6 +110,6 @@ export function Generator({u,home=false}:{u:UiStrings;home?:boolean}){
  {notice&&<p role="status">{notice}</p>}{usage.left>=0&&<small>{usage.left} {u.remaining} {!usage.stored&&u.storage}</small>}
  <span role="status" className="visually-hidden">{!edit&&d?.title}</span>
  </div></ToolFrame>
- {!d&&!job&&<div data-shipsite-sample="true" id="packing-sample" className="sample"><div className="ss-stack"><h2>{u.seed}</h2><p>{home?sop.example.split('\n').slice(0,2).join('\n'):sop.example}</p></div><div className="ss-stack"><div className="ss-repel"><h2>{e.sample}</h2>{!backup&&exampleButton}</div><output aria-label={e.sample} htmlFor="process-notes">{home?<p>{sampleDraft.steps.length} steps, {sampleDraft.exceptions.length} exception and {sampleDraft.checks.length} final check</p>:<ol>{sampleDraft.steps.map((s,i)=><li key={i}>{s}</li>)}</ol>}</output><details><summary>{u.preview}</summary><Paper d={home?packingPreview:sampleDraft}/></details><small data-shipsite-example-credit="notes">{u.credit}</small></div></div>}
+ {!d&&!job&&<div data-shipsite-sample="true" id="packing-sample" className="sample"><div className="ss-stack"><h2>{u.seed}</h2><p>{home||compactSample?sop.example.split('\n').slice(0,2).join('\n'):sop.example}</p></div><div className="ss-stack"><div className="ss-repel"><h2>{e.sample}</h2>{!backup&&exampleButton}</div><output aria-label={e.sample} htmlFor="process-notes">{home||compactSample?<p>{sampleDraft.steps.length} steps, {sampleDraft.exceptions.length} exception and {sampleDraft.checks.length} final check</p>:<ol>{sampleDraft.steps.map((s,i)=><li key={i}>{s}</li>)}</ol>}</output><details><summary>{u.preview}</summary><Paper d={home||compactSample?packingPreview:sampleDraft}/></details><small data-shipsite-example-credit="notes">{u.credit}</small></div></div>}
  </>
 }

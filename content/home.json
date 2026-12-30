@@ -160,7 +160,7 @@
     {
       "id": "next-use",
       "title": "Take the reviewed SOP with you",
-      "body": "Choose the format based on the next reader. Exports use the current editor contents, including reordered steps and checked items.",
+      "body": "Choose the format based on the next reader. Exports use the current editor contents, including reordered steps and checked items. Use Notion-ready Markdown to paste the procedure into a team page, or keep a Markdown export as a separate file.",
       "items": [
         {
           "title": "For a person",
@@ -175,7 +175,11 @@
     {
       "id": "ownership",
       "title": "Keep control of the working copy",
-      "body": "Save on this device keeps a draft in this browser. Clear the saved draft when you finish on a shared computer. Downloaded files and copies pasted elsewhere are separate, so update or remove them where you shared them."
+      "body": "Save on this device keeps a draft in this browser. Clear the saved draft when you finish on a shared computer. Downloaded files and copies pasted elsewhere are separate, so update or remove them where you shared them.",
+      "items": [
+        {"title": "Browser draft", "body": "Before clearing browser data, download a copy and open it to check the latest edits."},
+        {"title": "Shared file", "body": "Compare the revision date with the working draft before replacing a teammate’s copy."}
+      ]
     },
     {
       "id": "closing",

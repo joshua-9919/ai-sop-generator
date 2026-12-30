@@ -5,14 +5,14 @@ import {Generator} from './Generator';
 import {Article,End,rich} from './Article';
 import type {NativeRouteProps} from './registry';
 import {uiStringsFor} from '@/lib/ui-strings';
-export default function HomePage({content,config,route}:NativeRouteProps){return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="Home"><HeroTool title={content.h1} intro={rich(content.heroText)}><Generator home u={uiStringsFor(config.language)}/></HeroTool>{content.sections.slice(0,-1).map(s=><Fragment key={s.id}>
-  <Article s={s}/>
+export default function HomePage({content,config,route}:NativeRouteProps){return <><SiteHeader config={config} currentPath={route.path}/><main id="main" className="Home"><HeroTool className="[&_h1]:text-display" title={content.h1} intro={rich(content.heroText)}><Generator home u={uiStringsFor(config.language)}/></HeroTool>{content.sections.slice(0,-1).map(s=><Fragment key={s.id}>
+  <Article s={s}>{s.id === "review" && <figure><img src="/images/handoff.png" loading="lazy" alt="A review checkpoint connects two interrupted runs of procedure steps."/></figure>}</Article>
   {s.id === 'example' && (
     <Section title="How do shift notes become a handoff SOP?">
       <div className="ss-grid">
         <div className="ss-flow">
           <h3>Fictional shift notes</h3>
-          <p>At shift end, the support lead lists open tickets and the next action for each. If a ticket has no owner, flag it to the supervisor before handoff. Check every ticket has an owner and next action.</p>
+          <p>At shift end, the support lead lists open tickets and the next action for each. If a ticket has no owner, flag it to the supervisor before handoff.</p>
           <p>Paste these notes into <a href="#tool">Process notes</a> above to try your own draft.</p>
         </div>
         <div className="ss-flow">
